@@ -74,7 +74,6 @@ class _ExamScreenState extends State<ExamScreen> {
       difficulty: _difficulty,
     );
 
-    // إذا كان عدد الأسئلة المطابقة للفلتر الدقيق قليلاً، نوسع النطاق بنفس المادة والترم
     if (pool.length < 6) {
       final widerSameTerm = CurriculumData.getExams(
         grade: widget.grade,
@@ -252,12 +251,11 @@ class _ExamScreenState extends State<ExamScreen> {
                 SegmentedButton<String>(
                   segments: [
                     const ButtonSegment(value: 'all', label: Text('الكل')),
+                    const ButtonSegment(value: 'Arabic', label: Text('عربي 📖')),
                     const ButtonSegment(value: 'Math', label: Text('ماث ➕')),
                     const ButtonSegment(value: 'English', label: Text('إنجليزي 🔤')),
-                    if (_isGrade4) ...[
-                      const ButtonSegment(value: 'Arabic', label: Text('عربي 📖')),
+                    if (_isGrade4)
                       const ButtonSegment(value: 'Science', label: Text('ساينس 🔬')),
-                    ],
                   ],
                   selected: {_subject},
                   onSelectionChanged: (val) {
