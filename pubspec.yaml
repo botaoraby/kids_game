@@ -1,0 +1,29 @@
+name: kids_grade1_flutter_game
+description: "Egyptian curriculum Grade 1 educational intelligence game for kids in Arabic and English."
+publish_to: 'none'
+version: 1.1.0+2
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  google_fonts: ^6.2.1
+  flutter_tts: ^4.2.2
+  confetti: ^0.8.0
+  shared_preferences: ^2.5.6
+  flutter_animate: ^4.5.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/audio/
