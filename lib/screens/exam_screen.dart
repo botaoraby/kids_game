@@ -7,13 +7,13 @@ import '../utils/lang.dart';
 import '../widgets/game_result_dialog.dart';
 
 class ExamScreen extends StatefulWidget {
-  /// Full grade name, e.g. 'الصف الأول الابتدائي'
+  /// Full grade name, e.g. 'الصف الأول الابتدائي' or 'الصف الرابع الابتدائي'
   final String grade;
 
   /// 'الترم الأول' or 'الترم الثاني'
   final String term;
 
-  /// Optional initial subject filter: 'all', 'Math', or 'English'
+  /// Optional initial subject filter: 'all', 'Math', 'English', 'Arabic', or 'Science'
   final String initialSubject;
 
   const ExamScreen({
@@ -41,22 +41,27 @@ class _ExamScreenState extends State<ExamScreen> {
   int _starsEarned = 0;
   int? _selectedChoice;
 
+  bool get _isGrade4 => widget.grade.contains('الرابع');
+
   @override
   void initState() {
     super.initState();
     _term = widget.term;
     _subject = widget.initialSubject;
+    if (_subject == 'Science' && !_isGrade4) {
+      _subject = 'all';
+    }
     _loadQuestions();
   }
 
   int _targetQuestionCount() {
     final baseCount = switch (_examType) {
-      'monthly' => 8,
-      'midterm' => 12,
-      'final' => 16,
-      _ => 8,
+      'monthly' => 12,
+      'midterm' => 18,
+      'final' => 24,
+      _ => 12,
     };
-    return _difficulty == 'hard' ? baseCount + 4 : baseCount;
+    return _difficulty == 'hard' ? baseCount + 6 : baseCount;
   }
 
   void _loadQuestions() {
@@ -69,9 +74,9 @@ class _ExamScreenState extends State<ExamScreen> {
       difficulty: _difficulty,
     );
 
-    // لو الفلتر الدقيق رجّع عدد قليل جداً، نوسع الاختيار بنفس المادة والترم والصعوبة
-    if (pool.length < 4) {
-      pool = CurriculumData.getExams(
+    // إذا كان عدد الأسئلة المطابقة للفلتر الدقيق قليلاً، نوسع النطاق بنفس المادة والترم
+    if (pool.length < 6) {
+      final widerSameTerm = CurriculumData.getExams(
         grade: widget.grade,
         term: _term,
         examType: _examType,
@@ -79,9 +84,47 @@ class _ExamScreenState extends State<ExamScreen> {
         subject: _subject,
         difficulty: 'all',
       );
+      if (widerSameTerm.length > pool.length) {
+        pool = widerSameTerm;
+      }
     }
 
-    // في الامتحانات الأطول والأصعب نعطي أولوية لأسئلة hard ثم medium ثم easy
+    if (pool.length < 6) {
+      for (final type in const ['monthly', 'midterm', 'final']) {
+        final extra = CurriculumData.getExams(
+          grade: widget.grade,
+          term: _term,
+          examType: type,
+          governorate: 'الكل',
+          subject: _subject,
+          difficulty: _difficulty == 'all' ? 'all' : _difficulty,
+        );
+        for (final item in extra) {
+          if (!pool.any((q) => q.id == item.id)) {
+            pool.add(item);
+          }
+        }
+      }
+    }
+
+    if (pool.length < 6) {
+      for (final otherTerm in const ['الترم الأول', 'الترم الثاني']) {
+        final extra = CurriculumData.getExams(
+          grade: widget.grade,
+          term: otherTerm,
+          examType: _examType,
+          governorate: 'الكل',
+          subject: _subject,
+          difficulty: 'all',
+        );
+        for (final item in extra) {
+          if (!pool.any((q) => q.id == item.id)) {
+            pool.add(item);
+          }
+        }
+      }
+    }
+
     if (_examType == 'midterm' || _examType == 'final' || _difficulty == 'hard') {
       pool.sort((a, b) {
         int rank(String d) => switch (d) {
@@ -207,10 +250,14 @@ class _ExamScreenState extends State<ExamScreen> {
                 ),
                 const SizedBox(height: 10),
                 SegmentedButton<String>(
-                  segments: const [
-                    ButtonSegment(value: 'all', label: Text('كل المواد')),
-                    ButtonSegment(value: 'Math', label: Text('ماث ➕')),
-                    ButtonSegment(value: 'English', label: Text('إنجليزي 🔤')),
+                  segments: [
+                    const ButtonSegment(value: 'all', label: Text('الكل')),
+                    const ButtonSegment(value: 'Math', label: Text('ماث ➕')),
+                    const ButtonSegment(value: 'English', label: Text('إنجليزي 🔤')),
+                    if (_isGrade4) ...[
+                      const ButtonSegment(value: 'Arabic', label: Text('عربي 📖')),
+                      const ButtonSegment(value: 'Science', label: Text('ساينس 🔬')),
+                    ],
                   ],
                   selected: {_subject},
                   onSelectionChanged: (val) {
