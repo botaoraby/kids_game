@@ -1,6 +1,6 @@
 {
-    "name": "kids_grade1_flutter_game",
-    "short_name": "kids_grade1_flutter_game",
+    "name": "kids_game",
+    "short_name": "kids_game",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
