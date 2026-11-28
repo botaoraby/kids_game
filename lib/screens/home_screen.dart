@@ -10,6 +10,7 @@ import 'level_selection_screen.dart';
 import 'progress_report_screen.dart';
 
 const String kGrade1 = 'الصف الأول الابتدائي';
+const String kGrade4 = 'الصف الرابع الابتدائي';
 
 class HomeScreen extends StatefulWidget {
   final String username;
@@ -25,11 +26,11 @@ class _HomeScreenState extends State<HomeScreen> {
   int _stars = 0;
   int _streak = 0;
   String _avatar = AuthService.defaultAvatar;
+  String _grade = kGrade1;
 
   @override
   void initState() {
     super.initState();
-    // Progress is stored per child, so select the user before loading it.
     ProgressService.setUser(widget.username);
     _refresh();
   }
@@ -38,12 +39,21 @@ class _HomeScreenState extends State<HomeScreen> {
     final stars = await ProgressService.getStars();
     final streak = await ProgressService.getStreak();
     final avatar = await _authService.getAvatar(widget.username);
+    final savedGrade =
+        await _authService.getSavedGrade(username: widget.username) ?? kGrade1;
     if (!mounted) return;
     setState(() {
       _stars = stars;
       _streak = streak;
       _avatar = avatar;
+      _grade = savedGrade;
     });
+  }
+
+  Future<void> _changeGrade(String newGrade) async {
+    await _authService.saveGrade(newGrade, username: widget.username);
+    if (!mounted) return;
+    setState(() => _grade = newGrade);
   }
 
   Future<void> _open(Widget screen) async {
@@ -64,7 +74,99 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_streak >= 2) {
       return 'رائع يا ${widget.username}! تتعلم منذ $_streak أيام متتالية 🔥';
     }
-    return 'مرحباً يا ${widget.username}! هيا نلعب ونتعلم كلمات جديدة 🚀';
+    return 'مرحباً يا ${widget.username}! هيا نلعب ونتعلم في $_grade 🚀';
+  }
+
+  List<Widget> _buildGradeSubjects() {
+    if (_grade == kGrade4) {
+      return [
+        _buildSubjectCard(
+          title: 'اللغة العربية',
+          subtitle: 'منهج الصف الرابع الابتدائي\nمفردات وقيم وتعبير',
+          flagEmoji: '🇪🇬',
+          tag: 'الصف الرابع • عربي',
+          primaryColor: AppTheme.playfulCoral,
+          gradient: const [Color(0xFFFF7E95), Color(0xFFFF5277)],
+          onTap: () => _open(
+            LevelSelectionScreen(language: 'ar', grade: _grade),
+          ),
+        ),
+        const SizedBox(height: 14),
+        _buildSubjectCard(
+          title: 'English (Connect 4)',
+          subtitle: 'Primary 4 Curriculum\nVocabulary, Science & Spelling',
+          flagEmoji: '🇬🇧',
+          tag: 'Connect 4',
+          primaryColor: AppTheme.mintGreen,
+          gradient: const [Color(0xFF2EC4B6), Color(0xFF20A396)],
+          onTap: () => _open(
+            LevelSelectionScreen(language: 'en', grade: _grade),
+          ),
+        ),
+        const SizedBox(height: 14),
+        _buildSubjectCard(
+          title: 'Math (Primary 4)',
+          subtitle: 'الرياضيات - الصف الرابع\nالجمع والطرح والضرب والقسمة والكسور',
+          flagEmoji: '🧮',
+          tag: 'Math • رابعة ابتدائي',
+          primaryColor: AppTheme.primaryBlue,
+          gradient: const [Color(0xFF4EA8DE), Color(0xFF2563EB)],
+          onTap: () => _open(
+            LevelSelectionScreen(language: 'math', grade: _grade),
+          ),
+        ),
+        const SizedBox(height: 14),
+        _buildSubjectCard(
+          title: 'Science (Primary 4)',
+          subtitle: 'العلوم - الصف الرابع\nالتكيف والمواطن والطاقة والحركة',
+          flagEmoji: '🔬',
+          tag: 'Science • رابعة ابتدائي',
+          primaryColor: AppTheme.purpleFun,
+          gradient: const [Color(0xFF9B5DE5), Color(0xFF7209B7)],
+          onTap: () => _open(
+            LevelSelectionScreen(language: 'science', grade: _grade),
+          ),
+        ),
+      ];
+    }
+
+    return [
+      _buildSubjectCard(
+        title: 'لغتي العربية',
+        subtitle: 'منهج تواصل - الصف الأول\nكلمات الحروف والمفردات',
+        flagEmoji: '🇪🇬',
+        tag: 'منهج مصري',
+        primaryColor: AppTheme.playfulCoral,
+        gradient: const [Color(0xFFFF7E95), Color(0xFFFF5277)],
+        onTap: () => _open(
+          LevelSelectionScreen(language: 'ar', grade: _grade),
+        ),
+      ),
+      const SizedBox(height: 14),
+      _buildSubjectCard(
+        title: 'English (Connect 1)',
+        subtitle: 'Primary 1 Curriculum\nVocabulary & Spelling',
+        flagEmoji: '🇬🇧',
+        tag: 'Connect 1',
+        primaryColor: AppTheme.mintGreen,
+        gradient: const [Color(0xFF2EC4B6), Color(0xFF20A396)],
+        onTap: () => _open(
+          LevelSelectionScreen(language: 'en', grade: _grade),
+        ),
+      ),
+      const SizedBox(height: 14),
+      _buildSubjectCard(
+        title: 'Math (Primary 1)',
+        subtitle: 'الماث - الصف الأول الابتدائي\nالعد والجمع والطرح والأنماط',
+        flagEmoji: '➕',
+        tag: 'Math • أولى ابتدائي',
+        primaryColor: AppTheme.primaryBlue,
+        gradient: const [Color(0xFF4EA8DE), Color(0xFF2563EB)],
+        onTap: () => _open(
+          LevelSelectionScreen(language: 'math', grade: _grade),
+        ),
+      ),
+    ];
   }
 
   @override
@@ -78,41 +180,21 @@ class _HomeScreenState extends State<HomeScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
               children: [
                 _buildTopBar(),
-                const SizedBox(height: 18),
+                const SizedBox(height: 14),
+                _buildGradeSelector(),
+                const SizedBox(height: 16),
                 Mascot(message: _mascotMessage),
-                const SizedBox(height: 22),
-                const Text(
-                  'اختر المادة الدراسية: 📖',
-                  style: TextStyle(
-                    fontSize: 20,
+                const SizedBox(height: 20),
+                Text(
+                  'اختر المادة الدراسية ($_grade): 📖',
+                  style: const TextStyle(
+                    fontSize: 19,
                     fontWeight: FontWeight.bold,
                     color: AppTheme.textDark,
                   ),
                 ),
                 const SizedBox(height: 14),
-                _buildSubjectCard(
-                  title: 'لغتي العربية',
-                  subtitle: 'منهج تواصل - الصف الأول\nكلمات الحروف والمفردات',
-                  flagEmoji: '🇪🇬',
-                  tag: 'منهج مصري',
-                  primaryColor: AppTheme.playfulCoral,
-                  gradient: const [Color(0xFFFF7E95), Color(0xFFFF5277)],
-                  onTap: () => _open(
-                    const LevelSelectionScreen(language: 'ar', grade: kGrade1),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                _buildSubjectCard(
-                  title: 'English (Connect 1)',
-                  subtitle: 'Primary 1 Curriculum\nVocabulary & Spelling',
-                  flagEmoji: '🇬🇧',
-                  tag: 'Connect 1',
-                  primaryColor: AppTheme.mintGreen,
-                  gradient: const [Color(0xFF2EC4B6), Color(0xFF20A396)],
-                  onTap: () => _open(
-                    const LevelSelectionScreen(language: 'en', grade: kGrade1),
-                  ),
-                ),
+                ..._buildGradeSubjects(),
                 const SizedBox(height: 22),
                 Row(
                   children: [
@@ -122,7 +204,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         label: 'الاختبارات',
                         color: AppTheme.primaryBlue,
                         onTap: () => _open(
-                          const ExamScreen(grade: kGrade1, term: 'الترم الأول'),
+                          ExamScreen(grade: _grade, term: 'الترم الأول'),
                         ),
                       ),
                     ),
@@ -141,7 +223,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         emoji: '👨‍👩‍👧',
                         label: 'ولي الأمر',
                         color: Colors.orange,
-                        onTap: () => _open(const ProgressReportScreen()),
+                        onTap: () => _open(
+                          ProgressReportScreen(grade: _grade),
+                        ),
                       ),
                     ),
                   ],
@@ -150,6 +234,50 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGradeSelector() {
+    return Card(
+      elevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: Row(
+          children: [
+            const Icon(Icons.school_rounded, color: AppTheme.primaryBlue),
+            const SizedBox(width: 8),
+            const Text(
+              'السنة المختارة:',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  value: _grade,
+                  isExpanded: true,
+                  items: const [
+                    DropdownMenuItem(
+                      value: kGrade1,
+                      child: Text(kGrade1),
+                    ),
+                    DropdownMenuItem(
+                      value: kGrade4,
+                      child: Text(kGrade4),
+                    ),
+                  ],
+                  onChanged: (val) {
+                    if (val != null && val != _grade) {
+                      _changeGrade(val);
+                    }
+                  },
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

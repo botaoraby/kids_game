@@ -5,7 +5,7 @@ class ExamQuestion {
   final String grade;
   final String term;
   final String examType; // 'monthly' | 'midterm' | 'final'
-  final String subject; // 'English' | 'Arabic' | 'Math'
+  final String subject; // 'English' | 'Arabic' | 'Math' | 'Science'
   final String difficulty; // 'easy' | 'medium' | 'hard'
   final String governorate;
   final String questionText;
@@ -555,87 +555,62 @@ final Map<String, Map<String, Map<String, List<WordItem>>>> egyptCurriculum = {
       ],
     },
   },
-  'الصف الثاني الابتدائي': {
+  'الصف الرابع الابتدائي': {
     'الترم الأول': {
-      'English (Connect 2)': const [
-        WordItem(
-          id: 'g2_t1_en_1',
-          word: 'FAMILY',
-          plainWord: 'FAMILY',
-          translation: 'عائلة',
-          hint: 'People who love and live together',
-          emoji: '👨‍👩‍👧‍👦',
-          missingIndex: 2,
-          options: ['M', 'N', 'L', 'A'],
-          category: 'Family',
-          language: 'en',
-          unit: 'Term 1',
-        ),
-        WordItem(
-          id: 'g2_t1_en_2',
-          word: 'GRANDPA',
-          plainWord: 'GRANDPA',
-          translation: 'جد',
-          hint: 'Your father or mother\'s father',
-          emoji: '👴',
-          missingIndex: 4,
-          options: ['P', 'B', 'D', 'T'],
-          category: 'Family',
-          language: 'en',
-          unit: 'Term 1',
-        ),
-      ],
       'اللغة العربية': const [
         WordItem(
-          id: 'g2_t1_ar_1',
-          word: 'مَدْرَسَة',
-          plainWord: 'مدرسة',
-          translation: 'School',
-          hint: 'مكان نتعلم فيه ونلتقي بأصدقائنا',
-          emoji: '🏫',
+          id: 'g4_t1_ar_1',
+          word: 'نِيل',
+          plainWord: 'نيل',
+          translation: 'Nile River',
+          hint: 'نهر عظيم يجري في مصر',
+          emoji: '🌊',
+          missingIndex: 1,
+          options: ['ي', 'ا', 'و', 'ب'],
+          category: 'الوطن',
+          language: 'ar',
+          unit: 'الترم الأول',
+        ),
+        WordItem(
+          id: 'g4_t1_ar_2',
+          word: 'مِصْر',
+          plainWord: 'مصر',
+          translation: 'Egypt',
+          hint: 'وطننا الحبيب في شمال شرق أفريقيا',
+          emoji: '🇪🇬',
+          missingIndex: 1,
+          options: ['ص', 'س', 'ض', 'ط'],
+          category: 'الوطن',
+          language: 'ar',
+          unit: 'الترم الأول',
+        ),
+        WordItem(
+          id: 'g4_t1_ar_3',
+          word: 'تَعَاوُن',
+          plainWord: 'تعاون',
+          translation: 'Cooperation',
+          hint: 'عمل الناس معاً لتحقيق هدف مشترك',
+          emoji: '🤝',
           missingIndex: 2,
-          options: ['ر', 'د', 'ز', 'ل'],
-          category: 'المدرسة',
+          options: ['ا', 'و', 'ي', 'ه'],
+          category: 'القيم',
+          language: 'ar',
+          unit: 'الترم الأول',
+        ),
+        WordItem(
+          id: 'g4_t1_ar_4',
+          word: 'مَوْهِبَة',
+          plainWord: 'موهبة',
+          translation: 'Talent',
+          hint: 'قدرة مميزة يتميز بها الإنسان',
+          emoji: '🎨',
+          missingIndex: 2,
+          options: ['و', 'ا', 'ي', 'ه'],
+          category: 'القدرات',
           language: 'ar',
           unit: 'الترم الأول',
         ),
       ],
-    },
-    'الترم الثاني': {
-      'English (Connect 2)': const [
-        WordItem(
-          id: 'g2_t2_en_1',
-          word: 'GLASSES',
-          plainWord: 'GLASSES',
-          translation: 'نظارة',
-          hint: 'Worn on eyes to see clearly',
-          emoji: '👓',
-          missingIndex: 3,
-          options: ['S', 'Z', 'C', 'X'],
-          category: 'Objects',
-          language: 'en',
-          unit: 'Term 2',
-        ),
-      ],
-      'اللغة العربية': const [
-        WordItem(
-          id: 'g2_t2_ar_1',
-          word: 'نَظَافَة',
-          plainWord: 'نظافة',
-          translation: 'Cleanliness',
-          hint: 'الاهتمام بنظافة الجسم والبيئة',
-          emoji: '🧼',
-          missingIndex: 2,
-          options: ['ا', 'و', 'ي', 'ه'],
-          category: 'الصحة',
-          language: 'ar',
-          unit: 'الترم الثاني',
-        ),
-      ],
-    },
-  },
-  'الصف الرابع الابتدائي': {
-    'الترم الأول': {
       'English (Connect 4)': const [
         WordItem(
           id: 'g4_t1_en_1',
@@ -690,8 +665,131 @@ final Map<String, Map<String, Map<String, List<WordItem>>>> egyptCurriculum = {
           unit: 'Term 1',
         ),
       ],
+      'Math (Primary 4)': const [
+        WordItem(
+          id: 'g4_t1_m_1',
+          word: '45 + 37 = 82',
+          plainWord: '45 + 37 = 82',
+          translation: 'جمع عددين: 45 + 37 = 82',
+          hint: 'Add ones: 5 + 7 = 12, then tens: 40 + 30 + 12 = 82',
+          emoji: '🧮',
+          missingIndex: 9,
+          options: ['82', '72', '92', '80'],
+          category: 'Addition',
+          language: 'en',
+          unit: 'Term 1',
+        ),
+        WordItem(
+          id: 'g4_t1_m_2',
+          word: '6 x 7 = 42',
+          plainWord: '6 x 7 = 42',
+          translation: 'جدول الضرب: 6 × 7 = 42',
+          hint: 'Six groups of seven',
+          emoji: '✖️',
+          missingIndex: 8,
+          options: ['42', '36', '48', '49'],
+          category: 'Multiplication',
+          language: 'en',
+          unit: 'Term 1',
+        ),
+        WordItem(
+          id: 'g4_t1_m_3',
+          word: '90 - 46 = 44',
+          plainWord: '90 - 46 = 44',
+          translation: 'الطرح بإعادة التسمية: 90 - 46 = 44',
+          hint: '90 - 40 = 50, then 50 - 6 = 44',
+          emoji: '➖',
+          missingIndex: 9,
+          options: ['44', '54', '46', '34'],
+          category: 'Subtraction',
+          language: 'en',
+          unit: 'Term 1',
+        ),
+      ],
+      'Science (Primary 4)': const [
+        WordItem(
+          id: 'g4_t1_s_1',
+          word: 'ADAPTATION',
+          plainWord: 'ADAPTATION',
+          translation: 'التكيف',
+          hint: 'Characteristic that helps living things survive',
+          emoji: '🦎',
+          missingIndex: 2,
+          options: ['A', 'E', 'O', 'I'],
+          category: 'Adaptation',
+          language: 'en',
+          unit: 'Term 1',
+        ),
+        WordItem(
+          id: 'g4_t1_s_2',
+          word: 'HABITAT',
+          plainWord: 'HABITAT',
+          translation: 'الموطن الطبيعي',
+          hint: 'Environment where an organism lives',
+          emoji: '🏜️',
+          missingIndex: 2,
+          options: ['B', 'P', 'D', 'T'],
+          category: 'Habitats',
+          language: 'en',
+          unit: 'Term 1',
+        ),
+        WordItem(
+          id: 'g4_t1_s_3',
+          word: 'CAMOUFLAGE',
+          plainWord: 'CAMOUFLAGE',
+          translation: 'التخفي',
+          hint: 'Blending with surroundings to hide',
+          emoji: '🦉',
+          missingIndex: 2,
+          options: ['M', 'N', 'L', 'R'],
+          category: 'Survival',
+          language: 'en',
+          unit: 'Term 1',
+        ),
+      ],
     },
     'الترم الثاني': {
+      'اللغة العربية': const [
+        WordItem(
+          id: 'g4_t2_ar_1',
+          word: 'طَاقَة',
+          plainWord: 'طاقة',
+          translation: 'Energy',
+          hint: 'القدرة على بذل شغل مثل الطاقة الشمسية',
+          emoji: '☀️',
+          missingIndex: 2,
+          options: ['ا', 'و', 'ي', 'ه'],
+          category: 'البيئة والطاقة',
+          language: 'ar',
+          unit: 'الترم الثاني',
+        ),
+        WordItem(
+          id: 'g4_t2_ar_2',
+          word: 'تُرَاث',
+          plainWord: 'تراث',
+          translation: 'Heritage',
+          hint: 'ما تركه الأجداد من آثار وعادات',
+          emoji: '🏺',
+          missingIndex: 2,
+          options: ['ا', 'و', 'ي', 'ه'],
+          category: 'التراث',
+          language: 'ar',
+          unit: 'الترم الثاني',
+        ),
+        WordItem(
+          id: 'g4_t2_ar_3',
+          word: 'اِبْتِكَار',
+          plainWord: 'ابتكار',
+          translation: 'Innovation',
+          hint: 'إيجاد فكرة أو وسيلة جديدة مفيدة',
+          emoji: '💡',
+          missingIndex: 5,
+          options: ['ا', 'و', 'ي', 'ه'],
+          category: 'العلوم والابتكار',
+          language: 'ar',
+          unit: 'الترم الثاني',
+        ),
+      ],
       'English (Connect 4)': const [
         WordItem(
           id: 'g4_t2_en_1',
@@ -742,6 +840,88 @@ final Map<String, Map<String, Map<String, List<WordItem>>>> egyptCurriculum = {
           missingIndex: 5,
           options: ['O', 'A', 'U', 'E'],
           category: 'Nature',
+          language: 'en',
+          unit: 'Term 2',
+        ),
+      ],
+      'Math (Primary 4)': const [
+        WordItem(
+          id: 'g4_t2_m_1',
+          word: '24 / 4 = 6',
+          plainWord: '24 / 4 = 6',
+          translation: 'القسمة: 24 ÷ 4 = 6',
+          hint: '24 divided into 4 equal groups',
+          emoji: '➗',
+          missingIndex: 8,
+          options: ['6', '8', '4', '5'],
+          category: 'Division',
+          language: 'en',
+          unit: 'Term 2',
+        ),
+        WordItem(
+          id: 'g4_t2_m_2',
+          word: '8 x 9 = 72',
+          plainWord: '8 x 9 = 72',
+          translation: 'جدول الضرب: 8 × 9 = 72',
+          hint: 'Eight nines make 72',
+          emoji: '✖️',
+          missingIndex: 8,
+          options: ['72', '64', '81', '63'],
+          category: 'Multiplication',
+          language: 'en',
+          unit: 'Term 2',
+        ),
+        WordItem(
+          id: 'g4_t2_m_3',
+          word: '1/2 + 1/2 = 1',
+          plainWord: '1/2 + 1/2 = 1',
+          translation: 'الكسور: نصف + نصف = 1 صحيح',
+          hint: 'Two halves make one whole',
+          emoji: '🥧',
+          missingIndex: 12,
+          options: ['1', '2', '1/4', '3/2'],
+          category: 'Fractions',
+          language: 'en',
+          unit: 'Term 2',
+        ),
+      ],
+      'Science (Primary 4)': const [
+        WordItem(
+          id: 'g4_t2_s_1',
+          word: 'SOLAR',
+          plainWord: 'SOLAR',
+          translation: 'شمسي',
+          hint: 'Energy coming from the sun',
+          emoji: '☀️',
+          missingIndex: 2,
+          options: ['L', 'R', 'N', 'T'],
+          category: 'Energy',
+          language: 'en',
+          unit: 'Term 2',
+        ),
+        WordItem(
+          id: 'g4_t2_s_2',
+          word: 'GRAVITY',
+          plainWord: 'GRAVITY',
+          translation: 'الجاذبية',
+          hint: 'Force that pulls objects toward Earth',
+          emoji: '🍎',
+          missingIndex: 2,
+          options: ['A', 'E', 'O', 'I'],
+          category: 'Forces',
+          language: 'en',
+          unit: 'Term 2',
+        ),
+        WordItem(
+          id: 'g4_t2_s_3',
+          word: 'FRICTION',
+          plainWord: 'FRICTION',
+          translation: 'الاحتكاك',
+          hint: 'Force that slows moving objects down',
+          emoji: '🛑',
+          missingIndex: 2,
+          options: ['I', 'E', 'A', 'U'],
+          category: 'Motion',
           language: 'en',
           unit: 'Term 2',
         ),
@@ -1028,6 +1208,99 @@ const List<ExamQuestion> egyptGovernorateExams = [
     explanation: 'Add 5 each time: 15 + 5 = 20.',
   ),
 
+  // ================== GRADE 4 EXAMS (ARABIC, ENGLISH, MATH, SCIENCE) ==================
+  ExamQuestion(
+    id: 'ex_m_g4_t1_ar_1',
+    grade: 'الصف الرابع الابتدائي',
+    term: 'الترم الأول',
+    examType: 'monthly',
+    subject: 'Arabic',
+    difficulty: 'medium',
+    governorate: 'القاهرة',
+    questionText: 'معنى كلمة "تعاون" هو:',
+    choices: ['العمل المشترك لتحقيق هدف', 'الكسل والانتظار', 'السفر الطويل', 'اللعب فقط'],
+    correctIndex: 0,
+    explanation: 'التعاون هو مساعدة بعضنا البعض لإنجاز العمل بنجاح.',
+  ),
+  ExamQuestion(
+    id: 'ex_m_g4_t1_m_1',
+    grade: 'الصف الرابع الابتدائي',
+    term: 'الترم الأول',
+    examType: 'monthly',
+    subject: 'Math',
+    difficulty: 'medium',
+    governorate: 'الجيزة',
+    questionText: 'What is 6 x 7?',
+    choices: ['42', '36', '48', '49'],
+    correctIndex: 0,
+    explanation: '6 × 7 = 42.',
+  ),
+  ExamQuestion(
+    id: 'ex_m_g4_t1_s_1',
+    grade: 'الصف الرابع الابتدائي',
+    term: 'الترم الأول',
+    examType: 'monthly',
+    subject: 'Science',
+    difficulty: 'medium',
+    governorate: 'الإسكندرية',
+    questionText: 'What helps an animal blend with its environment to hide?',
+    choices: ['Camouflage', 'Friction', 'Gravity', 'Evaporation'],
+    correctIndex: 0,
+    explanation: 'Camouflage is a structural adaptation used for hiding.',
+  ),
+  ExamQuestion(
+    id: 'ex_mid_g4_t1_m_1',
+    grade: 'الصف الرابع الابتدائي',
+    term: 'الترم الأول',
+    examType: 'midterm',
+    subject: 'Math',
+    difficulty: 'hard',
+    governorate: 'الدقهلية',
+    questionText: 'A school has 8 classes, each with 25 students. How many students in total?',
+    choices: ['200', '180', '220', '150'],
+    correctIndex: 0,
+    explanation: '8 × 25 = 200 students.',
+  ),
+  ExamQuestion(
+    id: 'ex_mid_g4_t1_s_1',
+    grade: 'الصف الرابع الابتدائي',
+    term: 'الترم الأول',
+    examType: 'midterm',
+    subject: 'Science',
+    difficulty: 'hard',
+    governorate: 'القاهرة',
+    questionText: 'Which adaptation helps desert animals stay cool during hot days?',
+    choices: ['Resting in burrows', 'Thick fur in summer', 'Flying south', 'Hibernating in heat'],
+    correctIndex: 0,
+    explanation: 'Staying in cool burrows during hot hours is a behavioral adaptation.',
+  ),
+  ExamQuestion(
+    id: 'ex_fin_g4_t2_m_1',
+    grade: 'الصف الرابع الابتدائي',
+    term: 'الترم الثاني',
+    examType: 'final',
+    subject: 'Math',
+    difficulty: 'hard',
+    governorate: 'القاهرة',
+    questionText: 'What is 8 x 9?',
+    choices: ['72', '64', '81', '63'],
+    correctIndex: 0,
+    explanation: '8 × 9 = 72.',
+  ),
+  ExamQuestion(
+    id: 'ex_fin_g4_t2_s_1',
+    grade: 'الصف الرابع الابتدائي',
+    term: 'الترم الثاني',
+    examType: 'final',
+    subject: 'Science',
+    difficulty: 'hard',
+    governorate: 'الجيزة',
+    questionText: 'Which force pulls objects down toward the center of the Earth?',
+    choices: ['Gravity', 'Friction', 'Wind', 'Sound'],
+    correctIndex: 0,
+    explanation: 'Gravity is the pulling force of the Earth.',
+  ),
+
   // ================== EXISTING ENGLISH EXAMS ==================
   ExamQuestion(
     id: 'ex_m_1',
@@ -1259,7 +1532,7 @@ class CurriculumData {
     required String term,
     required String examType, // 'monthly' | 'midterm' | 'final'
     String governorate = 'الكل',
-    String subject = 'all', // 'all' | 'Math' | 'English'
+    String subject = 'all', // 'all' | 'Math' | 'English' | 'Arabic' | 'Science'
     String difficulty = 'all', // 'all' | 'easy' | 'medium' | 'hard'
   }) {
     return egyptGovernorateExams.where((q) {
@@ -1308,31 +1581,40 @@ class CurriculumData {
     String grade = 'الصف الأول الابتدائي',
   }) {
     final normalizedLang = language.toLowerCase();
-    final isMath = normalizedLang.contains('math');
-    final isEnglish = !isMath && normalizedLang.startsWith('en');
+    final isScience = normalizedLang.contains('science');
+    final isMath = !isScience && normalizedLang.contains('math');
+    final isEnglish = !isScience && !isMath && normalizedLang.startsWith('en');
     final normalizedTerm = (unit == 'الترم الثاني' || unit == 'Term 2')
         ? 'الترم الثاني'
         : 'الترم الأول';
 
     final availableSubjects = subjectsFor(grade: grade, term: normalizedTerm);
-    final subject = isMath
+    final subject = isScience
         ? availableSubjects.firstWhere(
-            (s) => s.toLowerCase().contains('math'),
-            orElse: () => 'Math (Primary 1)',
+            (s) => s.toLowerCase().contains('science'),
+            orElse: () => 'Science (Primary 4)',
           )
-        : isEnglish
+        : isMath
             ? availableSubjects.firstWhere(
-                (s) => s.toLowerCase().contains('english'),
+                (s) => s.toLowerCase().contains('math'),
                 orElse: () => grade == 'الصف الرابع الابتدائي'
-                    ? 'English (Connect 4)'
-                    : 'English (Connect 1)',
+                    ? 'Math (Primary 4)'
+                    : 'Math (Primary 1)',
               )
-            : availableSubjects.firstWhere(
-                (s) =>
-                    !s.toLowerCase().contains('english') &&
-                    !s.toLowerCase().contains('math'),
-                orElse: () => 'اللغة العربية',
-              );
+            : isEnglish
+                ? availableSubjects.firstWhere(
+                    (s) => s.toLowerCase().contains('english'),
+                    orElse: () => grade == 'الصف الرابع الابتدائي'
+                        ? 'English (Connect 4)'
+                        : 'English (Connect 1)',
+                  )
+                : availableSubjects.firstWhere(
+                    (s) =>
+                        !s.toLowerCase().contains('english') &&
+                        !s.toLowerCase().contains('math') &&
+                        !s.toLowerCase().contains('science'),
+                    orElse: () => 'اللغة العربية',
+                  );
 
     return wordsFor(
       grade: grade,

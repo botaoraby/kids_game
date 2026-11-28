@@ -8,7 +8,12 @@ import '../theme/app_theme.dart';
 /// Progress report for parents. A small maths question keeps young
 /// children out of it.
 class ProgressReportScreen extends StatefulWidget {
-  const ProgressReportScreen({super.key});
+  final String grade;
+
+  const ProgressReportScreen({
+    super.key,
+    this.grade = 'الصف الأول الابتدائي',
+  });
 
   @override
   State<ProgressReportScreen> createState() => _ProgressReportScreenState();
@@ -51,7 +56,7 @@ class _ProgressReportScreenState extends State<ProgressReportScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('تقرير ولي الأمر 👨‍👩‍👧')),
       body: SafeArea(
-        child: _unlocked ? const _ReportBody() : _buildGate(),
+        child: _unlocked ? _ReportBody(grade: widget.grade) : _buildGate(),
       ),
     );
   }
@@ -133,9 +138,9 @@ class _PracticeWord {
 }
 
 class _ReportBody extends StatelessWidget {
-  const _ReportBody();
+  final String grade;
 
-  static const String _grade = 'الصف الأول الابتدائي';
+  const _ReportBody({required this.grade});
 
   Future<_ReportData> _load() async {
     final stats = await ProgressService.getStats();
@@ -144,15 +149,33 @@ class _ReportBody extends StatelessWidget {
     final sections = <_SectionProgress>[];
     final practice = <_PracticeWord>[];
 
-    for (final lang in ['ar', 'en']) {
-      final units = CurriculumData.getUnitsForLanguage(lang);
+    final subjectCodes = grade.contains('الرابع')
+        ? const [
+            ('ar', 'اللغة العربية'),
+            ('en', 'English'),
+            ('math', 'Math'),
+            ('science', 'Science'),
+          ]
+        : const [
+            ('ar', 'اللغة العربية'),
+            ('en', 'English'),
+            ('math', 'Math'),
+          ];
+
+    for (final (code, name) in subjectCodes) {
+      final units = CurriculumData.getUnitsForLanguage(
+        code == 'ar' ? 'ar' : 'en',
+      );
       for (int i = 0; i < units.length; i++) {
-        final words = CurriculumData.getWordsByUnit(lang, units[i], grade: _grade);
+        final words = CurriculumData.getWordsByUnit(
+          code,
+          units[i],
+          grade: grade,
+        );
         if (words.isEmpty) continue;
-        final label =
-            '${lang == 'ar' ? 'لغتي العربية' : 'English'} - ${i == 0 ? 'الترم الأول' : 'الترم الثاني'}';
+        final termLabel = i == 0 ? 'الترم الأول' : 'الترم الثاني';
         sections.add(_SectionProgress(
-          label,
+          '$name - $termLabel',
           words.where((w) => learned.contains(w.id)).length,
           words.length,
         ));
@@ -184,13 +207,22 @@ class _ReportBody extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                Text(
+                  'تقرير: $grade',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.primaryBlue,
+                  ),
+                ),
+                const SizedBox(height: 10),
                 Wrap(
                   spacing: 10,
                   runSpacing: 10,
                   alignment: WrapAlignment.center,
                   children: [
                     _StatTile(emoji: '⭐', value: '${s.stars}', label: 'نجمة'),
-                    _StatTile(emoji: '📚', value: '${s.learnedWords}', label: 'كلمة متعلَّمة'),
+                    _StatTile(emoji: '📚', value: '${s.learnedWords}', label: 'متعلَّم'),
                     _StatTile(emoji: '🔥', value: '${s.streak}', label: 'أيام متتالية'),
                     _StatTile(emoji: '🎮', value: '${s.gamesPlayed}', label: 'لعبة مكتملة'),
                     _StatTile(emoji: '🎯', value: '${s.perfectGames}', label: 'بلا أخطاء'),
@@ -227,7 +259,7 @@ class _ReportBody extends StatelessWidget {
                   ),
                 const SizedBox(height: 14),
                 const Text(
-                  'كلمات تحتاج تدريباً إضافياً',
+                  'عناصر تحتاج تدريباً إضافياً',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 10),

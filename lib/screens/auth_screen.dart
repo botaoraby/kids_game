@@ -16,13 +16,20 @@ class _AuthScreenState extends State<AuthScreen> {
     '🦁', '🐼', '🦊', '🐯', '🐸', '🐵', '🦄', '🐙',
   ];
 
+  static const List<String> _grades = [
+    'الصف الأول الابتدائي',
+    'الصف الرابع الابتدائي',
+  ];
+
   final AuthService _authService = AuthService();
   final TextEditingController _userController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passController = TextEditingController();
 
   bool _isRegisterMode = false;
   bool _isLoading = false;
   String _avatar = AuthService.defaultAvatar;
+  String _selectedGrade = AuthService.defaultGrade;
   String? _errorMessage;
 
   Future<void> _submit() async {
@@ -35,6 +42,8 @@ class _AuthScreenState extends State<AuthScreen> {
         ? await _authService.registerUser(
             username: _userController.text,
             password: _passController.text,
+            email: _emailController.text,
+            grade: _selectedGrade,
             avatar: _avatar,
           )
         : await _authService.loginUser(
@@ -59,9 +68,120 @@ class _AuthScreenState extends State<AuthScreen> {
     }
   }
 
+  Future<void> _showResetPasswordDialog() async {
+    final resetUserCtrl = TextEditingController(text: _userController.text);
+    final resetEmailCtrl = TextEditingController(text: _emailController.text);
+    final resetPassCtrl = TextEditingController();
+    String? dialogError;
+    bool saving = false;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) {
+            return AlertDialog(
+              title: const Text('إعادة تعيين كلمة المرور 🔑'),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextField(
+                      controller: resetUserCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'اسم المستخدم',
+                        prefixIcon: Icon(Icons.person),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: resetEmailCtrl,
+                      keyboardType: TextInputType.emailAddress,
+                      decoration: const InputDecoration(
+                        labelText: 'البريد الإلكتروني المسجل',
+                        prefixIcon: Icon(Icons.email),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: resetPassCtrl,
+                      obscureText: true,
+                      decoration: const InputDecoration(
+                        labelText: 'كلمة المرور الجديدة',
+                        prefixIcon: Icon(Icons.lock_reset),
+                      ),
+                    ),
+                    if (dialogError != null) ...[
+                      const SizedBox(height: 10),
+                      Text(
+                        dialogError!,
+                        style: TextStyle(
+                          color: Colors.red.shade700,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: saving ? null : () => Navigator.pop(ctx),
+                  child: const Text('إلغاء'),
+                ),
+                FilledButton(
+                  onPressed: saving
+                      ? null
+                      : () async {
+                          setDialogState(() {
+                            saving = true;
+                            dialogError = null;
+                          });
+                          final err = await _authService.resetPassword(
+                            username: resetUserCtrl.text,
+                            email: resetEmailCtrl.text,
+                            newPassword: resetPassCtrl.text,
+                          );
+                          if (!ctx.mounted) return;
+                          if (err != null) {
+                            setDialogState(() {
+                              saving = false;
+                              dialogError = err;
+                            });
+                            return;
+                          }
+                          Navigator.pop(ctx);
+                          if (!mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('تم تحديث كلمة المرور بنجاح، يمكنك تسجيل الدخول الآن'),
+                            ),
+                          );
+                        },
+                  child: saving
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Text('تحديث كلمة المرور'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+
+    resetUserCtrl.dispose();
+    resetEmailCtrl.dispose();
+    resetPassCtrl.dispose();
+  }
+
   @override
   void dispose() {
     _userController.dispose();
+    _emailController.dispose();
     _passController.dispose();
     super.dispose();
   }
@@ -80,8 +200,8 @@ class _AuthScreenState extends State<AuthScreen> {
                 children: [
                   Mascot(
                     message: _isRegisterMode
-                        ? 'أهلاً بالبطل الجديد! اختر صورتك واسمك 🎉'
-                        : 'مرحباً بك في أذكياء الصف الأول! 🌟',
+                        ? 'أهلاً بالبطل الجديد! اختر صورتك وسنتك الدراسية 🎉'
+                        : 'مرحباً بك في أذكياء المدارس! 🌟',
                   ),
                   const SizedBox(height: 20),
                   Card(
@@ -140,6 +260,34 @@ class _AuthScreenState extends State<AuthScreen> {
                               prefixIcon: Icon(Icons.person),
                             ),
                           ),
+                          if (_isRegisterMode) ...[
+                            const SizedBox(height: 14),
+                            TextField(
+                              controller: _emailController,
+                              keyboardType: TextInputType.emailAddress,
+                              style: const TextStyle(fontSize: 18),
+                              decoration: const InputDecoration(
+                                labelText: 'البريد الإلكتروني',
+                                prefixIcon: Icon(Icons.email),
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+                            DropdownButtonFormField<String>(
+                              value: _selectedGrade,
+                              decoration: const InputDecoration(
+                                labelText: 'السنة الدراسية',
+                                prefixIcon: Icon(Icons.school),
+                              ),
+                              items: _grades
+                                  .map((g) => DropdownMenuItem(value: g, child: Text(g)))
+                                  .toList(),
+                              onChanged: (val) {
+                                if (val != null) {
+                                  setState(() => _selectedGrade = val);
+                                }
+                              },
+                            ),
+                          ],
                           const SizedBox(height: 14),
                           TextField(
                             controller: _passController,
@@ -151,8 +299,16 @@ class _AuthScreenState extends State<AuthScreen> {
                             ),
                             onSubmitted: (_) => _submit(),
                           ),
+                          if (!_isRegisterMode)
+                            Align(
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: TextButton(
+                                onPressed: _showResetPasswordDialog,
+                                child: const Text('نسيت كلمة المرور؟ إعادة تعيين'),
+                              ),
+                            ),
                           if (_errorMessage != null) ...[
-                            const SizedBox(height: 12),
+                            const SizedBox(height: 8),
                             Text(
                               _errorMessage!,
                               style: TextStyle(
@@ -162,7 +318,7 @@ class _AuthScreenState extends State<AuthScreen> {
                               textAlign: TextAlign.center,
                             ),
                           ],
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 16),
                           SizedBox(
                             width: double.infinity,
                             child: FilledButton(
