@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
+import '../services/daily_challenge_service.dart';
 import '../services/progress_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/mascot.dart';
 import 'auth_screen.dart';
 import 'badges_screen.dart';
+import 'daily_practice_screen.dart';
 import 'exam_screen.dart';
 import 'level_selection_screen.dart';
 import 'progress_report_screen.dart';
@@ -27,6 +29,8 @@ class _HomeScreenState extends State<HomeScreen> {
   int _streak = 0;
   String _avatar = AuthService.defaultAvatar;
   String _grade = kGrade1;
+  bool _dailyDone = false;
+  int _mistakeCount = 0;
 
   @override
   void initState() {
@@ -41,24 +45,29 @@ class _HomeScreenState extends State<HomeScreen> {
     final avatar = await _authService.getAvatar(widget.username);
     final savedGrade =
         await _authService.getSavedGrade(username: widget.username) ?? kGrade1;
+    final dailyDone = await DailyChallengeService.isCompletedToday(savedGrade);
+    final mistakes =
+        await DailyChallengeService.getMistakeWordsForGrade(savedGrade);
+
     if (!mounted) return;
     setState(() {
       _stars = stars;
       _streak = streak;
       _avatar = avatar;
       _grade = savedGrade;
+      _dailyDone = dailyDone;
+      _mistakeCount = mistakes.length;
     });
   }
 
   Future<void> _changeGrade(String newGrade) async {
     await _authService.saveGrade(newGrade, username: widget.username);
-    if (!mounted) return;
-    setState(() => _grade = newGrade);
+    await _refresh();
   }
 
   Future<void> _open(Widget screen) async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
-    _refresh();
+    await _refresh();
   }
 
   Future<void> _logout() async {
@@ -184,6 +193,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 _buildGradeSelector(),
                 const SizedBox(height: 16),
                 Mascot(message: _mascotMessage),
+                const SizedBox(height: 14),
+                _buildDailyChallengeCard(),
+                if (_mistakeCount > 0) ...[
+                  const SizedBox(height: 10),
+                  _buildMistakePracticeCard(),
+                ],
                 const SizedBox(height: 20),
                 Text(
                   'اختر المادة الدراسية ($_grade): 📖',
@@ -234,6 +249,53 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDailyChallengeCard() {
+    return Card(
+      elevation: 3,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: ListTile(
+        leading: const Text('🎯', style: TextStyle(fontSize: 32)),
+        title: Text(
+          _dailyDone ? 'أنهيت تحدي اليوم بنجاح!' : 'تحدي اليوم السريع (5 أسئلة)',
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        ),
+        subtitle: Text(
+          _dailyDone
+              ? 'يمكنك إعادة المحاولة أو العودة غداً لمكافأة يومية جديدة'
+              : 'أكمل التحدي في $_grade واحصل على نجوم إضافية',
+        ),
+        trailing: FilledButton(
+          onPressed: () => _open(DailyChallengeScreen(grade: _grade)),
+          child: Text(_dailyDone ? 'إعادة' : 'ابدأ'),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMistakePracticeCard() {
+    return Card(
+      elevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: ListTile(
+        leading: const Text('🛠️', style: TextStyle(fontSize: 30)),
+        title: Text(
+          'مراجعة الأخطاء ($_mistakeCount)',
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        ),
+        subtitle: const Text('تدرّب على الكلمات والمفاهيم التي أخطأت فيها سابقاً'),
+        trailing: OutlinedButton(
+          onPressed: () async {
+            final words =
+                await DailyChallengeService.getMistakeWordsForGrade(_grade);
+            if (!mounted || words.isEmpty) return;
+            await _open(MistakePracticeScreen(grade: _grade, words: words));
+          },
+          child: const Text('مراجعة'),
         ),
       ),
     );

@@ -1,6 +1,4 @@
-import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import '../models/word_item.dart';
 import '../services/feedback_service.dart';
 import '../services/progress_service.dart';
@@ -8,8 +6,8 @@ import '../services/tts_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/lang.dart';
 import '../widgets/game_result_dialog.dart';
-import '../widgets/letter_tile.dart';
 
+/// Tap letters or math equation parts in order to build the target answer.
 class GameSpellingBeeScreen extends StatefulWidget {
   final List<WordItem> words;
   final String title;
@@ -25,137 +23,164 @@ class GameSpellingBeeScreen extends StatefulWidget {
 }
 
 class _GameSpellingBeeScreenState extends State<GameSpellingBeeScreen> {
-  late List<WordItem> _words;
-  late List<String> _shuffledLetters;
-  final List<String> _assembledLetters = [];
-  late ConfettiController _confettiController;
-
-  int _currentIndex = 0;
-  bool _isSuccess = false;
-  bool _hadMistake = false;
-  int _wrongTick = 0;
-  int? _wrongIndex;
-
-  int _firstTryCorrect = 0;
+  late List<WordItem> _roundWords;
+  int _index = 0;
+  List<String> _targetParts = [];
+  List<_Tile> _tiles = [];
+  List<int?> _slots = [];
+  int _score = 0;
   int _starsEarned = 0;
-
-  WordItem get currentWord => _words[_currentIndex];
+  int _mistakes = 0;
+  bool _solved = false;
 
   @override
   void initState() {
     super.initState();
-    _confettiController = ConfettiController(duration: const Duration(seconds: 2));
-    _startGame();
-  }
-
-  @override
-  void dispose() {
-    _confettiController.dispose();
-    TtsService().stop();
-    super.dispose();
-  }
-
-  void _startGame() {
-    _words = [...widget.words]..shuffle();
-    _currentIndex = 0;
-    _firstTryCorrect = 0;
-    _starsEarned = 0;
-    _initCurrentWord();
-  }
-
-  void _initCurrentWord() {
-    _assembledLetters.clear();
-    _isSuccess = false;
-    _hadMistake = false;
-    _wrongIndex = null;
-
-    final target = currentWord.plainWord.split('');
-    var letters = [...target]..shuffle();
-    // Avoid showing the letters already in the right order.
-    if (target.length > 1) {
-      for (int tries = 0; tries < 5 && _sameOrder(letters, target); tries++) {
-        letters = [...target]..shuffle();
-      }
+    _roundWords = List.of(widget.words)..shuffle();
+    if (_roundWords.length > 8) {
+      _roundWords = _roundWords.take(8).toList();
     }
-    _shuffledLetters = letters;
-    _speak();
+    _startRound();
   }
 
-  bool _sameOrder(List<String> a, List<String> b) {
-    for (int i = 0; i < a.length; i++) {
-      if (a[i] != b[i]) return false;
+  List<String> _tokenizeAnswer(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return const [];
+
+    // في المعادلات والأنماط الحسابية، نقسّم حسب المسافات أو الرموز الحسابية مع الإبقاء على الأرقام متعددة الخانات
+    final hasMathSymbols = RegExp(r'[+\-*/=<>]').hasMatch(trimmed);
+    if (hasMathSymbols) {
+      final matches = RegExp(r'\d+|[+\-*/=<>]').allMatches(trimmed);
+      final tokens = matches
+          .map((m) => m.group(0)?.trim() ?? '')
+          .where((t) => t.isNotEmpty)
+          .toList();
+      if (tokens.length >= 2) return tokens;
     }
-    return true;
+
+    return trimmed.runes
+        .map((r) => String.fromCharCode(r))
+        .where((ch) => ch.trim().isNotEmpty)
+        .toList();
   }
 
-  void _speak() {
-    TtsService().speak(currentWord.word, currentWord.language);
-  }
+  void _startRound() {
+    final word = _roundWords[_index];
+    _targetParts = _tokenizeAnswer(word.plainWord);
+    final indexed = <_Tile>[
+      for (int i = 0; i < _targetParts.length; i++)
+        _Tile(id: i, part: _targetParts[i]),
+    ]..shuffle();
 
-  void _onLetterTap(int index) {
-    if (_isSuccess) return;
-
-    final tappedLetter = _shuffledLetters[index];
-    final targetWord = currentWord.plainWord;
-    final nextExpectedIndex = _assembledLetters.length;
-
-    if (tappedLetter == targetWord[nextExpectedIndex]) {
-      setState(() {
-        _assembledLetters.add(tappedLetter);
-        _shuffledLetters.removeAt(index);
-        _wrongIndex = null;
-      });
-      if (_assembledLetters.length == targetWord.length) {
-        _onWordCompleted();
-      }
-    } else {
-      setState(() {
-        _hadMistake = true;
-        _wrongIndex = index;
-        _wrongTick++;
-      });
-      FeedbackService.wrong(currentWord.language);
-      ProgressService.recordMistake(currentWord.id);
-    }
-  }
-
-  Future<void> _onWordCompleted() async {
-    final stars = _hadMistake ? 2 : 4;
     setState(() {
-      _isSuccess = true;
-      _starsEarned += stars;
-      if (!_hadMistake) _firstTryCorrect++;
+      _tiles = indexed;
+      _slots = List<int?>.filled(_targetParts.length, null);
+      _solved = false;
     });
-    FeedbackService.correct();
-    _confettiController.play();
-    _speak();
-    await ProgressService.addStars(stars);
-    await ProgressService.markWordLearned(currentWord.id);
 
-    await Future.delayed(const Duration(milliseconds: 1800));
-    if (!mounted) return;
+  }
 
-    if (_currentIndex < _words.length - 1) {
+  void _tapTile(int tileId) {
+    if (_solved) return;
+    if (_slots.contains(tileId)) return;
+    final emptySlot = _slots.indexOf(null);
+    if (emptySlot == -1) return;
+
+    setState(() {
+      _slots[emptySlot] = tileId;
+    });
+    _checkProgress();
+  }
+
+  void _tapSlot(int slotIndex) {
+    if (_solved) return;
+    if (_slots[slotIndex] == null) return;
+    setState(() {
+      _slots[slotIndex] = null;
+    });
+  }
+
+  void _useHint() {
+    if (_solved) return;
+    final nextSlot = _slots.indexOf(null);
+    if (nextSlot == -1) return;
+
+    // إذا كان هناك عنصر موضوع في غير مكانه الصحيح في nextSlot أو قبله، نرجعه أولاً
+    for (int i = 0; i <= nextSlot; i++) {
+      final currentTileId = _slots[i];
+      if (currentTileId != null && _tiles[currentTileId].part != _targetParts[i]) {
+        setState(() {
+          _slots[i] = null;
+        });
+        return;
+      }
+    }
+
+    final expectedPart = _targetParts[nextSlot];
+    final matchingTile = _tiles.firstWhere(
+      (t) => t.part == expectedPart && !_slots.contains(t.id),
+      orElse: () => _tiles.firstWhere((t) => !_slots.contains(t.id)),
+    );
+
+    setState(() {
+      _slots[nextSlot] = matchingTile.id;
+    });
+    _checkProgress();
+  }
+
+  void _checkProgress() {
+    if (_slots.any((s) => s == null)) return;
+    final built = [for (final id in _slots) _tiles[id!].part].join();
+    final expected = _targetParts.join();
+    final word = _roundWords[_index];
+
+    if (built == expected) {
+      final earned = _mistakes == 0 ? 3 : 2;
       setState(() {
-        _currentIndex++;
-        _initCurrentWord();
+        _solved = true;
+        _score++;
+        _starsEarned += earned;
       });
+      FeedbackService.correct();
     } else {
-      _finish();
+      _mistakes++;
+      FeedbackService.wrong(word.plainWord);
+      ProgressService.recordMistake(word.id);
+      Future.delayed(const Duration(milliseconds: 550), () {
+        if (!mounted || _solved) return;
+        setState(() {
+          _slots = List<int?>.filled(_targetParts.length, null);
+        });
+      });
     }
   }
 
-  Future<void> _finish() async {
+  Future<void> _next() async {
+    if (_index + 1 < _roundWords.length) {
+      _index++;
+      _mistakes = 0;
+      _startRound();
+      return;
+    }
+
+    if (!mounted) return;
     final replay = await GameResultDialog.show(
       context,
-      language: currentWord.language,
-      correct: _firstTryCorrect,
-      total: _words.length,
+      language: _roundWords.first.language,
+      correct: _score,
+      total: _roundWords.length,
       starsEarned: _starsEarned,
     );
     if (!mounted) return;
     if (replay) {
-      setState(_startGame);
+      setState(() {
+        _roundWords.shuffle();
+        _index = 0;
+        _score = 0;
+        _starsEarned = 0;
+        _mistakes = 0;
+      });
+      _startRound();
     } else {
       Navigator.of(context).pop();
     }
@@ -163,176 +188,222 @@ class _GameSpellingBeeScreenState extends State<GameSpellingBeeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final word = currentWord;
-    final lang = word.language;
-    final progress = (_currentIndex + (_isSuccess ? 1 : 0)) / _words.length;
+    final word = _roundWords[_index];
+    final isEnglish = looksEnglish(word.plainWord);
 
-    return Directionality(
-      textDirection: dirFor(lang),
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(widget.title),
-          actions: [
-            IconButton(
-              tooltip: tr(lang, ar: 'استمع', en: 'Listen'),
-              icon: const Icon(Icons.volume_up_rounded, size: 32, color: AppTheme.primaryBlue),
-              onPressed: _speak,
-            ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        body: Stack(
-          children: [
-            SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 8.0),
-                child: Column(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: LinearProgressIndicator(
-                        value: progress,
-                        minHeight: 12,
-                        backgroundColor: Colors.grey.shade200,
-                        valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.mintGreen),
+    return Scaffold(
+      appBar: AppBar(title: Text('${widget.title} • ترتيب العناصر')),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                children: [
+                  LinearProgressIndicator(
+                    value: (_index + (_solved ? 1 : 0)) / _roundWords.length,
+                    minHeight: 10,
+                    borderRadius: BorderRadius.circular(10),
+                    backgroundColor: Colors.grey.shade200,
+                    valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.primaryBlue),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'البطاقة ${_index + 1} من ${_roundWords.length}',
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      tr(lang,
-                          ar: 'الكلمة ${_currentIndex + 1} من ${_words.length}',
-                          en: 'Word ${_currentIndex + 1} of ${_words.length}'),
-                      style: TextStyle(color: Colors.grey.shade600, fontWeight: FontWeight.bold),
-                    ),
-                    Expanded(
-                      child: Center(
-                        child: SingleChildScrollView(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(word.emoji, style: const TextStyle(fontSize: 84))
-                                  .animate(key: ValueKey(word.id))
-                                  .scale(duration: 400.ms, curve: Curves.easeOutBack),
-                              const SizedBox(height: 8),
-                              Text(
-                                word.translation,
-                                style: const TextStyle(
-                                  fontSize: 20,
-                                  color: Colors.black54,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(height: 10),
-                              FilledButton.icon(
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: AppTheme.brightYellow,
-                                  foregroundColor: AppTheme.textDark,
-                                ),
-                                onPressed: _speak,
-                                icon: const Icon(Icons.volume_up_rounded, size: 28),
-                                label: Text(tr(lang, ar: 'اسمع الكلمة', en: 'Hear the word')),
-                              ),
-                              const SizedBox(height: 22),
-                              _buildSlots(word),
-                              const SizedBox(height: 26),
-                              Text(
-                                tr(lang,
-                                    ar: 'رتّب الحروف لتكوين الكلمة 🐝',
-                                    en: 'Tap the letters in order 🐝'),
-                                style: const TextStyle(
-                                  fontSize: 19,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppTheme.textDark,
-                                ),
-                              ),
-                              const SizedBox(height: 14),
-                              Wrap(
-                                alignment: WrapAlignment.center,
-                                spacing: 12,
-                                runSpacing: 12,
-                                children: [
-                                  for (int i = 0; i < _shuffledLetters.length; i++)
-                                    _buildPoolTile(i),
-                                ],
-                              ),
-                            ],
+                      TextButton.icon(
+                        onPressed: _solved ? null : _useHint,
+                        icon: const Icon(Icons.lightbulb_outline_rounded),
+                        label: const Text('تلميح'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(word.emoji, style: const TextStyle(fontSize: 58)),
+                  const SizedBox(height: 6),
+                  Text(
+                    word.translation,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    word.hint,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
+                  ),
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      TtsService().speak(word.plainWord, word.language);
+                    },
+                    icon: const Icon(Icons.volume_up_rounded),
+                    label: Text(word.language == 'en' ? 'Hear it' : 'استمع'),
+                  ),
+                  const Spacer(),
+                  Directionality(
+                    textDirection: isEnglish ? TextDirection.ltr : TextDirection.rtl,
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        for (int i = 0; i < _slots.length; i++)
+                          _SlotBox(
+                            part: _slots[i] == null ? null : _tiles[_slots[i]!].part,
+                            solved: _solved,
+                            onTap: () => _tapSlot(i),
                           ),
+                      ],
+                    ),
+                  ),
+                  const Spacer(),
+                  const Text(
+                    'اضغط على الأجزاء بالترتيب الصحيح 🐝',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 12),
+                  Directionality(
+                    textDirection: isEnglish ? TextDirection.ltr : TextDirection.rtl,
+                    child: Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        for (final tile in _tiles)
+                          _PartButton(
+                            part: tile.part,
+                            used: _slots.contains(tile.id),
+                            onTap: () => _tapTile(tile.id),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const Spacer(),
+                  if (_solved)
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton(
+                        onPressed: _next,
+                        child: Text(
+                          _index + 1 < _roundWords.length ? 'التالي' : 'إنهاء اللعبة',
                         ),
                       ),
                     ),
-                  ],
-                ),
+                ],
               ),
             ),
-            Align(
-              alignment: Alignment.topCenter,
-              child: ConfettiWidget(
-                confettiController: _confettiController,
-                blastDirectionality: BlastDirectionality.explosive,
-                shouldLoop: false,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
+}
 
-  Widget _buildSlots(WordItem word) {
-    return Wrap(
-      alignment: WrapAlignment.center,
-      spacing: 8,
-      runSpacing: 8,
-      children: List.generate(word.plainWord.length, (i) {
-        final hasLetter = i < _assembledLetters.length;
-        return Container(
-          width: 54,
-          height: 64,
-          decoration: BoxDecoration(
-            color: hasLetter ? AppTheme.mintGreen : Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: hasLetter
-                  ? AppTheme.mintGreen
-                  : AppTheme.primaryBlue.withValues(alpha: 0.4),
-              width: 2.5,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.04),
-                blurRadius: 6,
-                offset: const Offset(0, 3),
-              ),
-            ],
+class _Tile {
+  final int id;
+  final String part;
+
+  const _Tile({required this.id, required this.part});
+}
+
+class _SlotBox extends StatelessWidget {
+  final String? part;
+  final bool solved;
+  final VoidCallback onTap;
+
+  const _SlotBox({
+    required this.part,
+    required this.solved,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final filled = part != null;
+    final wide = (part?.length ?? 1) > 1;
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        constraints: BoxConstraints(minWidth: wide ? 56 : 44),
+        height: 52,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: solved
+              ? AppTheme.mintGreen.withValues(alpha: 0.2)
+              : filled
+                  ? AppTheme.primaryBlue.withValues(alpha: 0.12)
+                  : Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: solved
+                ? AppTheme.mintGreen
+                : filled
+                    ? AppTheme.primaryBlue
+                    : Colors.grey.shade300,
+            width: 2,
           ),
-          alignment: Alignment.center,
-          child: Text(
-            hasLetter ? _assembledLetters[i] : '',
-            style: const TextStyle(
-              fontSize: 32,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
+        ),
+        child: Text(
+          part ?? '',
+          style: const TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+            color: AppTheme.textDark,
           ),
-        );
-      }),
+        ),
+      ),
     );
   }
+}
 
-  Widget _buildPoolTile(int index) {
-    final isWrong = _wrongIndex == index;
-    final tile = LetterTile(
-      letter: _shuffledLetters[index],
-      color: isWrong ? AppTheme.playfulCoral : AppTheme.brightYellow,
-      textColor: isWrong ? Colors.white : AppTheme.textDark,
-      size: 72,
-      onTap: () => _onLetterTap(index),
+class _PartButton extends StatelessWidget {
+  final String part;
+  final bool used;
+  final VoidCallback onTap;
+
+  const _PartButton({
+    required this.part,
+    required this.used,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final wide = part.length > 1;
+    return AnimatedOpacity(
+      duration: const Duration(milliseconds: 150),
+      opacity: used ? 0.28 : 1,
+      child: Material(
+        color: AppTheme.brightYellow,
+        borderRadius: BorderRadius.circular(16),
+        elevation: used ? 0 : 3,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: used ? null : onTap,
+          child: Container(
+            constraints: BoxConstraints(minWidth: wide ? 60 : 50),
+            height: 54,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            alignment: Alignment.center,
+            child: Text(
+              part,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.textDark,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
-    if (isWrong) {
-      return tile
-          .animate(key: ValueKey('wrong_$_wrongTick'))
-          .shake(hz: 5, duration: 400.ms);
-    }
-    return tile;
   }
 }
