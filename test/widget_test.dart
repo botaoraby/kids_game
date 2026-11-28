@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kids_game/data/curriculum_data.dart';
-import 'package:kids_game/models/word_item.dart';
+import 'package:kids_grade1_flutter_game/data/curriculum_data.dart';
+import 'package:kids_grade1_flutter_game/models/word_item.dart';
 
 void main() {
   group('Grade 1 curriculum data', () {

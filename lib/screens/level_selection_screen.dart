@@ -3,14 +3,15 @@ import '../data/curriculum_data.dart';
 import '../models/word_item.dart';
 import '../services/progress_service.dart';
 import '../theme/app_theme.dart';
+import 'exam_screen.dart';
 import 'game_flashcards.dart';
 import 'game_matching.dart';
 import 'game_missing_letters.dart';
 import 'game_spelling_bee.dart';
 
-/// Lets the child pick a term and one of the four games for a subject.
+/// Lets the child pick a term and one of the games or exam mode for a subject.
 class LevelSelectionScreen extends StatefulWidget {
-  /// 'ar' or 'en'
+  /// 'ar', 'en', or 'math'
   final String language;
   final String grade;
 
@@ -28,15 +29,21 @@ class _LevelSelectionScreenState extends State<LevelSelectionScreen> {
   int _unitIndex = 0;
   int _learned = 0;
 
-  bool get _isEnglish => widget.language == 'en';
+  bool get _isMath => widget.language.toLowerCase().contains('math');
+  bool get _isEnglish => !_isMath && widget.language.toLowerCase().startsWith('en');
 
-  List<String> get _units => CurriculumData.getUnitsForLanguage(widget.language);
+  List<String> get _units => CurriculumData.getUnitsForLanguage(_isEnglish ? 'en' : 'ar');
 
   List<WordItem> get _words => CurriculumData.getWordsByUnit(
         widget.language,
         _units[_unitIndex],
         grade: widget.grade,
       );
+
+  String get _currentTerm =>
+      (_units[_unitIndex] == 'الترم الثاني' || _units[_unitIndex] == 'Term 2')
+          ? 'الترم الثاني'
+          : 'الترم الأول';
 
   @override
   void initState() {
@@ -58,30 +65,34 @@ class _LevelSelectionScreenState extends State<LevelSelectionScreen> {
   @override
   Widget build(BuildContext context) {
     final words = _words;
-    final title = _isEnglish ? 'English (Connect 1)' : 'لغتي العربية';
+    final title = _isMath
+        ? 'Math (أولى ابتدائي)'
+        : _isEnglish
+            ? 'English (Connect 1)'
+            : 'لغتي العربية';
     final progress = words.isEmpty ? 0.0 : _learned / words.length;
 
     final games = <_GameInfo>[
       _GameInfo(
         emoji: '🧩',
-        title: 'أكمل الحرف الناقص',
-        subtitle: 'اختر الحرف الذي يكمل الكلمة',
+        title: _isMath ? 'أكمل الناتج أو الرقم' : 'أكمل الحرف الناقص',
+        subtitle: _isMath ? 'اختر القيمة أو الرمز الصحيح' : 'اختر الحرف الذي يكمل الكلمة',
         color: AppTheme.playfulCoral,
         minWords: 1,
         builder: () => GameMissingLettersScreen(words: words, title: title),
       ),
       _GameInfo(
         emoji: '🔗',
-        title: 'اربط الصورة بالكلمة',
-        subtitle: 'صل كل صورة بكلمتها',
+        title: _isMath ? 'اربط المسألة بالشرح' : 'اربط الصورة بالكلمة',
+        subtitle: _isMath ? 'صل كل مسألة بمعناها' : 'صل كل صورة بكلمتها',
         color: AppTheme.purpleFun,
         minWords: 2,
         builder: () => GameMatchingScreen(words: words, title: title),
       ),
       _GameInfo(
         emoji: '🐝',
-        title: 'رتّب الحروف',
-        subtitle: 'اسمع الكلمة ورتّب حروفها',
+        title: _isMath ? 'رتّب الرموز والأرقام' : 'رتّب الحروف',
+        subtitle: _isMath ? 'رتّب أجزاء المسألة أو النمط' : 'اسمع الكلمة ورتّب حروفها',
         color: AppTheme.primaryBlue,
         minWords: 1,
         builder: () => GameSpellingBeeScreen(words: words, title: title),
@@ -89,7 +100,7 @@ class _LevelSelectionScreenState extends State<LevelSelectionScreen> {
       _GameInfo(
         emoji: '🎴',
         title: 'بطاقات الحفظ',
-        subtitle: 'اقلب البطاقة واسمع النطق',
+        subtitle: _isMath ? 'راجع القواعد والأرقام خطوة بخطوة' : 'اقلب البطاقة واسمع النطق',
         color: AppTheme.mintGreen,
         minWords: 1,
         builder: () => GameFlashcardsScreen(words: words, title: title),
@@ -118,7 +129,7 @@ class _LevelSelectionScreenState extends State<LevelSelectionScreen> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  'تعلّمت $_learned من ${words.length} كلمات 🌱',
+                  'تعلّمت $_learned من ${words.length} ${_isMath ? 'مفاهيم' : 'كلمات'} 🌱',
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -135,13 +146,27 @@ class _LevelSelectionScreenState extends State<LevelSelectionScreen> {
                     valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.mintGreen),
                   ),
                 ),
+                const SizedBox(height: 14),
+                FilledButton.icon(
+                  onPressed: () => _play(
+                    ExamScreen(
+                      grade: widget.grade,
+                      term: _currentTerm,
+                      initialSubject: _isMath ? 'Math' : (_isEnglish ? 'English' : 'all'),
+                    ),
+                  ),
+                  icon: const Icon(Icons.quiz_rounded),
+                  label: Text(
+                    _isMath ? 'ابدأ اختبار الماث 📝' : 'ابدأ الاختبارات 📝',
+                  ),
+                ),
                 const SizedBox(height: 22),
                 if (words.isEmpty)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 40),
                     child: Center(
                       child: Text(
-                        'كلمات جديدة قادمة قريباً! 🎈',
+                        'دروس جديدة قادمة قريباً! 🎈',
                         style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                     ),

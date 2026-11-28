@@ -5,7 +5,9 @@ class ExamQuestion {
   final String grade;
   final String term;
   final String examType; // 'monthly' | 'midterm' | 'final'
-  final String governorate; // مثال: 'القاهرة'، 'الجيزة'، 'الإسكندرية'، 'الدقهلية'
+  final String subject; // 'English' | 'Arabic' | 'Math'
+  final String difficulty; // 'easy' | 'medium' | 'hard'
+  final String governorate;
   final String questionText;
   final List<String> choices;
   final int correctIndex;
@@ -16,6 +18,8 @@ class ExamQuestion {
     required this.grade,
     required this.term,
     required this.examType,
+    this.subject = 'English',
+    this.difficulty = 'medium',
     required this.governorate,
     required this.questionText,
     required this.choices,
@@ -240,6 +244,60 @@ final Map<String, Map<String, Map<String, List<WordItem>>>> egyptCurriculum = {
           unit: 'الترم الأول',
         ),
       ],
+      'Math (Primary 1)': const [
+        WordItem(
+          id: 'g1_t1_m_1',
+          word: '3 + 2 = 5',
+          plainWord: '3 + 2 = 5',
+          translation: 'جمع عددين: 3 + 2 = 5',
+          hint: 'Count 3 apples then add 2 more',
+          emoji: '➕',
+          missingIndex: 4,
+          options: ['5', '4', '6', '2'],
+          category: 'Addition',
+          language: 'en',
+          unit: 'Term 1',
+        ),
+        WordItem(
+          id: 'g1_t1_m_2',
+          word: '7 - 3 = 4',
+          plainWord: '7 - 3 = 4',
+          translation: 'طرح عددين: 7 - 3 = 4',
+          hint: 'Start at 7 and jump back 3 steps',
+          emoji: '➖',
+          missingIndex: 4,
+          options: ['4', '5', '3', '10'],
+          category: 'Subtraction',
+          language: 'en',
+          unit: 'Term 1',
+        ),
+        WordItem(
+          id: 'g1_t1_m_3',
+          word: '2, 4, 6, 8',
+          plainWord: '2, 4, 6, 8',
+          translation: 'عد بالقفز بمقدار 2',
+          hint: 'Skip counting by 2s',
+          emoji: '🔢',
+          missingIndex: 6,
+          options: ['8', '7', '9', '10'],
+          category: 'Patterns',
+          language: 'en',
+          unit: 'Term 1',
+        ),
+        WordItem(
+          id: 'g1_t1_m_4',
+          word: '9 > 6',
+          plainWord: '9 > 6',
+          translation: 'مقارنة الأعداد: 9 أكبر من 6',
+          hint: 'Which number is bigger?',
+          emoji: '⚖️',
+          missingIndex: 2,
+          options: ['>', '<', '=', '+'],
+          category: 'Comparison',
+          language: 'en',
+          unit: 'Term 1',
+        ),
+      ],
     },
     'الترم الثاني': {
       'English (Connect 1)': const [
@@ -454,6 +512,47 @@ final Map<String, Map<String, Map<String, List<WordItem>>>> egyptCurriculum = {
           unit: 'الترم الثاني',
         ),
       ],
+      'Math (Primary 1)': const [
+        WordItem(
+          id: 'g1_t2_m_1',
+          word: '8 + 6 = 14',
+          plainWord: '8 + 6 = 14',
+          translation: 'جمع حتى 20: 8 + 6 = 14',
+          hint: 'Make 10 first: 8 + 2 + 4 = 14',
+          emoji: '🧠',
+          missingIndex: 6,
+          options: ['14', '12', '15', '13'],
+          category: 'Addition to 20',
+          language: 'en',
+          unit: 'Term 2',
+        ),
+        WordItem(
+          id: 'g1_t2_m_2',
+          word: '15 - 7 = 8',
+          plainWord: '15 - 7 = 8',
+          translation: 'طرح ضمن 20: 15 - 7 = 8',
+          hint: '8 + 7 = 15',
+          emoji: '➖',
+          missingIndex: 7,
+          options: ['8', '7', '9', '6'],
+          category: 'Subtraction to 20',
+          language: 'en',
+          unit: 'Term 2',
+        ),
+        WordItem(
+          id: 'g1_t2_m_3',
+          word: '10, 20, 30, 40',
+          plainWord: '10, 20, 30, 40',
+          translation: 'العد بالعشرات حتى 40',
+          hint: 'Count by tens',
+          emoji: '🔟',
+          missingIndex: 11,
+          options: ['40', '35', '50', '30'],
+          category: 'Tens',
+          language: 'en',
+          unit: 'Term 2',
+        ),
+      ],
     },
   },
   'الصف الثاني الابتدائي': {
@@ -652,12 +751,291 @@ final Map<String, Map<String, Map<String, List<WordItem>>>> egyptCurriculum = {
 };
 
 const List<ExamQuestion> egyptGovernorateExams = [
-  // اختبارات شهرية
+  // ================== MATH GRADE 1 - TERM 1 ==================
+  ExamQuestion(
+    id: 'ex_m_g1_t1_1',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'monthly',
+    subject: 'Math',
+    difficulty: 'easy',
+    governorate: 'القاهرة',
+    questionText: 'What is 4 + 3?',
+    choices: ['7', '6', '8', '5'],
+    correctIndex: 0,
+    explanation: '4 + 3 = 7.',
+  ),
+  ExamQuestion(
+    id: 'ex_m_g1_t1_2',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'monthly',
+    subject: 'Math',
+    difficulty: 'easy',
+    governorate: 'الجيزة',
+    questionText: 'What is 8 - 2?',
+    choices: ['6', '5', '7', '4'],
+    correctIndex: 0,
+    explanation: '8 - 2 = 6.',
+  ),
+  ExamQuestion(
+    id: 'ex_m_g1_t1_3',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'monthly',
+    subject: 'Math',
+    difficulty: 'medium',
+    governorate: 'الإسكندرية',
+    questionText: 'Which number is greater: 9 or 6?',
+    choices: ['9', '6', 'Both are equal', '3'],
+    correctIndex: 0,
+    explanation: '9 is greater than 6.',
+  ),
+  ExamQuestion(
+    id: 'ex_m_g1_t1_4',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'monthly',
+    subject: 'Math',
+    difficulty: 'medium',
+    governorate: 'الدقهلية',
+    questionText: 'Complete the pattern: 2, 4, 6, __',
+    choices: ['8', '7', '9', '5'],
+    correctIndex: 0,
+    explanation: 'We add 2 each step: 6 + 2 = 8.',
+  ),
+  ExamQuestion(
+    id: 'ex_m_g1_t1_5',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'monthly',
+    subject: 'Math',
+    difficulty: 'hard',
+    governorate: 'القاهرة',
+    questionText: 'Ali has 5 apples and gets 4 more, then eats 2. How many apples left?',
+    choices: ['7', '9', '6', '8'],
+    correctIndex: 0,
+    explanation: '5 + 4 = 9, then 9 - 2 = 7.',
+  ),
+  ExamQuestion(
+    id: 'ex_m_g1_t1_6',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'monthly',
+    subject: 'Math',
+    difficulty: 'hard',
+    governorate: 'الجيزة',
+    questionText: 'Find the missing number: __ + 3 = 10',
+    choices: ['7', '6', '8', '5'],
+    correctIndex: 0,
+    explanation: '7 + 3 = 10.',
+  ),
+  ExamQuestion(
+    id: 'ex_mid_g1_t1_1',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'midterm',
+    subject: 'Math',
+    difficulty: 'medium',
+    governorate: 'القاهرة',
+    questionText: 'What is 6 + 4?',
+    choices: ['10', '9', '8', '11'],
+    correctIndex: 0,
+    explanation: '6 + 4 = 10.',
+  ),
+  ExamQuestion(
+    id: 'ex_mid_g1_t1_2',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'midterm',
+    subject: 'Math',
+    difficulty: 'medium',
+    governorate: 'الجيزة',
+    questionText: 'What is 10 - 6?',
+    choices: ['4', '5', '3', '6'],
+    correctIndex: 0,
+    explanation: '10 - 6 = 4.',
+  ),
+  ExamQuestion(
+    id: 'ex_mid_g1_t1_3',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'midterm',
+    subject: 'Math',
+    difficulty: 'hard',
+    governorate: 'الإسكندرية',
+    questionText: 'Complete the pattern: 1, 4, 7, 10, __',
+    choices: ['13', '12', '11', '14'],
+    correctIndex: 0,
+    explanation: 'Each step adds 3: 10 + 3 = 13.',
+  ),
+  ExamQuestion(
+    id: 'ex_mid_g1_t1_4',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'midterm',
+    subject: 'Math',
+    difficulty: 'hard',
+    governorate: 'الدقهلية',
+    questionText: 'Sara has 3 pencils and Omar has 5 more than Sara. How many pencils does Omar have?',
+    choices: ['8', '2', '7', '9'],
+    correctIndex: 0,
+    explanation: '3 + 5 = 8 pencils.',
+  ),
+  ExamQuestion(
+    id: 'ex_fin_g1_t1_1',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'final',
+    subject: 'Math',
+    difficulty: 'medium',
+    governorate: 'القاهرة',
+    questionText: 'Which number comes right after 9?',
+    choices: ['10', '8', '11', '7'],
+    correctIndex: 0,
+    explanation: 'The number after 9 is 10.',
+  ),
+  ExamQuestion(
+    id: 'ex_fin_g1_t1_2',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'final',
+    subject: 'Math',
+    difficulty: 'hard',
+    governorate: 'الجيزة',
+    questionText: '10 - __ = 3. What is the missing number?',
+    choices: ['7', '6', '8', '5'],
+    correctIndex: 0,
+    explanation: '10 - 7 = 3.',
+  ),
+  ExamQuestion(
+    id: 'ex_fin_g1_t1_3',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الأول',
+    examType: 'final',
+    subject: 'Math',
+    difficulty: 'hard',
+    governorate: 'الإسكندرية',
+    questionText: 'Mona bought 6 candies and gave 2 to her brother, then got 3 more. How many now?',
+    choices: ['7', '8', '5', '9'],
+    correctIndex: 0,
+    explanation: '6 - 2 = 4, then 4 + 3 = 7.',
+  ),
+
+  // ================== MATH GRADE 1 - TERM 2 ==================
+  ExamQuestion(
+    id: 'ex_m_g1_t2_1',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الثاني',
+    examType: 'monthly',
+    subject: 'Math',
+    difficulty: 'easy',
+    governorate: 'القاهرة',
+    questionText: 'What is 9 + 5?',
+    choices: ['14', '13', '15', '12'],
+    correctIndex: 0,
+    explanation: '9 + 5 = 14.',
+  ),
+  ExamQuestion(
+    id: 'ex_m_g1_t2_2',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الثاني',
+    examType: 'monthly',
+    subject: 'Math',
+    difficulty: 'medium',
+    governorate: 'الجيزة',
+    questionText: 'What is 16 - 7?',
+    choices: ['9', '8', '10', '7'],
+    correctIndex: 0,
+    explanation: '16 - 7 = 9.',
+  ),
+  ExamQuestion(
+    id: 'ex_m_g1_t2_3',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الثاني',
+    examType: 'monthly',
+    subject: 'Math',
+    difficulty: 'hard',
+    governorate: 'الإسكندرية',
+    questionText: 'Complete by tens: 10, 20, 30, __',
+    choices: ['40', '35', '50', '25'],
+    correctIndex: 0,
+    explanation: 'Skip counting by 10 gives 40.',
+  ),
+  ExamQuestion(
+    id: 'ex_m_g1_t2_4',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الثاني',
+    examType: 'monthly',
+    subject: 'Math',
+    difficulty: 'hard',
+    governorate: 'الدقهلية',
+    questionText: 'There are 12 birds on a tree and 5 fly away. How many stay?',
+    choices: ['7', '17', '6', '8'],
+    correctIndex: 0,
+    explanation: '12 - 5 = 7 birds.',
+  ),
+  ExamQuestion(
+    id: 'ex_mid_g1_t2_1',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الثاني',
+    examType: 'midterm',
+    subject: 'Math',
+    difficulty: 'medium',
+    governorate: 'القاهرة',
+    questionText: 'What is 8 + 8?',
+    choices: ['16', '14', '18', '15'],
+    correctIndex: 0,
+    explanation: '8 + 8 = 16.',
+  ),
+  ExamQuestion(
+    id: 'ex_mid_g1_t2_2',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الثاني',
+    examType: 'midterm',
+    subject: 'Math',
+    difficulty: 'hard',
+    governorate: 'الجيزة',
+    questionText: 'Which is greater: 14 + 2 or 18 - 1?',
+    choices: ['18 - 1', '14 + 2', 'Equal', '12'],
+    correctIndex: 0,
+    explanation: '14 + 2 = 16, while 18 - 1 = 17, so 17 is greater.',
+  ),
+  ExamQuestion(
+    id: 'ex_fin_g1_t2_1',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الثاني',
+    examType: 'final',
+    subject: 'Math',
+    difficulty: 'medium',
+    governorate: 'القاهرة',
+    questionText: 'What is 19 - 9?',
+    choices: ['10', '9', '11', '8'],
+    correctIndex: 0,
+    explanation: '19 - 9 = 10.',
+  ),
+  ExamQuestion(
+    id: 'ex_fin_g1_t2_2',
+    grade: 'الصف الأول الابتدائي',
+    term: 'الترم الثاني',
+    examType: 'final',
+    subject: 'Math',
+    difficulty: 'hard',
+    governorate: 'الإسكندرية',
+    questionText: 'Complete the pattern: 5, 10, 15, __',
+    choices: ['20', '25', '18', '16'],
+    correctIndex: 0,
+    explanation: 'Add 5 each time: 15 + 5 = 20.',
+  ),
+
+  // ================== EXISTING ENGLISH EXAMS ==================
   ExamQuestion(
     id: 'ex_m_1',
     grade: 'الصف الأول الابتدائي',
     term: 'الترم الأول',
     examType: 'monthly',
+    subject: 'English',
+    difficulty: 'easy',
     governorate: 'القاهرة',
     questionText: 'What is "قلم رصاص" in English?',
     choices: ['Pencil', 'Apple', 'Father', 'Book'],
@@ -669,18 +1047,21 @@ const List<ExamQuestion> egyptGovernorateExams = [
     grade: 'الصف الرابع الابتدائي',
     term: 'الترم الأول',
     examType: 'monthly',
+    subject: 'English',
+    difficulty: 'medium',
     governorate: 'الجيزة',
     questionText: 'Which system helps us breathe air?',
     choices: ['Digestive', 'Respiratory', 'Tourism', 'Transport'],
     correctIndex: 1,
     explanation: 'Respiratory system هو الجهاز التنفسي المسؤول عن التنفس.',
   ),
-  // اختبارات نصف العام
   ExamQuestion(
     id: 'ex_mid_1',
     grade: 'الصف الأول الابتدائي',
     term: 'الترم الأول',
     examType: 'midterm',
+    subject: 'English',
+    difficulty: 'medium',
     governorate: 'الإسكندرية',
     questionText: 'Choose the correct greeting: "_____, how are you?"',
     choices: ['Hello', 'Water', 'Yellow', 'Rabbit'],
@@ -692,18 +1073,21 @@ const List<ExamQuestion> egyptGovernorateExams = [
     grade: 'الصف الرابع الابتدائي',
     term: 'الترم الأول',
     examType: 'midterm',
+    subject: 'English',
+    difficulty: 'hard',
     governorate: 'الدقهلية',
     questionText: 'An _____ includes living and non-living things together.',
     choices: ['ecosystem', 'airport', 'glasses', 'pencil'],
     correctIndex: 0,
     explanation: 'Ecosystem تعني نظام بيئي.',
   ),
-  // اختبارات آخر العام
   ExamQuestion(
     id: 'ex_fin_1',
     grade: 'الصف الأول الابتدائي',
     term: 'الترم الثاني',
     examType: 'final',
+    subject: 'English',
+    difficulty: 'medium',
     governorate: 'القاهرة',
     questionText: 'What color is the sun in English?',
     choices: ['Yellow', 'Water', 'Sister', 'Apple'],
@@ -715,6 +1099,8 @@ const List<ExamQuestion> egyptGovernorateExams = [
     grade: 'الصف الرابع الابتدائي',
     term: 'الترم الثاني',
     examType: 'final',
+    subject: 'English',
+    difficulty: 'hard',
     governorate: 'الإسكندرية',
     questionText: '_____ is farming and growing crops on land.',
     choices: ['Tourism', 'Agriculture', 'Glasses', 'Morning'],
@@ -726,6 +1112,8 @@ const List<ExamQuestion> egyptGovernorateExams = [
     grade: 'الصف الأول الابتدائي',
     term: 'الترم الأول',
     examType: 'monthly',
+    subject: 'English',
+    difficulty: 'easy',
     governorate: 'الجيزة',
     questionText: 'Which word means "تفاحة"?',
     choices: ['Apple', 'Pencil', 'Hello', 'Father'],
@@ -737,6 +1125,8 @@ const List<ExamQuestion> egyptGovernorateExams = [
     grade: 'الصف الأول الابتدائي',
     term: 'الترم الأول',
     examType: 'monthly',
+    subject: 'English',
+    difficulty: 'medium',
     governorate: 'الدقهلية',
     questionText: 'What is "أب" in English?',
     choices: ['Father', 'Sister', 'Water', 'Rabbit'],
@@ -748,6 +1138,8 @@ const List<ExamQuestion> egyptGovernorateExams = [
     grade: 'الصف الأول الابتدائي',
     term: 'الترم الثاني',
     examType: 'monthly',
+    subject: 'English',
+    difficulty: 'easy',
     governorate: 'الجيزة',
     questionText: 'What is "ماء" in English?',
     choices: ['Water', 'Yellow', 'Rabbit', 'Sister'],
@@ -759,6 +1151,8 @@ const List<ExamQuestion> egyptGovernorateExams = [
     grade: 'الصف الأول الابتدائي',
     term: 'الترم الثاني',
     examType: 'monthly',
+    subject: 'English',
+    difficulty: 'medium',
     governorate: 'القاهرة',
     questionText: 'Which one is an animal?',
     choices: ['Rabbit', 'Water', 'Yellow', 'Pencil'],
@@ -770,6 +1164,8 @@ const List<ExamQuestion> egyptGovernorateExams = [
     grade: 'الصف الأول الابتدائي',
     term: 'الترم الأول',
     examType: 'midterm',
+    subject: 'English',
+    difficulty: 'medium',
     governorate: 'القاهرة',
     questionText: 'Which one do we use for writing?',
     choices: ['Pencil', 'Apple', 'Hello', 'Father'],
@@ -781,6 +1177,8 @@ const List<ExamQuestion> egyptGovernorateExams = [
     grade: 'الصف الأول الابتدائي',
     term: 'الترم الأول',
     examType: 'midterm',
+    subject: 'English',
+    difficulty: 'medium',
     governorate: 'الجيزة',
     questionText: 'Which word is a fruit?',
     choices: ['Apple', 'Pencil', 'Hello', 'Father'],
@@ -792,6 +1190,8 @@ const List<ExamQuestion> egyptGovernorateExams = [
     grade: 'الصف الأول الابتدائي',
     term: 'الترم الثاني',
     examType: 'midterm',
+    subject: 'English',
+    difficulty: 'hard',
     governorate: 'الإسكندرية',
     questionText: 'Choose the color:',
     choices: ['Yellow', 'Water', 'Sister', 'Rabbit'],
@@ -803,6 +1203,8 @@ const List<ExamQuestion> egyptGovernorateExams = [
     grade: 'الصف الأول الابتدائي',
     term: 'الترم الثاني',
     examType: 'final',
+    subject: 'English',
+    difficulty: 'hard',
     governorate: 'الدقهلية',
     questionText: 'Which one is in the family?',
     choices: ['Sister', 'Yellow', 'Water', 'Pencil'],
@@ -814,6 +1216,8 @@ const List<ExamQuestion> egyptGovernorateExams = [
     grade: 'الصف الأول الابتدائي',
     term: 'الترم الأول',
     examType: 'final',
+    subject: 'English',
+    difficulty: 'hard',
     governorate: 'الجيزة',
     questionText: 'Say it when you meet a friend:',
     choices: ['Hello', 'Apple', 'Pencil', 'Yellow'],
@@ -855,13 +1259,22 @@ class CurriculumData {
     required String term,
     required String examType, // 'monthly' | 'midterm' | 'final'
     String governorate = 'الكل',
+    String subject = 'all', // 'all' | 'Math' | 'English'
+    String difficulty = 'all', // 'all' | 'easy' | 'medium' | 'hard'
   }) {
     return egyptGovernorateExams.where((q) {
       final matchesGrade = q.grade == grade;
       final matchesTerm = q.term == term;
       final matchesType = q.examType == examType;
       final matchesGov = governorate == 'الكل' || q.governorate == governorate;
-      return matchesGrade && matchesTerm && matchesType && matchesGov;
+      final matchesSubject = subject == 'all' || q.subject == subject;
+      final matchesDiff = difficulty == 'all' || q.difficulty == difficulty;
+      return matchesGrade &&
+          matchesTerm &&
+          matchesType &&
+          matchesGov &&
+          matchesSubject &&
+          matchesDiff;
     }).toList();
   }
 
@@ -877,6 +1290,12 @@ class CurriculumData {
         subject: 'English (Connect 1)',
       );
 
+  static List<WordItem> get mathGrade1 => wordsFor(
+        grade: 'الصف الأول الابتدائي',
+        term: 'الترم الأول',
+        subject: 'Math (Primary 1)',
+      );
+
   static List<String> getUnitsForLanguage(String lang) {
     return lang == 'ar'
         ? ['الترم الأول', 'الترم الثاني']
@@ -888,23 +1307,32 @@ class CurriculumData {
     String unit, {
     String grade = 'الصف الأول الابتدائي',
   }) {
-    final isEnglish = language.toLowerCase().startsWith('en');
+    final normalizedLang = language.toLowerCase();
+    final isMath = normalizedLang.contains('math');
+    final isEnglish = !isMath && normalizedLang.startsWith('en');
     final normalizedTerm = (unit == 'الترم الثاني' || unit == 'Term 2')
         ? 'الترم الثاني'
         : 'الترم الأول';
 
     final availableSubjects = subjectsFor(grade: grade, term: normalizedTerm);
-    final subject = isEnglish
+    final subject = isMath
         ? availableSubjects.firstWhere(
-            (s) => s.toLowerCase().contains('english'),
-            orElse: () => grade == 'الصف الرابع الابتدائي'
-                ? 'English (Connect 4)'
-                : 'English (Connect 1)',
+            (s) => s.toLowerCase().contains('math'),
+            orElse: () => 'Math (Primary 1)',
           )
-        : availableSubjects.firstWhere(
-            (s) => !s.toLowerCase().contains('english'),
-            orElse: () => 'اللغة العربية',
-          );
+        : isEnglish
+            ? availableSubjects.firstWhere(
+                (s) => s.toLowerCase().contains('english'),
+                orElse: () => grade == 'الصف الرابع الابتدائي'
+                    ? 'English (Connect 4)'
+                    : 'English (Connect 1)',
+              )
+            : availableSubjects.firstWhere(
+                (s) =>
+                    !s.toLowerCase().contains('english') &&
+                    !s.toLowerCase().contains('math'),
+                orElse: () => 'اللغة العربية',
+              );
 
     return wordsFor(
       grade: grade,

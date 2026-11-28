@@ -1,0 +1,2 @@
+Delete these files from your project:
+lib/screens/game_screen.dart

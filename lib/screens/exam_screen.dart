@@ -13,10 +13,14 @@ class ExamScreen extends StatefulWidget {
   /// 'الترم الأول' or 'الترم الثاني'
   final String term;
 
+  /// Optional initial subject filter: 'all', 'Math', or 'English'
+  final String initialSubject;
+
   const ExamScreen({
     super.key,
     required this.grade,
     required this.term,
+    this.initialSubject = 'all',
   });
 
   @override
@@ -25,7 +29,9 @@ class ExamScreen extends StatefulWidget {
 
 class _ExamScreenState extends State<ExamScreen> {
   late String _term;
+  late String _subject;
   String _examType = 'monthly';
+  String _difficulty = 'all';
   String _governorate = 'الكل';
 
   List<ExamQuestion> _questions = [];
@@ -39,16 +45,58 @@ class _ExamScreenState extends State<ExamScreen> {
   void initState() {
     super.initState();
     _term = widget.term;
+    _subject = widget.initialSubject;
     _loadQuestions();
   }
 
+  int _targetQuestionCount() {
+    final baseCount = switch (_examType) {
+      'monthly' => 8,
+      'midterm' => 12,
+      'final' => 16,
+      _ => 8,
+    };
+    return _difficulty == 'hard' ? baseCount + 4 : baseCount;
+  }
+
   void _loadQuestions() {
-    _questions = CurriculumData.getExams(
+    var pool = CurriculumData.getExams(
       grade: widget.grade,
       term: _term,
       examType: _examType,
       governorate: _governorate,
-    )..shuffle();
+      subject: _subject,
+      difficulty: _difficulty,
+    );
+
+    // لو الفلتر الدقيق رجّع عدد قليل جداً، نوسع الاختيار بنفس المادة والترم والصعوبة
+    if (pool.length < 4) {
+      pool = CurriculumData.getExams(
+        grade: widget.grade,
+        term: _term,
+        examType: _examType,
+        governorate: 'الكل',
+        subject: _subject,
+        difficulty: 'all',
+      );
+    }
+
+    // في الامتحانات الأطول والأصعب نعطي أولوية لأسئلة hard ثم medium ثم easy
+    if (_examType == 'midterm' || _examType == 'final' || _difficulty == 'hard') {
+      pool.sort((a, b) {
+        int rank(String d) => switch (d) {
+              'hard' => 0,
+              'medium' => 1,
+              _ => 2,
+            };
+        return rank(a.difficulty).compareTo(rank(b.difficulty));
+      });
+    } else {
+      pool.shuffle();
+    }
+
+    final limit = _targetQuestionCount();
+    _questions = pool.take(limit).toList();
     _currentIndex = 0;
     _score = 0;
     _starsEarned = 0;
@@ -66,19 +114,28 @@ class _ExamScreenState extends State<ExamScreen> {
     }
   }
 
+  int _pointsForQuestion(ExamQuestion q) {
+    return switch (q.difficulty) {
+      'hard' => 4,
+      'medium' => 3,
+      _ => 2,
+    };
+  }
+
   void _onChoice(int position, ExamQuestion q) {
     if (_selectedChoice != null) return;
     final correct = _order[position] == q.correctIndex;
+    final pts = _pointsForQuestion(q);
     setState(() {
       _selectedChoice = position;
       if (correct) {
         _score++;
-        _starsEarned += 2;
+        _starsEarned += pts;
       }
     });
     if (correct) {
       FeedbackService.correct();
-      ProgressService.addStars(2);
+      ProgressService.addStars(pts);
     }
   }
 
@@ -148,6 +205,37 @@ class _ExamScreenState extends State<ExamScreen> {
                     });
                   },
                 ),
+                const SizedBox(height: 10),
+                SegmentedButton<String>(
+                  segments: const [
+                    ButtonSegment(value: 'all', label: Text('كل المواد')),
+                    ButtonSegment(value: 'Math', label: Text('ماث ➕')),
+                    ButtonSegment(value: 'English', label: Text('إنجليزي 🔤')),
+                  ],
+                  selected: {_subject},
+                  onSelectionChanged: (val) {
+                    setState(() {
+                      _subject = val.first;
+                      _loadQuestions();
+                    });
+                  },
+                ),
+                const SizedBox(height: 10),
+                SegmentedButton<String>(
+                  segments: const [
+                    ButtonSegment(value: 'all', label: Text('متنوع')),
+                    ButtonSegment(value: 'easy', label: Text('سهل')),
+                    ButtonSegment(value: 'medium', label: Text('متوسط')),
+                    ButtonSegment(value: 'hard', label: Text('تحدي 🔥')),
+                  ],
+                  selected: {_difficulty},
+                  onSelectionChanged: (val) {
+                    setState(() {
+                      _difficulty = val.first;
+                      _loadQuestions();
+                    });
+                  },
+                ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   value: _governorate,
@@ -198,7 +286,7 @@ class _ExamScreenState extends State<ExamScreen> {
       ),
       const SizedBox(height: 8),
       Text(
-        'محافظة: ${q.governorate} | سؤال ${_currentIndex + 1} من ${_questions.length} | الدرجة: $_score',
+        '${q.subject} | ${q.difficulty.toUpperCase()} | محافظة: ${q.governorate} | سؤال ${_currentIndex + 1} من ${_questions.length} | الدرجة: $_score',
         style: const TextStyle(fontWeight: FontWeight.bold),
       ),
       const SizedBox(height: 12),
