@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../data/curriculum_data.dart';
 import '../models/word_item.dart';
 import '../services/progress_service.dart';
@@ -190,6 +191,34 @@ class _ReportBody extends StatelessWidget {
     return _ReportData(stats, sections, practice.take(8).toList());
   }
 
+  /// Plain-text version of the report, handy to paste into WhatsApp.
+  String _summaryText(_ReportData data) {
+    final s = data.stats;
+    final b = StringBuffer()
+      ..writeln('تقرير التقدم - $grade')
+      ..writeln('⭐ النجوم: ${s.stars}')
+      ..writeln('📚 الكلمات المتعلَّمة: ${s.learnedWords}')
+      ..writeln('🔥 أيام متتالية: ${s.streak}')
+      ..writeln('🎮 ألعاب مكتملة: ${s.gamesPlayed}')
+      ..writeln('🎯 ألعاب بلا أخطاء: ${s.perfectGames}')
+      ..writeln()
+      ..writeln('التقدم في المنهج:');
+    for (final sec in data.sections) {
+      b.writeln('- ${sec.label}: ${sec.learned}/${sec.total}');
+    }
+    b
+      ..writeln()
+      ..writeln('عناصر تحتاج تدريباً إضافياً:');
+    if (data.practiceWords.isEmpty) {
+      b.writeln('- لا توجد أخطاء مسجلة');
+    } else {
+      for (final p in data.practiceWords) {
+        b.writeln('- ${p.word.word} (${p.word.translation}): ${p.mistakes}');
+      }
+    }
+    return b.toString();
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<_ReportData>(
@@ -287,6 +316,23 @@ class _ReportBody extends StatelessWidget {
                         ),
                       ),
                     ),
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  onPressed: () async {
+                    await Clipboard.setData(
+                      ClipboardData(text: _summaryText(data)),
+                    );
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('تم نسخ التقرير، يمكنك لصقه في واتساب 📋'),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.copy_rounded),
+                  label: const Text('نسخ التقرير للمشاركة'),
+                ),
+                const SizedBox(height: 8),
               ],
             ),
           ),

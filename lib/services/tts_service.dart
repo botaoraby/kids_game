@@ -1,4 +1,5 @@
 import 'package:flutter_tts/flutter_tts.dart';
+import 'settings_service.dart';
 
 class TtsService {
   static final TtsService _instance = TtsService._internal();
@@ -21,8 +22,10 @@ class TtsService {
   }
 
   Future<void> speak(String text, String language) async {
+    if (!SettingsService.soundEnabled) return;
     try {
       await init();
+      await _flutterTts.setSpeechRate(SettingsService.speechRate);
       if (language == 'ar') {
         await _flutterTts.setLanguage('ar-EG');
       } else {

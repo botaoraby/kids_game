@@ -10,6 +10,7 @@ import 'daily_practice_screen.dart';
 import 'exam_screen.dart';
 import 'level_selection_screen.dart';
 import 'progress_report_screen.dart';
+import 'settings_screen.dart';
 
 const String kGrade1 = 'الصف الأول الابتدائي';
 const String kGrade4 = 'الصف الرابع الابتدائي';
@@ -382,6 +383,11 @@ class _HomeScreenState extends State<HomeScreen> {
           value: '$_stars',
           color: AppTheme.brightYellow,
           tooltip: 'نجومك',
+        ),
+        IconButton(
+          tooltip: 'الإعدادات',
+          icon: const Icon(Icons.settings_rounded),
+          onPressed: () => _open(const SettingsScreen()),
         ),
         IconButton(
           tooltip: 'تسجيل الخروج',
