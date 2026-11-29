@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/services.dart';
+import 'settings_service.dart';
 import 'tts_service.dart';
 
 /// Haptic + voice feedback. No audio files are needed: the device
@@ -31,12 +32,12 @@ class FeedbackService {
   }
 
   static void correct() {
-    HapticFeedback.mediumImpact();
+    if (SettingsService.hapticsEnabled) HapticFeedback.mediumImpact();
   }
 
   /// Gentle buzz and a spoken "try again" in the word's language.
   static void wrong(String language) {
-    HapticFeedback.selectionClick();
+    if (SettingsService.hapticsEnabled) HapticFeedback.selectionClick();
     TtsService().speak(
       language == 'en' ? 'Try again' : 'حاول مرة أخرى',
       language,
