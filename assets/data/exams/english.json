@@ -10,7 +10,12 @@
       "difficulty": "easy",
       "governorate": "القاهرة",
       "question": "What is \"قلم رصاص\" in English?",
-      "choices": ["Pencil", "Apple", "Father", "Book"],
+      "choices": [
+        "Pencil",
+        "Apple",
+        "Father",
+        "Book"
+      ],
       "correctIndex": 0,
       "explanation": "Pencil تعني قلم رصاص."
     },
@@ -22,7 +27,12 @@
       "difficulty": "medium",
       "governorate": "الجيزة",
       "question": "Which system helps us breathe air?",
-      "choices": ["Digestive", "Respiratory", "Tourism", "Transport"],
+      "choices": [
+        "Digestive",
+        "Respiratory",
+        "Tourism",
+        "Transport"
+      ],
       "correctIndex": 1,
       "explanation": "Respiratory system هو الجهاز التنفسي المسؤول عن التنفس."
     },
@@ -34,7 +44,12 @@
       "difficulty": "medium",
       "governorate": "الإسكندرية",
       "question": "Choose the correct greeting: \"_____, how are you?\"",
-      "choices": ["Hello", "Water", "Yellow", "Rabbit"],
+      "choices": [
+        "Hello",
+        "Water",
+        "Yellow",
+        "Rabbit"
+      ],
       "correctIndex": 0,
       "explanation": "Hello تُستخدم للتحية والترحيب."
     },
@@ -46,7 +61,12 @@
       "difficulty": "hard",
       "governorate": "الدقهلية",
       "question": "An _____ includes living and non-living things together.",
-      "choices": ["ecosystem", "airport", "glasses", "pencil"],
+      "choices": [
+        "ecosystem",
+        "airport",
+        "glasses",
+        "pencil"
+      ],
       "correctIndex": 0,
       "explanation": "Ecosystem تعني نظام بيئي."
     },
@@ -58,7 +78,12 @@
       "difficulty": "medium",
       "governorate": "القاهرة",
       "question": "What color is the sun in English?",
-      "choices": ["Yellow", "Water", "Sister", "Apple"],
+      "choices": [
+        "Yellow",
+        "Water",
+        "Sister",
+        "Apple"
+      ],
       "correctIndex": 0,
       "explanation": "Yellow تعني أصفر."
     },
@@ -70,9 +95,422 @@
       "difficulty": "hard",
       "governorate": "الإسكندرية",
       "question": "_____ is farming and growing crops on land.",
-      "choices": ["Tourism", "Agriculture", "Glasses", "Morning"],
+      "choices": [
+        "Tourism",
+        "Agriculture",
+        "Glasses",
+        "Morning"
+      ],
       "correctIndex": 1,
       "explanation": "Agriculture تعني الزراعة."
+    },
+    {
+      "id": "eng_g1_t1_adwaa_1",
+      "grade": 1,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "What is \"كتاب\" in English?",
+      "choices": [
+        "Book",
+        "Bag",
+        "Ruler",
+        "Pen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Book تعني كتاب."
+    },
+    {
+      "id": "eng_g1_t1_ekb_2",
+      "grade": 1,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "الجيزة",
+      "question": "[EKB / بنك المعرفة] Listen and choose the first letter sound of \"Apple\":",
+      "choices": [
+        "A /æ/",
+        "B /b/",
+        "C /k/",
+        "D /d/"
+      ],
+      "correctIndex": 0,
+      "explanation": "Apple تبدأ بحرف A وصوته /æ/."
+    },
+    {
+      "id": "eng_g1_t1_gov_3",
+      "grade": 1,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "[Governorates] \"Good _____, Mom!\" (in the morning)",
+      "choices": [
+        "morning",
+        "night",
+        "red",
+        "ten"
+      ],
+      "correctIndex": 0,
+      "explanation": "نقول Good morning في الصباح."
+    },
+    {
+      "id": "eng_g1_t1_adwaa_4",
+      "grade": 1,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الدقهلية",
+      "question": "What does \"My father\" mean in Arabic?",
+      "choices": [
+        "أبي",
+        "أمي",
+        "أختي",
+        "جدي"
+      ],
+      "correctIndex": 0,
+      "explanation": "Father تعني أب، وMy father تعني أبي."
+    },
+    {
+      "id": "eng_g1_t1_ekb_5",
+      "grade": 1,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الشرقية",
+      "question": "[EKB / بنك المعرفة] Choose the correct answer: \"I can _____.\"",
+      "choices": [
+        "jump",
+        "book",
+        "blue",
+        "table"
+      ],
+      "correctIndex": 0,
+      "explanation": "بعد I can يأتي فعل مثل jump (أقفز)."
+    },
+    {
+      "id": "eng_g1_t1_gov_6",
+      "grade": 1,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "المنوفية",
+      "question": "[Governorates] What is the Arabic meaning of \"Eraser\"?",
+      "choices": [
+        "ممحاة / أستيكة",
+        "مسطرة",
+        "حقيبة",
+        "مقعد"
+      ],
+      "correctIndex": 0,
+      "explanation": "Eraser تعني ممحاة."
+    },
+    {
+      "id": "eng_g1_t2_adwaa_1",
+      "grade": 1,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "What color is a banana usually?",
+      "choices": [
+        "Yellow",
+        "Black",
+        "Purple",
+        "Grey"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yellow تعني أصفر وهو لون الموز."
+    },
+    {
+      "id": "eng_g1_t2_ekb_2",
+      "grade": 1,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "[EKB / بنك المعرفة] \"This is my _____.\" (للمفرد القريب)",
+      "choices": [
+        "nose",
+        "eyes",
+        "ears",
+        "hands"
+      ],
+      "correctIndex": 0,
+      "explanation": "This is تُستخدم للمفرد القريب، وnose (أنف) اسم مفرد."
+    },
+    {
+      "id": "eng_g1_t2_gov_3",
+      "grade": 1,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "[Governorates] \"These are my _____.\" (للجمع القريب)",
+      "choices": [
+        "hands",
+        "head",
+        "mouth",
+        "nose"
+      ],
+      "correctIndex": 0,
+      "explanation": "These are تُستخدم للجمع، وhands (يدان) جمع."
+    },
+    {
+      "id": "eng_g1_t2_adwaa_4",
+      "grade": 1,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الدقهلية",
+      "question": "What does \"Sunny\" mean?",
+      "choices": [
+        "مشمس",
+        "ممطر",
+        "عاصف",
+        "بارد"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sunny تعني مشمس من طقس اليوم."
+    },
+    {
+      "id": "eng_g1_t2_ekb_5",
+      "grade": 1,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الغربية",
+      "question": "[EKB / بنك المعرفة] Choose the correct weather word for rain:",
+      "choices": [
+        "Rainy",
+        "Sunny",
+        "Hot",
+        "Green"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rainy تعني ممطر."
+    },
+    {
+      "id": "eng_g1_t2_gov_6",
+      "grade": 1,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "القليوبية",
+      "question": "[Governorates] \"I like _____.\" (فواكه)",
+      "choices": [
+        "mangoes",
+        "desk",
+        "chair",
+        "bus"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mangoes تعني مانجو."
+    },
+    {
+      "id": "eng_g4_t1_adwaa_1",
+      "grade": 4,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "Farmers _____ rice and tomatoes in Egypt.",
+      "choices": [
+        "grow",
+        "eat",
+        "fly",
+        "sleep"
+      ],
+      "correctIndex": 0,
+      "explanation": "Grow تعني يزرع المحاصيل."
+    },
+    {
+      "id": "eng_g4_t1_ekb_2",
+      "grade": 4,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "[EKB / بنك المعرفة] We chew food with our _____.",
+      "choices": [
+        "teeth",
+        "lungs",
+        "ears",
+        "knees"
+      ],
+      "correctIndex": 0,
+      "explanation": "نحن نمضغ الطعام بأسناننا (teeth) في الجهاز الهضمي."
+    },
+    {
+      "id": "eng_g4_t1_gov_3",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "[Governorates] A _____ fixes cars and vehicles.",
+      "choices": [
+        "mechanic",
+        "doctor",
+        "farmer",
+        "teacher"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mechanic تعني ميكانيكي يصلح السيارات."
+    },
+    {
+      "id": "eng_g4_t1_adwaa_4",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الدقهلية",
+      "question": "The _____ pumps blood around the body.",
+      "choices": [
+        "heart",
+        "stomach",
+        "nose",
+        "finger"
+      ],
+      "correctIndex": 0,
+      "explanation": "القلب (heart) يضخ الدم إلى أجزاء الجسم."
+    },
+    {
+      "id": "eng_g4_t1_ekb_5",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الشرقية",
+      "question": "[EKB / بنك المعرفة] Choose the correct word: \"Camels are _____ for the desert.\"",
+      "choices": [
+        "perfect",
+        "angry",
+        "noisy",
+        "heavy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Perfect تعني مثالي أو مناسب تمامًا."
+    },
+    {
+      "id": "eng_g4_t1_gov_6",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "المنوفية",
+      "question": "[Governorates] \"We _____ to school every day.\" (Present simple)",
+      "choices": [
+        "go",
+        "goes",
+        "going",
+        "went"
+      ],
+      "correctIndex": 0,
+      "explanation": "مع الضمير We نستخدم الفعل في المصدر (go) في المضارع البسيط."
+    },
+    {
+      "id": "eng_g4_t2_adwaa_1",
+      "grade": 4,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "Tourists visit Egypt to see _____ and monuments.",
+      "choices": [
+        "pyramids",
+        "deserts",
+        "oceans",
+        "forests"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pyramids تعني الأهرامات."
+    },
+    {
+      "id": "eng_g4_t2_ekb_2",
+      "grade": 4,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "[EKB / بنك المعرفة] A _____ is a place where you send letters.",
+      "choices": [
+        "post office",
+        "hospital",
+        "supermarket",
+        "cinema"
+      ],
+      "correctIndex": 0,
+      "explanation": "Post office تعني مكتب بريد."
+    },
+    {
+      "id": "eng_g4_t2_gov_3",
+      "grade": 4,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "[Governorates] \"Yesterday, I _____ my grandparents.\" (Past simple)",
+      "choices": [
+        "visited",
+        "visit",
+        "visits",
+        "visiting"
+      ],
+      "correctIndex": 0,
+      "explanation": "كلمة Yesterday تدل على الماضي البسيط فنضيف ed للفعل (visited)."
+    },
+    {
+      "id": "eng_g4_t2_adwaa_4",
+      "grade": 4,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الدقهلية",
+      "question": "What does \"Deliver\" mean?",
+      "choices": [
+        "يسلّم / يوصّل",
+        "يشتري",
+        "يرسم",
+        "ينام"
+      ],
+      "correctIndex": 0,
+      "explanation": "Deliver تعني يسلم أو يوصل الطرود والرسائل."
+    },
+    {
+      "id": "eng_g4_t2_ekb_5",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الغربية",
+      "question": "[EKB / بنك المعرفة] Choose the correct modal: \"You _____ throw trash in the bin.\"",
+      "choices": [
+        "must",
+        "mustn't",
+        "can't",
+        "aren't"
+      ],
+      "correctIndex": 0,
+      "explanation": "Must تعني يجب للالتزام والقواعد."
+    },
+    {
+      "id": "eng_g4_t2_gov_6",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "القليوبية",
+      "question": "[Governorates] \"You _____ make noise in the library.\"",
+      "choices": [
+        "mustn't",
+        "must",
+        "should",
+        "can"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mustn't تعني يجب ألا (للنهي أو المنع)."
     }
   ]
 }

@@ -10,7 +10,12 @@
       "difficulty": "easy",
       "governorate": "القاهرة",
       "question": "What is 4 + 3?",
-      "choices": ["7", "6", "8", "5"],
+      "choices": [
+        "7",
+        "6",
+        "8",
+        "5"
+      ],
       "correctIndex": 0,
       "explanation": "4 + 3 = 7."
     },
@@ -22,7 +27,12 @@
       "difficulty": "easy",
       "governorate": "الجيزة",
       "question": "What is 8 - 2?",
-      "choices": ["6", "5", "7", "4"],
+      "choices": [
+        "6",
+        "5",
+        "7",
+        "4"
+      ],
       "correctIndex": 0,
       "explanation": "8 - 2 = 6."
     },
@@ -34,7 +44,12 @@
       "difficulty": "medium",
       "governorate": "الإسكندرية",
       "question": "Which number is greater: 9 or 6?",
-      "choices": ["9", "6", "Both are equal", "3"],
+      "choices": [
+        "9",
+        "6",
+        "Both are equal",
+        "3"
+      ],
       "correctIndex": 0,
       "explanation": "9 is greater than 6."
     },
@@ -46,7 +61,12 @@
       "difficulty": "medium",
       "governorate": "الدقهلية",
       "question": "Complete the pattern: 2, 4, 6, __",
-      "choices": ["8", "7", "9", "5"],
+      "choices": [
+        "8",
+        "7",
+        "9",
+        "5"
+      ],
       "correctIndex": 0,
       "explanation": "We add 2 each step: 6 + 2 = 8."
     },
@@ -58,7 +78,12 @@
       "difficulty": "hard",
       "governorate": "القاهرة",
       "question": "Ali has 5 apples and gets 4 more, then eats 2. How many apples left?",
-      "choices": ["7", "9", "6", "8"],
+      "choices": [
+        "7",
+        "9",
+        "6",
+        "8"
+      ],
       "correctIndex": 0,
       "explanation": "5 + 4 = 9, then 9 - 2 = 7."
     },
@@ -70,7 +95,12 @@
       "difficulty": "hard",
       "governorate": "الجيزة",
       "question": "Find the missing number: __ + 3 = 10",
-      "choices": ["7", "6", "8", "5"],
+      "choices": [
+        "7",
+        "6",
+        "8",
+        "5"
+      ],
       "correctIndex": 0,
       "explanation": "7 + 3 = 10."
     },
@@ -82,7 +112,12 @@
       "difficulty": "medium",
       "governorate": "القاهرة",
       "question": "What is 6 + 4?",
-      "choices": ["10", "9", "8", "11"],
+      "choices": [
+        "10",
+        "9",
+        "8",
+        "11"
+      ],
       "correctIndex": 0,
       "explanation": "6 + 4 = 10."
     },
@@ -94,7 +129,12 @@
       "difficulty": "medium",
       "governorate": "الجيزة",
       "question": "What is 10 - 6?",
-      "choices": ["4", "5", "3", "6"],
+      "choices": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
       "correctIndex": 0,
       "explanation": "10 - 6 = 4."
     },
@@ -106,7 +146,12 @@
       "difficulty": "hard",
       "governorate": "الإسكندرية",
       "question": "Complete the pattern: 1, 4, 7, 10, __",
-      "choices": ["13", "12", "11", "14"],
+      "choices": [
+        "13",
+        "12",
+        "11",
+        "14"
+      ],
       "correctIndex": 0,
       "explanation": "Each step adds 3: 10 + 3 = 13."
     },
@@ -118,7 +163,12 @@
       "difficulty": "hard",
       "governorate": "الدقهلية",
       "question": "Sara has 3 pencils and Omar has 5 more than Sara. How many pencils does Omar have?",
-      "choices": ["8", "2", "7", "9"],
+      "choices": [
+        "8",
+        "2",
+        "7",
+        "9"
+      ],
       "correctIndex": 0,
       "explanation": "3 + 5 = 8 pencils."
     },
@@ -130,7 +180,12 @@
       "difficulty": "medium",
       "governorate": "القاهرة",
       "question": "Which number comes right after 9?",
-      "choices": ["10", "8", "11", "7"],
+      "choices": [
+        "10",
+        "8",
+        "11",
+        "7"
+      ],
       "correctIndex": 0,
       "explanation": "The number after 9 is 10."
     },
@@ -142,7 +197,12 @@
       "difficulty": "hard",
       "governorate": "الجيزة",
       "question": "10 - __ = 3. What is the missing number?",
-      "choices": ["7", "6", "8", "5"],
+      "choices": [
+        "7",
+        "6",
+        "8",
+        "5"
+      ],
       "correctIndex": 0,
       "explanation": "10 - 7 = 3."
     },
@@ -154,7 +214,12 @@
       "difficulty": "hard",
       "governorate": "الإسكندرية",
       "question": "Mona bought 6 candies and gave 2 to her brother, then got 3 more. How many now?",
-      "choices": ["7", "8", "5", "9"],
+      "choices": [
+        "7",
+        "8",
+        "5",
+        "9"
+      ],
       "correctIndex": 0,
       "explanation": "6 - 2 = 4, then 4 + 3 = 7."
     },
@@ -166,7 +231,12 @@
       "difficulty": "easy",
       "governorate": "القاهرة",
       "question": "What is 9 + 5?",
-      "choices": ["14", "13", "15", "12"],
+      "choices": [
+        "14",
+        "13",
+        "15",
+        "12"
+      ],
       "correctIndex": 0,
       "explanation": "9 + 5 = 14."
     },
@@ -178,7 +248,12 @@
       "difficulty": "medium",
       "governorate": "الجيزة",
       "question": "What is 16 - 7?",
-      "choices": ["9", "8", "10", "7"],
+      "choices": [
+        "9",
+        "8",
+        "10",
+        "7"
+      ],
       "correctIndex": 0,
       "explanation": "16 - 7 = 9."
     },
@@ -190,7 +265,12 @@
       "difficulty": "hard",
       "governorate": "الإسكندرية",
       "question": "Complete by tens: 10, 20, 30, __",
-      "choices": ["40", "35", "50", "25"],
+      "choices": [
+        "40",
+        "35",
+        "50",
+        "25"
+      ],
       "correctIndex": 0,
       "explanation": "Skip counting by 10 gives 40."
     },
@@ -202,7 +282,12 @@
       "difficulty": "hard",
       "governorate": "الدقهلية",
       "question": "There are 12 birds on a tree and 5 fly away. How many stay?",
-      "choices": ["7", "17", "6", "8"],
+      "choices": [
+        "7",
+        "17",
+        "6",
+        "8"
+      ],
       "correctIndex": 0,
       "explanation": "12 - 5 = 7 birds."
     },
@@ -214,7 +299,12 @@
       "difficulty": "medium",
       "governorate": "القاهرة",
       "question": "What is 8 + 8?",
-      "choices": ["16", "14", "18", "15"],
+      "choices": [
+        "16",
+        "14",
+        "18",
+        "15"
+      ],
       "correctIndex": 0,
       "explanation": "8 + 8 = 16."
     },
@@ -226,7 +316,12 @@
       "difficulty": "hard",
       "governorate": "الجيزة",
       "question": "Which is greater: 14 + 2 or 18 - 1?",
-      "choices": ["18 - 1", "14 + 2", "Equal", "12"],
+      "choices": [
+        "18 - 1",
+        "14 + 2",
+        "Equal",
+        "12"
+      ],
       "correctIndex": 0,
       "explanation": "14 + 2 = 16, while 18 - 1 = 17, so 17 is greater."
     },
@@ -238,7 +333,12 @@
       "difficulty": "medium",
       "governorate": "القاهرة",
       "question": "What is 19 - 9?",
-      "choices": ["10", "9", "11", "8"],
+      "choices": [
+        "10",
+        "9",
+        "11",
+        "8"
+      ],
       "correctIndex": 0,
       "explanation": "19 - 9 = 10."
     },
@@ -250,7 +350,12 @@
       "difficulty": "hard",
       "governorate": "الإسكندرية",
       "question": "Complete the pattern: 5, 10, 15, __",
-      "choices": ["20", "25", "18", "16"],
+      "choices": [
+        "20",
+        "25",
+        "18",
+        "16"
+      ],
       "correctIndex": 0,
       "explanation": "Add 5 each time: 15 + 5 = 20."
     },
@@ -262,7 +367,12 @@
       "difficulty": "medium",
       "governorate": "الجيزة",
       "question": "What is 6 x 7?",
-      "choices": ["42", "36", "48", "49"],
+      "choices": [
+        "42",
+        "36",
+        "48",
+        "49"
+      ],
       "correctIndex": 0,
       "explanation": "6 × 7 = 42."
     },
@@ -274,7 +384,12 @@
       "difficulty": "hard",
       "governorate": "الدقهلية",
       "question": "A school has 8 classes, each with 25 students. How many students in total?",
-      "choices": ["200", "180", "220", "150"],
+      "choices": [
+        "200",
+        "180",
+        "220",
+        "150"
+      ],
       "correctIndex": 0,
       "explanation": "8 × 25 = 200 students."
     },
@@ -286,7 +401,12 @@
       "difficulty": "hard",
       "governorate": "القاهرة",
       "question": "What is 8 x 9?",
-      "choices": ["72", "64", "81", "63"],
+      "choices": [
+        "72",
+        "64",
+        "81",
+        "63"
+      ],
       "correctIndex": 0,
       "explanation": "8 × 9 = 72."
     },
@@ -298,7 +418,12 @@
       "difficulty": "easy",
       "governorate": "الجيزة",
       "question": "What is 3 + 3?",
-      "choices": ["6", "7", "5", "8"],
+      "choices": [
+        "6",
+        "7",
+        "5",
+        "8"
+      ],
       "correctIndex": 0,
       "explanation": "3 + 3 = 6."
     },
@@ -310,7 +435,12 @@
       "difficulty": "easy",
       "governorate": "الإسكندرية",
       "question": "What is 11 - 3?",
-      "choices": ["8", "9", "7", "11"],
+      "choices": [
+        "8",
+        "9",
+        "7",
+        "11"
+      ],
       "correctIndex": 0,
       "explanation": "11 - 3 = 8."
     },
@@ -322,7 +452,12 @@
       "difficulty": "easy",
       "governorate": "الإسكندرية",
       "question": "What is 4 + 5?",
-      "choices": ["9", "10", "8", "11"],
+      "choices": [
+        "9",
+        "10",
+        "8",
+        "11"
+      ],
       "correctIndex": 0,
       "explanation": "4 + 5 = 9."
     },
@@ -334,7 +469,12 @@
       "difficulty": "easy",
       "governorate": "الدقهلية",
       "question": "What is 12 - 4?",
-      "choices": ["8", "9", "7", "11"],
+      "choices": [
+        "8",
+        "9",
+        "7",
+        "11"
+      ],
       "correctIndex": 0,
       "explanation": "12 - 4 = 8."
     },
@@ -346,7 +486,12 @@
       "difficulty": "easy",
       "governorate": "الدقهلية",
       "question": "What is 5 + 7?",
-      "choices": ["12", "13", "11", "14"],
+      "choices": [
+        "12",
+        "13",
+        "11",
+        "14"
+      ],
       "correctIndex": 0,
       "explanation": "5 + 7 = 12."
     },
@@ -358,7 +503,12 @@
       "difficulty": "easy",
       "governorate": "القاهرة",
       "question": "What is 13 - 5?",
-      "choices": ["8", "9", "7", "11"],
+      "choices": [
+        "8",
+        "9",
+        "7",
+        "11"
+      ],
       "correctIndex": 0,
       "explanation": "13 - 5 = 8."
     },
@@ -370,7 +520,12 @@
       "difficulty": "easy",
       "governorate": "القاهرة",
       "question": "What is 6 + 2?",
-      "choices": ["8", "9", "7", "10"],
+      "choices": [
+        "8",
+        "9",
+        "7",
+        "10"
+      ],
       "correctIndex": 0,
       "explanation": "6 + 2 = 8."
     },
@@ -382,7 +537,12 @@
       "difficulty": "easy",
       "governorate": "الجيزة",
       "question": "What is 14 - 6?",
-      "choices": ["8", "9", "7", "11"],
+      "choices": [
+        "8",
+        "9",
+        "7",
+        "11"
+      ],
       "correctIndex": 0,
       "explanation": "14 - 6 = 8."
     },
@@ -394,7 +554,12 @@
       "difficulty": "easy",
       "governorate": "الجيزة",
       "question": "What is 7 + 4?",
-      "choices": ["11", "12", "10", "13"],
+      "choices": [
+        "11",
+        "12",
+        "10",
+        "13"
+      ],
       "correctIndex": 0,
       "explanation": "7 + 4 = 11."
     },
@@ -406,7 +571,12 @@
       "difficulty": "easy",
       "governorate": "الإسكندرية",
       "question": "What is 10 - 7?",
-      "choices": ["3", "4", "2", "6"],
+      "choices": [
+        "3",
+        "4",
+        "2",
+        "6"
+      ],
       "correctIndex": 0,
       "explanation": "10 - 7 = 3."
     },
@@ -418,7 +588,12 @@
       "difficulty": "easy",
       "governorate": "الإسكندرية",
       "question": "What is 8 + 6?",
-      "choices": ["14", "15", "13", "16"],
+      "choices": [
+        "14",
+        "15",
+        "13",
+        "16"
+      ],
       "correctIndex": 0,
       "explanation": "8 + 6 = 14."
     },
@@ -430,7 +605,12 @@
       "difficulty": "easy",
       "governorate": "الدقهلية",
       "question": "What is 11 - 2?",
-      "choices": ["9", "10", "8", "12"],
+      "choices": [
+        "9",
+        "10",
+        "8",
+        "12"
+      ],
       "correctIndex": 0,
       "explanation": "11 - 2 = 9."
     },
@@ -442,7 +622,12 @@
       "difficulty": "medium",
       "governorate": "الدقهلية",
       "question": "What is 9 + 1?",
-      "choices": ["10", "11", "9", "12"],
+      "choices": [
+        "10",
+        "11",
+        "9",
+        "12"
+      ],
       "correctIndex": 0,
       "explanation": "9 + 1 = 10."
     },
@@ -454,7 +639,12 @@
       "difficulty": "medium",
       "governorate": "القاهرة",
       "question": "What is 12 - 3?",
-      "choices": ["9", "10", "8", "12"],
+      "choices": [
+        "9",
+        "10",
+        "8",
+        "12"
+      ],
       "correctIndex": 0,
       "explanation": "12 - 3 = 9."
     },
@@ -466,7 +656,12 @@
       "difficulty": "medium",
       "governorate": "القاهرة",
       "question": "What is 2 + 3?",
-      "choices": ["5", "6", "4", "7"],
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
       "correctIndex": 0,
       "explanation": "2 + 3 = 5."
     },
@@ -478,7 +673,12 @@
       "difficulty": "medium",
       "governorate": "الجيزة",
       "question": "What is 13 - 4?",
-      "choices": ["9", "10", "8", "12"],
+      "choices": [
+        "9",
+        "10",
+        "8",
+        "12"
+      ],
       "correctIndex": 0,
       "explanation": "13 - 4 = 9."
     },
@@ -490,7 +690,12 @@
       "difficulty": "medium",
       "governorate": "الجيزة",
       "question": "What is 3 + 5?",
-      "choices": ["8", "9", "7", "10"],
+      "choices": [
+        "8",
+        "9",
+        "7",
+        "10"
+      ],
       "correctIndex": 0,
       "explanation": "3 + 5 = 8."
     },
@@ -502,7 +707,12 @@
       "difficulty": "medium",
       "governorate": "الإسكندرية",
       "question": "What is 14 - 5?",
-      "choices": ["9", "10", "8", "12"],
+      "choices": [
+        "9",
+        "10",
+        "8",
+        "12"
+      ],
       "correctIndex": 0,
       "explanation": "14 - 5 = 9."
     },
@@ -514,7 +724,12 @@
       "difficulty": "medium",
       "governorate": "الإسكندرية",
       "question": "What is 4 + 7?",
-      "choices": ["11", "12", "10", "13"],
+      "choices": [
+        "11",
+        "12",
+        "10",
+        "13"
+      ],
       "correctIndex": 0,
       "explanation": "4 + 7 = 11."
     },
@@ -526,7 +741,12 @@
       "difficulty": "medium",
       "governorate": "الدقهلية",
       "question": "What is 10 - 6?",
-      "choices": ["4", "5", "3", "7"],
+      "choices": [
+        "4",
+        "5",
+        "3",
+        "7"
+      ],
       "correctIndex": 0,
       "explanation": "10 - 6 = 4."
     },
@@ -538,7 +758,12 @@
       "difficulty": "medium",
       "governorate": "الدقهلية",
       "question": "What is 5 + 2?",
-      "choices": ["7", "8", "6", "9"],
+      "choices": [
+        "7",
+        "8",
+        "6",
+        "9"
+      ],
       "correctIndex": 0,
       "explanation": "5 + 2 = 7."
     },
@@ -550,7 +775,12 @@
       "difficulty": "medium",
       "governorate": "القاهرة",
       "question": "What is 11 - 7?",
-      "choices": ["4", "5", "3", "7"],
+      "choices": [
+        "4",
+        "5",
+        "3",
+        "7"
+      ],
       "correctIndex": 0,
       "explanation": "11 - 7 = 4."
     },
@@ -562,7 +792,12 @@
       "difficulty": "medium",
       "governorate": "القاهرة",
       "question": "What is 6 + 4?",
-      "choices": ["10", "11", "9", "12"],
+      "choices": [
+        "10",
+        "11",
+        "9",
+        "12"
+      ],
       "correctIndex": 0,
       "explanation": "6 + 4 = 10."
     },
@@ -574,7 +809,12 @@
       "difficulty": "medium",
       "governorate": "الجيزة",
       "question": "What is 12 - 2?",
-      "choices": ["10", "11", "9", "13"],
+      "choices": [
+        "10",
+        "11",
+        "9",
+        "13"
+      ],
       "correctIndex": 0,
       "explanation": "12 - 2 = 10."
     },
@@ -586,7 +826,12 @@
       "difficulty": "hard",
       "governorate": "الجيزة",
       "question": "What is 7 + 6?",
-      "choices": ["13", "14", "12", "15"],
+      "choices": [
+        "13",
+        "14",
+        "12",
+        "15"
+      ],
       "correctIndex": 0,
       "explanation": "7 + 6 = 13."
     },
@@ -598,7 +843,12 @@
       "difficulty": "hard",
       "governorate": "الإسكندرية",
       "question": "What is 13 - 3?",
-      "choices": ["10", "11", "9", "13"],
+      "choices": [
+        "10",
+        "11",
+        "9",
+        "13"
+      ],
       "correctIndex": 0,
       "explanation": "13 - 3 = 10."
     },
@@ -610,7 +860,12 @@
       "difficulty": "hard",
       "governorate": "الإسكندرية",
       "question": "What is 8 + 1?",
-      "choices": ["9", "10", "8", "11"],
+      "choices": [
+        "9",
+        "10",
+        "8",
+        "11"
+      ],
       "correctIndex": 0,
       "explanation": "8 + 1 = 9."
     },
@@ -622,7 +877,12 @@
       "difficulty": "hard",
       "governorate": "الدقهلية",
       "question": "What is 14 - 4?",
-      "choices": ["10", "11", "9", "13"],
+      "choices": [
+        "10",
+        "11",
+        "9",
+        "13"
+      ],
       "correctIndex": 0,
       "explanation": "14 - 4 = 10."
     },
@@ -634,7 +894,12 @@
       "difficulty": "hard",
       "governorate": "الدقهلية",
       "question": "What is 9 + 3?",
-      "choices": ["12", "13", "11", "14"],
+      "choices": [
+        "12",
+        "13",
+        "11",
+        "14"
+      ],
       "correctIndex": 0,
       "explanation": "9 + 3 = 12."
     },
@@ -646,7 +911,12 @@
       "difficulty": "hard",
       "governorate": "القاهرة",
       "question": "What is 10 - 5?",
-      "choices": ["5", "6", "4", "8"],
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "8"
+      ],
       "correctIndex": 0,
       "explanation": "10 - 5 = 5."
     },
@@ -658,7 +928,12 @@
       "difficulty": "hard",
       "governorate": "القاهرة",
       "question": "What is 2 + 5?",
-      "choices": ["7", "8", "6", "9"],
+      "choices": [
+        "7",
+        "8",
+        "6",
+        "9"
+      ],
       "correctIndex": 0,
       "explanation": "2 + 5 = 7."
     },
@@ -670,7 +945,12 @@
       "difficulty": "hard",
       "governorate": "الجيزة",
       "question": "What is 11 - 6?",
-      "choices": ["5", "6", "4", "8"],
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "8"
+      ],
       "correctIndex": 0,
       "explanation": "11 - 6 = 5."
     },
@@ -682,7 +962,12 @@
       "difficulty": "hard",
       "governorate": "الجيزة",
       "question": "What is 3 + 7?",
-      "choices": ["10", "11", "9", "12"],
+      "choices": [
+        "10",
+        "11",
+        "9",
+        "12"
+      ],
       "correctIndex": 0,
       "explanation": "3 + 7 = 10."
     },
@@ -694,7 +979,12 @@
       "difficulty": "hard",
       "governorate": "الإسكندرية",
       "question": "What is 12 - 7?",
-      "choices": ["5", "6", "4", "8"],
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "8"
+      ],
       "correctIndex": 0,
       "explanation": "12 - 7 = 5."
     },
@@ -706,7 +996,12 @@
       "difficulty": "hard",
       "governorate": "الإسكندرية",
       "question": "What is 4 + 2?",
-      "choices": ["6", "7", "5", "8"],
+      "choices": [
+        "6",
+        "7",
+        "5",
+        "8"
+      ],
       "correctIndex": 0,
       "explanation": "4 + 2 = 6."
     },
@@ -718,7 +1013,12 @@
       "difficulty": "hard",
       "governorate": "الدقهلية",
       "question": "What is 13 - 2?",
-      "choices": ["11", "12", "10", "14"],
+      "choices": [
+        "11",
+        "12",
+        "10",
+        "14"
+      ],
       "correctIndex": 0,
       "explanation": "13 - 2 = 11."
     },
@@ -730,7 +1030,12 @@
       "difficulty": "easy",
       "governorate": "الجيزة",
       "question": "What is 4 x 5?",
-      "choices": ["20", "24", "15", "26"],
+      "choices": [
+        "20",
+        "24",
+        "15",
+        "26"
+      ],
       "correctIndex": 0,
       "explanation": "4 × 5 = 20."
     },
@@ -742,7 +1047,12 @@
       "difficulty": "easy",
       "governorate": "الدقهلية",
       "question": "What is 9 / 3?",
-      "choices": ["3", "4", "2", "6"],
+      "choices": [
+        "3",
+        "4",
+        "2",
+        "6"
+      ],
       "correctIndex": 0,
       "explanation": "9 ÷ 3 = 3."
     },
@@ -754,7 +1064,12 @@
       "difficulty": "easy",
       "governorate": "الإسكندرية",
       "question": "What is 5 x 6?",
-      "choices": ["30", "35", "24", "36"],
+      "choices": [
+        "30",
+        "35",
+        "24",
+        "36"
+      ],
       "correctIndex": 0,
       "explanation": "5 × 6 = 30."
     },
@@ -766,7 +1081,12 @@
       "difficulty": "easy",
       "governorate": "القاهرة",
       "question": "What is 16 / 4?",
-      "choices": ["4", "5", "3", "7"],
+      "choices": [
+        "4",
+        "5",
+        "3",
+        "7"
+      ],
       "correctIndex": 0,
       "explanation": "16 ÷ 4 = 4."
     },
@@ -778,7 +1098,12 @@
       "difficulty": "easy",
       "governorate": "الدقهلية",
       "question": "What is 6 x 7?",
-      "choices": ["42", "48", "35", "49"],
+      "choices": [
+        "42",
+        "48",
+        "35",
+        "49"
+      ],
       "correctIndex": 0,
       "explanation": "6 × 7 = 42."
     },
@@ -790,7 +1115,12 @@
       "difficulty": "easy",
       "governorate": "الجيزة",
       "question": "What is 25 / 5?",
-      "choices": ["5", "6", "4", "8"],
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "8"
+      ],
       "correctIndex": 0,
       "explanation": "25 ÷ 5 = 5."
     },
@@ -802,7 +1132,12 @@
       "difficulty": "easy",
       "governorate": "القاهرة",
       "question": "What is 7 x 8?",
-      "choices": ["56", "63", "48", "62"],
+      "choices": [
+        "56",
+        "63",
+        "48",
+        "62"
+      ],
       "correctIndex": 0,
       "explanation": "7 × 8 = 56."
     },
@@ -814,7 +1149,12 @@
       "difficulty": "easy",
       "governorate": "الإسكندرية",
       "question": "What is 36 / 6?",
-      "choices": ["6", "7", "5", "9"],
+      "choices": [
+        "6",
+        "7",
+        "5",
+        "9"
+      ],
       "correctIndex": 0,
       "explanation": "36 ÷ 6 = 6."
     },
@@ -826,7 +1166,12 @@
       "difficulty": "easy",
       "governorate": "الجيزة",
       "question": "What is 8 x 9?",
-      "choices": ["72", "80", "63", "78"],
+      "choices": [
+        "72",
+        "80",
+        "63",
+        "78"
+      ],
       "correctIndex": 0,
       "explanation": "8 × 9 = 72."
     },
@@ -838,7 +1183,12 @@
       "difficulty": "easy",
       "governorate": "الدقهلية",
       "question": "What is 49 / 7?",
-      "choices": ["7", "8", "6", "10"],
+      "choices": [
+        "7",
+        "8",
+        "6",
+        "10"
+      ],
       "correctIndex": 0,
       "explanation": "49 ÷ 7 = 7."
     },
@@ -850,7 +1200,12 @@
       "difficulty": "easy",
       "governorate": "الإسكندرية",
       "question": "What is 9 x 2?",
-      "choices": ["18", "27", "16", "24"],
+      "choices": [
+        "18",
+        "27",
+        "16",
+        "24"
+      ],
       "correctIndex": 0,
       "explanation": "9 × 2 = 18."
     },
@@ -862,7 +1217,12 @@
       "difficulty": "easy",
       "governorate": "القاهرة",
       "question": "What is 64 / 8?",
-      "choices": ["8", "9", "7", "11"],
+      "choices": [
+        "8",
+        "9",
+        "7",
+        "11"
+      ],
       "correctIndex": 0,
       "explanation": "64 ÷ 8 = 8."
     },
@@ -874,7 +1234,12 @@
       "difficulty": "medium",
       "governorate": "الدقهلية",
       "question": "What is 10 x 3?",
-      "choices": ["30", "40", "27", "36"],
+      "choices": [
+        "30",
+        "40",
+        "27",
+        "36"
+      ],
       "correctIndex": 0,
       "explanation": "10 × 3 = 30."
     },
@@ -886,7 +1251,12 @@
       "difficulty": "medium",
       "governorate": "الجيزة",
       "question": "What is 18 / 2?",
-      "choices": ["9", "10", "8", "12"],
+      "choices": [
+        "9",
+        "10",
+        "8",
+        "12"
+      ],
       "correctIndex": 0,
       "explanation": "18 ÷ 2 = 9."
     },
@@ -898,7 +1268,12 @@
       "difficulty": "medium",
       "governorate": "القاهرة",
       "question": "What is 3 x 4?",
-      "choices": ["12", "15", "8", "18"],
+      "choices": [
+        "12",
+        "15",
+        "8",
+        "18"
+      ],
       "correctIndex": 0,
       "explanation": "3 × 4 = 12."
     },
@@ -910,7 +1285,12 @@
       "difficulty": "medium",
       "governorate": "الإسكندرية",
       "question": "What is 30 / 3?",
-      "choices": ["10", "11", "9", "13"],
+      "choices": [
+        "10",
+        "11",
+        "9",
+        "13"
+      ],
       "correctIndex": 0,
       "explanation": "30 ÷ 3 = 10."
     },
@@ -922,7 +1302,12 @@
       "difficulty": "medium",
       "governorate": "الجيزة",
       "question": "What is 4 x 5?",
-      "choices": ["20", "24", "15", "26"],
+      "choices": [
+        "20",
+        "24",
+        "15",
+        "26"
+      ],
       "correctIndex": 0,
       "explanation": "4 × 5 = 20."
     },
@@ -934,7 +1319,12 @@
       "difficulty": "medium",
       "governorate": "الدقهلية",
       "question": "What is 8 / 4?",
-      "choices": ["2", "3", "1", "5"],
+      "choices": [
+        "2",
+        "3",
+        "1",
+        "5"
+      ],
       "correctIndex": 0,
       "explanation": "8 ÷ 4 = 2."
     },
@@ -946,7 +1336,12 @@
       "difficulty": "medium",
       "governorate": "الإسكندرية",
       "question": "What is 5 x 6?",
-      "choices": ["30", "35", "24", "36"],
+      "choices": [
+        "30",
+        "35",
+        "24",
+        "36"
+      ],
       "correctIndex": 0,
       "explanation": "5 × 6 = 30."
     },
@@ -958,7 +1353,12 @@
       "difficulty": "medium",
       "governorate": "القاهرة",
       "question": "What is 15 / 5?",
-      "choices": ["3", "4", "2", "6"],
+      "choices": [
+        "3",
+        "4",
+        "2",
+        "6"
+      ],
       "correctIndex": 0,
       "explanation": "15 ÷ 5 = 3."
     },
@@ -970,7 +1370,12 @@
       "difficulty": "medium",
       "governorate": "الدقهلية",
       "question": "What is 6 x 7?",
-      "choices": ["42", "48", "35", "49"],
+      "choices": [
+        "42",
+        "48",
+        "35",
+        "49"
+      ],
       "correctIndex": 0,
       "explanation": "6 × 7 = 42."
     },
@@ -982,7 +1387,12 @@
       "difficulty": "medium",
       "governorate": "الجيزة",
       "question": "What is 24 / 6?",
-      "choices": ["4", "5", "3", "7"],
+      "choices": [
+        "4",
+        "5",
+        "3",
+        "7"
+      ],
       "correctIndex": 0,
       "explanation": "24 ÷ 6 = 4."
     },
@@ -994,7 +1404,12 @@
       "difficulty": "medium",
       "governorate": "القاهرة",
       "question": "What is 7 x 8?",
-      "choices": ["56", "63", "48", "62"],
+      "choices": [
+        "56",
+        "63",
+        "48",
+        "62"
+      ],
       "correctIndex": 0,
       "explanation": "7 × 8 = 56."
     },
@@ -1006,7 +1421,12 @@
       "difficulty": "medium",
       "governorate": "الإسكندرية",
       "question": "What is 35 / 7?",
-      "choices": ["5", "6", "4", "8"],
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "8"
+      ],
       "correctIndex": 0,
       "explanation": "35 ÷ 7 = 5."
     },
@@ -1018,7 +1438,12 @@
       "difficulty": "hard",
       "governorate": "الجيزة",
       "question": "What is 8 x 9?",
-      "choices": ["72", "80", "63", "78"],
+      "choices": [
+        "72",
+        "80",
+        "63",
+        "78"
+      ],
       "correctIndex": 0,
       "explanation": "8 × 9 = 72."
     },
@@ -1030,7 +1455,12 @@
       "difficulty": "hard",
       "governorate": "الدقهلية",
       "question": "What is 48 / 8?",
-      "choices": ["6", "7", "5", "9"],
+      "choices": [
+        "6",
+        "7",
+        "5",
+        "9"
+      ],
       "correctIndex": 0,
       "explanation": "48 ÷ 8 = 6."
     },
@@ -1042,7 +1472,12 @@
       "difficulty": "hard",
       "governorate": "الإسكندرية",
       "question": "What is 9 x 2?",
-      "choices": ["18", "27", "16", "24"],
+      "choices": [
+        "18",
+        "27",
+        "16",
+        "24"
+      ],
       "correctIndex": 0,
       "explanation": "9 × 2 = 18."
     },
@@ -1054,7 +1489,12 @@
       "difficulty": "hard",
       "governorate": "القاهرة",
       "question": "What is 14 / 2?",
-      "choices": ["7", "8", "6", "10"],
+      "choices": [
+        "7",
+        "8",
+        "6",
+        "10"
+      ],
       "correctIndex": 0,
       "explanation": "14 ÷ 2 = 7."
     },
@@ -1066,7 +1506,12 @@
       "difficulty": "hard",
       "governorate": "الدقهلية",
       "question": "What is 10 x 3?",
-      "choices": ["30", "40", "27", "36"],
+      "choices": [
+        "30",
+        "40",
+        "27",
+        "36"
+      ],
       "correctIndex": 0,
       "explanation": "10 × 3 = 30."
     },
@@ -1078,7 +1523,12 @@
       "difficulty": "hard",
       "governorate": "الجيزة",
       "question": "What is 24 / 3?",
-      "choices": ["8", "9", "7", "11"],
+      "choices": [
+        "8",
+        "9",
+        "7",
+        "11"
+      ],
       "correctIndex": 0,
       "explanation": "24 ÷ 3 = 8."
     },
@@ -1090,7 +1540,12 @@
       "difficulty": "hard",
       "governorate": "القاهرة",
       "question": "What is 3 x 4?",
-      "choices": ["12", "15", "8", "18"],
+      "choices": [
+        "12",
+        "15",
+        "8",
+        "18"
+      ],
       "correctIndex": 0,
       "explanation": "3 × 4 = 12."
     },
@@ -1102,7 +1557,12 @@
       "difficulty": "hard",
       "governorate": "الإسكندرية",
       "question": "What is 36 / 4?",
-      "choices": ["9", "10", "8", "12"],
+      "choices": [
+        "9",
+        "10",
+        "8",
+        "12"
+      ],
       "correctIndex": 0,
       "explanation": "36 ÷ 4 = 9."
     },
@@ -1114,7 +1574,12 @@
       "difficulty": "hard",
       "governorate": "الجيزة",
       "question": "What is 4 x 5?",
-      "choices": ["20", "24", "15", "26"],
+      "choices": [
+        "20",
+        "24",
+        "15",
+        "26"
+      ],
       "correctIndex": 0,
       "explanation": "4 × 5 = 20."
     },
@@ -1126,7 +1591,12 @@
       "difficulty": "hard",
       "governorate": "الدقهلية",
       "question": "What is 50 / 5?",
-      "choices": ["10", "11", "9", "13"],
+      "choices": [
+        "10",
+        "11",
+        "9",
+        "13"
+      ],
       "correctIndex": 0,
       "explanation": "50 ÷ 5 = 10."
     },
@@ -1138,7 +1608,12 @@
       "difficulty": "hard",
       "governorate": "الإسكندرية",
       "question": "What is 5 x 6?",
-      "choices": ["30", "35", "24", "36"],
+      "choices": [
+        "30",
+        "35",
+        "24",
+        "36"
+      ],
       "correctIndex": 0,
       "explanation": "5 × 6 = 30."
     },
@@ -1150,9 +1625,286 @@
       "difficulty": "hard",
       "governorate": "القاهرة",
       "question": "What is 12 / 6?",
-      "choices": ["2", "3", "1", "5"],
+      "choices": [
+        "2",
+        "3",
+        "1",
+        "5"
+      ],
       "correctIndex": 0,
       "explanation": "12 ÷ 6 = 2."
+    },
+    {
+      "id": "math_g1_t1_ekb_1",
+      "grade": 1,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "[EKB / بنك المعرفة] Count and choose: How many sides does a triangle have?",
+      "choices": [
+        "3",
+        "4",
+        "2",
+        "5"
+      ],
+      "correctIndex": 0,
+      "explanation": "A triangle has 3 sides and 3 vertices."
+    },
+    {
+      "id": "math_g1_t1_gov_2",
+      "grade": 1,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "الجيزة",
+      "question": "[Governorates] Which shape is a square?",
+      "choices": [
+        "4 equal sides",
+        "0 sides",
+        "3 sides",
+        "1 curved line"
+      ],
+      "correctIndex": 0,
+      "explanation": "A square has 4 equal sides."
+    },
+    {
+      "id": "math_g1_t1_adwaa_3",
+      "grade": 1,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "What is the number before 10?",
+      "choices": [
+        "9",
+        "11",
+        "8",
+        "10"
+      ],
+      "correctIndex": 0,
+      "explanation": "The number before 10 is 9."
+    },
+    {
+      "id": "math_g1_t1_ekb_4",
+      "grade": 1,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الدقهلية",
+      "question": "[EKB / بنك المعرفة] 7 is equal to:",
+      "choices": [
+        "4 + 3",
+        "2 + 2",
+        "9 - 1",
+        "10 - 4"
+      ],
+      "correctIndex": 0,
+      "explanation": "4 + 3 = 7."
+    },
+    {
+      "id": "math_g1_t2_ekb_1",
+      "grade": 1,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "القاهرة",
+      "question": "[EKB / بنك المعرفة] What is the place value of 5 in 54?",
+      "choices": [
+        "Tens (50)",
+        "Ones (5)",
+        "Hundreds",
+        "Zero"
+      ],
+      "correctIndex": 0,
+      "explanation": "In 54, 5 is in the tens place so its value is 50."
+    },
+    {
+      "id": "math_g1_t2_gov_2",
+      "grade": 1,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "[Governorates] What is the value of 3 in 23?",
+      "choices": [
+        "3",
+        "30",
+        "20",
+        "13"
+      ],
+      "correctIndex": 0,
+      "explanation": "In 23, 3 is in the ones place so its value is 3."
+    },
+    {
+      "id": "math_g1_t2_adwaa_3",
+      "grade": 1,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الإسكندرية",
+      "question": "How many hours are in one day?",
+      "choices": [
+        "24",
+        "12",
+        "7",
+        "30"
+      ],
+      "correctIndex": 0,
+      "explanation": "One day has 24 hours."
+    },
+    {
+      "id": "math_g1_t2_ekb_4",
+      "grade": 1,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الدقهلية",
+      "question": "[EKB / بنك المعرفة] What is 15 + 10?",
+      "choices": [
+        "25",
+        "20",
+        "30",
+        "15"
+      ],
+      "correctIndex": 0,
+      "explanation": "15 + 10 = 25."
+    },
+    {
+      "id": "math_g4_t1_ekb_1",
+      "grade": 4,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "القاهرة",
+      "question": "[EKB / بنك المعرفة] What is the place value of 7 in 7,425,100?",
+      "choices": [
+        "Millions",
+        "Thousands",
+        "Hundred Thousands",
+        "Tens"
+      ],
+      "correctIndex": 0,
+      "explanation": "7 is in the millions place (7,000,000)."
+    },
+    {
+      "id": "math_g4_t1_gov_2",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "[Governorates] Round 4,680 to the nearest thousand:",
+      "choices": [
+        "5,000",
+        "4,000",
+        "4,700",
+        "4,600"
+      ],
+      "correctIndex": 0,
+      "explanation": "The hundreds digit is 6 (≥ 5), so 4,680 rounds up to 5,000."
+    },
+    {
+      "id": "math_g4_t1_adwaa_3",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "hard",
+      "governorate": "الإسكندرية",
+      "question": "What is the perimeter of a rectangle with length 6 cm and width 4 cm?",
+      "choices": [
+        "20 cm",
+        "24 cm",
+        "10 cm",
+        "12 cm"
+      ],
+      "correctIndex": 0,
+      "explanation": "Perimeter = (Length + Width) × 2 = (6 + 4) × 2 = 20 cm."
+    },
+    {
+      "id": "math_g4_t1_ekb_4",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الدقهلية",
+      "question": "[EKB / بنك المعرفة] What is the area of a square with side length 5 cm?",
+      "choices": [
+        "25 sq. cm",
+        "20 sq. cm",
+        "10 sq. cm",
+        "15 sq. cm"
+      ],
+      "correctIndex": 0,
+      "explanation": "Area of a square = side × side = 5 × 5 = 25 sq. cm."
+    },
+    {
+      "id": "math_g4_t2_ekb_1",
+      "grade": 4,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "القاهرة",
+      "question": "[EKB / بنك المعرفة] Which fraction is equivalent to 1/2?",
+      "choices": [
+        "2/4",
+        "1/4",
+        "3/4",
+        "1/3"
+      ],
+      "correctIndex": 0,
+      "explanation": "Multiplying numerator and denominator of 1/2 by 2 gives 2/4."
+    },
+    {
+      "id": "math_g4_t2_gov_2",
+      "grade": 4,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "[Governorates] Which fraction is greater: 3/5 or 1/5?",
+      "choices": [
+        "3/5",
+        "1/5",
+        "Equal",
+        "2/10"
+      ],
+      "correctIndex": 0,
+      "explanation": "With equal denominators (5), the larger numerator (3 > 1) is greater."
+    },
+    {
+      "id": "math_g4_t2_adwaa_3",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الإسكندرية",
+      "question": "Write 0.7 as a fraction:",
+      "choices": [
+        "7/10",
+        "7/100",
+        "1/7",
+        "70/10"
+      ],
+      "correctIndex": 0,
+      "explanation": "0.7 represents seven tenths, which is 7/10."
+    },
+    {
+      "id": "math_g4_t2_ekb_4",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الدقهلية",
+      "question": "[EKB / بنك المعرفة] What type of angle measures 90 degrees?",
+      "choices": [
+        "Right angle",
+        "Acute angle",
+        "Obtuse angle",
+        "Straight angle"
+      ],
+      "correctIndex": 0,
+      "explanation": "A 90° angle is a right angle."
     }
   ]
 }
