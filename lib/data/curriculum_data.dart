@@ -1029,7 +1029,7 @@ final Map<String, Map<String, Map<String, List<WordItem>>>> egyptCurriculum = {
 };
 
 /// All exam questions. Filled by [CurriculumData.loadExams] from the JSON files
-in `assets/data/exams/` (one file per subject) when the app starts.
+/// in `assets/data/exams/` (one file per subject) when the app starts.
 List<ExamQuestion> egyptGovernorateExams = [];
 
 class CurriculumData {
