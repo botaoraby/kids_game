@@ -10,7 +10,12 @@
       "difficulty": "medium",
       "governorate": "الإسكندرية",
       "question": "What helps an animal blend with its environment to hide?",
-      "choices": ["Camouflage", "Friction", "Gravity", "Evaporation"],
+      "choices": [
+        "Camouflage",
+        "Friction",
+        "Gravity",
+        "Evaporation"
+      ],
       "correctIndex": 0,
       "explanation": "Camouflage is a structural adaptation used for hiding."
     },
@@ -22,7 +27,12 @@
       "difficulty": "hard",
       "governorate": "القاهرة",
       "question": "Which adaptation helps desert animals stay cool during hot days?",
-      "choices": ["Resting in burrows", "Thick fur in summer", "Flying south", "Hibernating in heat"],
+      "choices": [
+        "Resting in burrows",
+        "Thick fur in summer",
+        "Flying south",
+        "Hibernating in heat"
+      ],
       "correctIndex": 0,
       "explanation": "Staying in cool burrows during hot hours is a behavioral adaptation."
     },
@@ -34,7 +44,12 @@
       "difficulty": "hard",
       "governorate": "الجيزة",
       "question": "Which force pulls objects down toward the center of the Earth?",
-      "choices": ["Gravity", "Friction", "Wind", "Sound"],
+      "choices": [
+        "Gravity",
+        "Friction",
+        "Wind",
+        "Sound"
+      ],
       "correctIndex": 0,
       "explanation": "Gravity is the pulling force of the Earth."
     },
@@ -46,7 +61,12 @@
       "difficulty": "easy",
       "governorate": "القاهرة",
       "question": "Which organ helps humans breathe oxygen?",
-      "choices": ["Lungs", "Stomach", "Skin", "Heart"],
+      "choices": [
+        "Lungs",
+        "Stomach",
+        "Skin",
+        "Heart"
+      ],
       "correctIndex": 0,
       "explanation": "The lungs help us breathe air and take in oxygen."
     },
@@ -58,7 +78,12 @@
       "difficulty": "medium",
       "governorate": "الجيزة",
       "question": "What is a habitat?",
-      "choices": ["Environment where a living thing lives", "A kind of gas", "A shadow on the ground", "A metal tool"],
+      "choices": [
+        "Environment where a living thing lives",
+        "A kind of gas",
+        "A shadow on the ground",
+        "A metal tool"
+      ],
       "correctIndex": 0,
       "explanation": "A habitat provides food, water, and shelter."
     },
@@ -70,7 +95,12 @@
       "difficulty": "medium",
       "governorate": "الإسكندرية",
       "question": "Camouflage helps animals _____.",
-      "choices": ["hide from predators or prey", "fly to the moon", "freeze water", "make noise"],
+      "choices": [
+        "hide from predators or prey",
+        "fly to the moon",
+        "freeze water",
+        "make noise"
+      ],
       "correctIndex": 0,
       "explanation": "Camouflage blends animals with their surroundings."
     },
@@ -82,7 +112,12 @@
       "difficulty": "hard",
       "governorate": "الدقهلية",
       "question": "A fennec fox has large ears to _____.",
-      "choices": ["lose excess body heat", "dig deep tunnels", "swim faster", "store water"],
+      "choices": [
+        "lose excess body heat",
+        "dig deep tunnels",
+        "swim faster",
+        "store water"
+      ],
       "correctIndex": 0,
       "explanation": "Large ears help cool the fennec fox in hot desert weather."
     },
@@ -94,7 +129,12 @@
       "difficulty": "hard",
       "governorate": "القاهرة",
       "question": "Which part of the digestive system absorbs nutrients?",
-      "choices": ["Small intestine", "Mouth", "Teeth", "Nostrils"],
+      "choices": [
+        "Small intestine",
+        "Mouth",
+        "Teeth",
+        "Nostrils"
+      ],
       "correctIndex": 0,
       "explanation": "The small intestine absorbs nutrients into the blood."
     },
@@ -106,7 +146,12 @@
       "difficulty": "easy",
       "governorate": "الجيزة",
       "question": "Which source gives us natural light and heat?",
-      "choices": ["The Sun", "A battery", "A mirror", "A fan"],
+      "choices": [
+        "The Sun",
+        "A battery",
+        "A mirror",
+        "A fan"
+      ],
       "correctIndex": 0,
       "explanation": "The Sun is our main natural source of light and heat."
     },
@@ -118,7 +163,12 @@
       "difficulty": "medium",
       "governorate": "الإسكندرية",
       "question": "Solar panels change sunlight into _____ energy.",
-      "choices": ["electrical", "sound", "wind", "chemical"],
+      "choices": [
+        "electrical",
+        "sound",
+        "wind",
+        "chemical"
+      ],
       "correctIndex": 0,
       "explanation": "Solar panels convert solar energy into electricity."
     },
@@ -130,7 +180,12 @@
       "difficulty": "medium",
       "governorate": "الدقهلية",
       "question": "Which force pulls objects down toward Earth?",
-      "choices": ["Gravity", "Friction", "Magnetism", "Light"],
+      "choices": [
+        "Gravity",
+        "Friction",
+        "Magnetism",
+        "Light"
+      ],
       "correctIndex": 0,
       "explanation": "Gravity pulls objects toward the center of Earth."
     },
@@ -142,7 +197,12 @@
       "difficulty": "hard",
       "governorate": "القاهرة",
       "question": "Rough surfaces cause _____ friction than smooth surfaces.",
-      "choices": ["more", "less", "zero", "no"],
+      "choices": [
+        "more",
+        "less",
+        "zero",
+        "no"
+      ],
       "correctIndex": 0,
       "explanation": "Rough surfaces create greater friction."
     },
@@ -154,9 +214,252 @@
       "difficulty": "hard",
       "governorate": "الجيزة",
       "question": "A push or a pull acting on an object is called a _____.",
-      "choices": ["force", "shadow", "color", "sound"],
+      "choices": [
+        "force",
+        "shadow",
+        "color",
+        "sound"
+      ],
       "correctIndex": 0,
       "explanation": "Forces are pushes or pulls that move or stop objects."
+    },
+    {
+      "id": "sci_g1_t1_ekb_1",
+      "grade": 1,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "[EKB / بنك المعرفة] Which sense do we use to hear sounds?",
+      "choices": [
+        "Hearing (Ears)",
+        "Sight (Eyes)",
+        "Taste (Tongue)",
+        "Smell (Nose)"
+      ],
+      "correctIndex": 0,
+      "explanation": "We hear sounds using our ears."
+    },
+    {
+      "id": "sci_g1_t1_gov_2",
+      "grade": 1,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "easy",
+      "governorate": "الجيزة",
+      "question": "[Governorates] Which part of a plant grows under the soil?",
+      "choices": [
+        "Roots",
+        "Flower",
+        "Leaf",
+        "Fruit"
+      ],
+      "correctIndex": 0,
+      "explanation": "Roots grow under the ground and absorb water."
+    },
+    {
+      "id": "sci_g1_t1_adwaa_3",
+      "grade": 1,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "Living things need _____, water, and air to live.",
+      "choices": [
+        "food",
+        "plastic",
+        "rocks",
+        "toys"
+      ],
+      "correctIndex": 0,
+      "explanation": "Living things need food, water, and air to survive."
+    },
+    {
+      "id": "sci_g1_t2_ekb_1",
+      "grade": 1,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "الدقهلية",
+      "question": "[EKB / بنك المعرفة] Which of these is a non-living thing?",
+      "choices": [
+        "Rock",
+        "Cat",
+        "Tree",
+        "Bird"
+      ],
+      "correctIndex": 0,
+      "explanation": "A rock does not grow, eat, or breathe; it is non-living."
+    },
+    {
+      "id": "sci_g1_t2_gov_2",
+      "grade": 1,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الشرقية",
+      "question": "[Governorates] Which animal can fly?",
+      "choices": [
+        "Bird",
+        "Fish",
+        "Turtle",
+        "Snake"
+      ],
+      "correctIndex": 0,
+      "explanation": "Birds have wings and feathers that help them fly."
+    },
+    {
+      "id": "sci_g1_t2_adwaa_3",
+      "grade": 1,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "medium",
+      "governorate": "المنوفية",
+      "question": "Which animal lives in water and breathes with gills?",
+      "choices": [
+        "Fish",
+        "Camel",
+        "Lion",
+        "Dog"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fish live in water and breathe using gills."
+    },
+    {
+      "id": "sci_g4_t1_ekb_1",
+      "grade": 4,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "القاهرة",
+      "question": "[EKB / بنك المعرفة] How do fish breathe underwater?",
+      "choices": [
+        "Using gills",
+        "Using lungs",
+        "Using wings",
+        "Using skin only"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gills allow fish to take in dissolved oxygen from water."
+    },
+    {
+      "id": "sci_g4_t1_gov_2",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "[Governorates] Which animal is nocturnal (active at night)?",
+      "choices": [
+        "Bat",
+        "Cow",
+        "Sheep",
+        "Horse"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bats are nocturnal animals that hunt and stay active at night."
+    },
+    {
+      "id": "sci_g4_t1_adwaa_3",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الإسكندرية",
+      "question": "Water lily leaves are wide and flat to _____.",
+      "choices": [
+        "absorb as much sunlight as possible",
+        "dig in sand",
+        "store fat",
+        "climb trees"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wide leaves help water lilies absorb sunlight on water surfaces."
+    },
+    {
+      "id": "sci_g4_t1_ekb_4",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الدقهلية",
+      "question": "[EKB / بنك المعرفة] What is the main source of energy for almost all food chains?",
+      "choices": [
+        "The Sun",
+        "Wind",
+        "Coal",
+        "Battery"
+      ],
+      "correctIndex": 0,
+      "explanation": "Producers like plants use sunlight to make food."
+    },
+    {
+      "id": "sci_g4_t2_ekb_1",
+      "grade": 4,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "القاهرة",
+      "question": "[EKB / بنك المعرفة] Energy cannot be created or _____, it only changes form.",
+      "choices": [
+        "destroyed",
+        "seen",
+        "measured",
+        "moved"
+      ],
+      "correctIndex": 0,
+      "explanation": "Law of conservation of energy: energy is neither created nor destroyed."
+    },
+    {
+      "id": "sci_g4_t2_gov_2",
+      "grade": 4,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "[Governorates] When a car speeds up, its _____ energy increases.",
+      "choices": [
+        "kinetic",
+        "potential",
+        "sound",
+        "light"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kinetic energy is the energy of motion."
+    },
+    {
+      "id": "sci_g4_t2_adwaa_3",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الإسكندرية",
+      "question": "A valley is formed over time by _____.",
+      "choices": [
+        "erosion and weathering",
+        "melting ice only",
+        "volcanoes only",
+        "earthquakes only"
+      ],
+      "correctIndex": 0,
+      "explanation": "Valleys are shaped by weathering, erosion, and deposition over long periods."
+    },
+    {
+      "id": "sci_g4_t2_ekb_4",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الدقهلية",
+      "question": "[EKB / بنك المعرفة] Which renewable resource uses moving air to generate electricity?",
+      "choices": [
+        "Wind turbines",
+        "Natural gas",
+        "Petroleum",
+        "Coal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wind turbines convert kinetic energy of wind into electrical energy."
     }
   ]
 }
