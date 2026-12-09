@@ -1,13 +1,18 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
 import '../models/word_item.dart';
 
 class ExamQuestion {
   final String id;
   final String grade;
   final String term;
-  final String examType; // 'monthly' | 'midterm' | 'final'
+  final String examType; // 'monthly' | 'midterm' | 'final' | 'any'
   final String subject; // 'English' | 'Arabic' | 'Math' | 'Science'
   final String difficulty; // 'easy' | 'medium' | 'hard'
-  final String governorate;
+  final String governorate; // a governorate name, or 'الكل' for every governorate
   final String questionText;
   final List<String> choices;
   final int correctIndex;
@@ -26,6 +31,99 @@ class ExamQuestion {
     required this.correctIndex,
     required this.explanation,
   });
+
+  static const String grade1Name = 'الصف الأول الابتدائي';
+  static const String grade4Name = 'الصف الرابع الابتدائي';
+  static const String term1Name = 'الترم الأول';
+  static const String term2Name = 'الترم الثاني';
+
+  static const List<String> subjects = ['Math', 'English', 'Arabic', 'Science'];
+  static const List<String> examTypes = ['monthly', 'midterm', 'final'];
+  static const List<String> difficulties = ['easy', 'medium', 'hard'];
+
+  /// Builds a question from one entry of a subject file in
+  /// `assets/data/exams/`. Only `question`, `choices`, `grade` and `term`
+  /// are required; everything else has a default (see docs/ADDING_QUESTIONS.md).
+  ///
+  /// Throws a [FormatException] describing the first problem found.
+  factory ExamQuestion.fromJson(
+    Map<String, dynamic> json, {
+    required String subject,
+    required String fallbackId,
+  }) {
+    final question = _text(json['question']);
+    if (question.isEmpty) {
+      throw const FormatException('"question" is missing');
+    }
+
+    final rawChoices = json['choices'];
+    if (rawChoices is! List || rawChoices.length < 2) {
+      throw const FormatException('"choices" must be a list of at least 2 answers');
+    }
+    final choices = [for (final c in rawChoices) c.toString().trim()];
+    if (choices.any((c) => c.isEmpty)) {
+      throw const FormatException('"choices" contains an empty answer');
+    }
+    if (choices.toSet().length != choices.length) {
+      throw const FormatException('"choices" contains the same answer twice');
+    }
+
+    final correctIndex = json['correctIndex'] ?? 0;
+    if (correctIndex is! int ||
+        correctIndex < 0 ||
+        correctIndex >= choices.length) {
+      throw FormatException(
+        '"correctIndex" must be a number from 0 to ${choices.length - 1}',
+      );
+    }
+
+    final examType = _text(json['examType'], 'any');
+    if (examType != 'any' && !examTypes.contains(examType)) {
+      throw FormatException(
+        '"examType" must be one of ${examTypes.join(', ')} (or left out), got "$examType"',
+      );
+    }
+
+    final difficulty = _text(json['difficulty'], 'medium');
+    if (!difficulties.contains(difficulty)) {
+      throw FormatException(
+        '"difficulty" must be one of ${difficulties.join(', ')}, got "$difficulty"',
+      );
+    }
+
+    return ExamQuestion(
+      id: _text(json['id'], fallbackId),
+      grade: _parseGrade(json['grade']),
+      term: _parseTerm(json['term']),
+      examType: examType,
+      subject: subject,
+      difficulty: difficulty,
+      governorate: _text(json['governorate'], 'الكل'),
+      questionText: question,
+      choices: choices,
+      correctIndex: correctIndex,
+      explanation: _text(json['explanation']),
+    );
+  }
+
+  static String _text(Object? value, [String fallback = '']) {
+    final s = value?.toString().trim() ?? '';
+    return s.isEmpty ? fallback : s;
+  }
+
+  static String _parseGrade(Object? value) {
+    final s = _text(value);
+    if (s == '1' || s == grade1Name) return grade1Name;
+    if (s == '4' || s == grade4Name) return grade4Name;
+    throw FormatException('"grade" must be 1 or 4, got "$s"');
+  }
+
+  static String _parseTerm(Object? value) {
+    final s = _text(value);
+    if (s == '1' || s == term1Name) return term1Name;
+    if (s == '2' || s == term2Name) return term2Name;
+    throw FormatException('"term" must be 1 or 2, got "$s"');
+  }
 }
 
 // الهيكل: الصف -> الترم -> المادة -> قائمة الكلمات
@@ -930,696 +1028,9 @@ final Map<String, Map<String, Map<String, List<WordItem>>>> egyptCurriculum = {
   },
 };
 
-const List<ExamQuestion> _baseGovernorateExams = [
-  // ================== MATH GRADE 1 - TERM 1 ==================
-  ExamQuestion(
-    id: 'ex_m_g1_t1_1',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'monthly',
-    subject: 'Math',
-    difficulty: 'easy',
-    governorate: 'القاهرة',
-    questionText: 'What is 4 + 3?',
-    choices: ['7', '6', '8', '5'],
-    correctIndex: 0,
-    explanation: '4 + 3 = 7.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g1_t1_2',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'monthly',
-    subject: 'Math',
-    difficulty: 'easy',
-    governorate: 'الجيزة',
-    questionText: 'What is 8 - 2?',
-    choices: ['6', '5', '7', '4'],
-    correctIndex: 0,
-    explanation: '8 - 2 = 6.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g1_t1_3',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'monthly',
-    subject: 'Math',
-    difficulty: 'medium',
-    governorate: 'الإسكندرية',
-    questionText: 'Which number is greater: 9 or 6?',
-    choices: ['9', '6', 'Both are equal', '3'],
-    correctIndex: 0,
-    explanation: '9 is greater than 6.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g1_t1_4',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'monthly',
-    subject: 'Math',
-    difficulty: 'medium',
-    governorate: 'الدقهلية',
-    questionText: 'Complete the pattern: 2, 4, 6, __',
-    choices: ['8', '7', '9', '5'],
-    correctIndex: 0,
-    explanation: 'We add 2 each step: 6 + 2 = 8.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g1_t1_5',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'monthly',
-    subject: 'Math',
-    difficulty: 'hard',
-    governorate: 'القاهرة',
-    questionText: 'Ali has 5 apples and gets 4 more, then eats 2. How many apples left?',
-    choices: ['7', '9', '6', '8'],
-    correctIndex: 0,
-    explanation: '5 + 4 = 9, then 9 - 2 = 7.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g1_t1_6',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'monthly',
-    subject: 'Math',
-    difficulty: 'hard',
-    governorate: 'الجيزة',
-    questionText: 'Find the missing number: __ + 3 = 10',
-    choices: ['7', '6', '8', '5'],
-    correctIndex: 0,
-    explanation: '7 + 3 = 10.',
-  ),
-  ExamQuestion(
-    id: 'ex_mid_g1_t1_1',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'midterm',
-    subject: 'Math',
-    difficulty: 'medium',
-    governorate: 'القاهرة',
-    questionText: 'What is 6 + 4?',
-    choices: ['10', '9', '8', '11'],
-    correctIndex: 0,
-    explanation: '6 + 4 = 10.',
-  ),
-  ExamQuestion(
-    id: 'ex_mid_g1_t1_2',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'midterm',
-    subject: 'Math',
-    difficulty: 'medium',
-    governorate: 'الجيزة',
-    questionText: 'What is 10 - 6?',
-    choices: ['4', '5', '3', '6'],
-    correctIndex: 0,
-    explanation: '10 - 6 = 4.',
-  ),
-  ExamQuestion(
-    id: 'ex_mid_g1_t1_3',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'midterm',
-    subject: 'Math',
-    difficulty: 'hard',
-    governorate: 'الإسكندرية',
-    questionText: 'Complete the pattern: 1, 4, 7, 10, __',
-    choices: ['13', '12', '11', '14'],
-    correctIndex: 0,
-    explanation: 'Each step adds 3: 10 + 3 = 13.',
-  ),
-  ExamQuestion(
-    id: 'ex_mid_g1_t1_4',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'midterm',
-    subject: 'Math',
-    difficulty: 'hard',
-    governorate: 'الدقهلية',
-    questionText: 'Sara has 3 pencils and Omar has 5 more than Sara. How many pencils does Omar have?',
-    choices: ['8', '2', '7', '9'],
-    correctIndex: 0,
-    explanation: '3 + 5 = 8 pencils.',
-  ),
-  ExamQuestion(
-    id: 'ex_fin_g1_t1_1',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'final',
-    subject: 'Math',
-    difficulty: 'medium',
-    governorate: 'القاهرة',
-    questionText: 'Which number comes right after 9?',
-    choices: ['10', '8', '11', '7'],
-    correctIndex: 0,
-    explanation: 'The number after 9 is 10.',
-  ),
-  ExamQuestion(
-    id: 'ex_fin_g1_t1_2',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'final',
-    subject: 'Math',
-    difficulty: 'hard',
-    governorate: 'الجيزة',
-    questionText: '10 - __ = 3. What is the missing number?',
-    choices: ['7', '6', '8', '5'],
-    correctIndex: 0,
-    explanation: '10 - 7 = 3.',
-  ),
-  ExamQuestion(
-    id: 'ex_fin_g1_t1_3',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'final',
-    subject: 'Math',
-    difficulty: 'hard',
-    governorate: 'الإسكندرية',
-    questionText: 'Mona bought 6 candies and gave 2 to her brother, then got 3 more. How many now?',
-    choices: ['7', '8', '5', '9'],
-    correctIndex: 0,
-    explanation: '6 - 2 = 4, then 4 + 3 = 7.',
-  ),
-
-  // ================== MATH GRADE 1 - TERM 2 ==================
-  ExamQuestion(
-    id: 'ex_m_g1_t2_1',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'monthly',
-    subject: 'Math',
-    difficulty: 'easy',
-    governorate: 'القاهرة',
-    questionText: 'What is 9 + 5?',
-    choices: ['14', '13', '15', '12'],
-    correctIndex: 0,
-    explanation: '9 + 5 = 14.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g1_t2_2',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'monthly',
-    subject: 'Math',
-    difficulty: 'medium',
-    governorate: 'الجيزة',
-    questionText: 'What is 16 - 7?',
-    choices: ['9', '8', '10', '7'],
-    correctIndex: 0,
-    explanation: '16 - 7 = 9.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g1_t2_3',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'monthly',
-    subject: 'Math',
-    difficulty: 'hard',
-    governorate: 'الإسكندرية',
-    questionText: 'Complete by tens: 10, 20, 30, __',
-    choices: ['40', '35', '50', '25'],
-    correctIndex: 0,
-    explanation: 'Skip counting by 10 gives 40.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g1_t2_4',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'monthly',
-    subject: 'Math',
-    difficulty: 'hard',
-    governorate: 'الدقهلية',
-    questionText: 'There are 12 birds on a tree and 5 fly away. How many stay?',
-    choices: ['7', '17', '6', '8'],
-    correctIndex: 0,
-    explanation: '12 - 5 = 7 birds.',
-  ),
-  ExamQuestion(
-    id: 'ex_mid_g1_t2_1',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'midterm',
-    subject: 'Math',
-    difficulty: 'medium',
-    governorate: 'القاهرة',
-    questionText: 'What is 8 + 8?',
-    choices: ['16', '14', '18', '15'],
-    correctIndex: 0,
-    explanation: '8 + 8 = 16.',
-  ),
-  ExamQuestion(
-    id: 'ex_mid_g1_t2_2',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'midterm',
-    subject: 'Math',
-    difficulty: 'hard',
-    governorate: 'الجيزة',
-    questionText: 'Which is greater: 14 + 2 or 18 - 1?',
-    choices: ['18 - 1', '14 + 2', 'Equal', '12'],
-    correctIndex: 0,
-    explanation: '14 + 2 = 16, while 18 - 1 = 17, so 17 is greater.',
-  ),
-  ExamQuestion(
-    id: 'ex_fin_g1_t2_1',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'final',
-    subject: 'Math',
-    difficulty: 'medium',
-    governorate: 'القاهرة',
-    questionText: 'What is 19 - 9?',
-    choices: ['10', '9', '11', '8'],
-    correctIndex: 0,
-    explanation: '19 - 9 = 10.',
-  ),
-  ExamQuestion(
-    id: 'ex_fin_g1_t2_2',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'final',
-    subject: 'Math',
-    difficulty: 'hard',
-    governorate: 'الإسكندرية',
-    questionText: 'Complete the pattern: 5, 10, 15, __',
-    choices: ['20', '25', '18', '16'],
-    correctIndex: 0,
-    explanation: 'Add 5 each time: 15 + 5 = 20.',
-  ),
-
-  // ================== GRADE 4 EXAMS (ARABIC, ENGLISH, MATH, SCIENCE) ==================
-  ExamQuestion(
-    id: 'ex_m_g4_t1_ar_1',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الأول',
-    examType: 'monthly',
-    subject: 'Arabic',
-    difficulty: 'medium',
-    governorate: 'القاهرة',
-    questionText: 'معنى كلمة "تعاون" هو:',
-    choices: ['العمل المشترك لتحقيق هدف', 'الكسل والانتظار', 'السفر الطويل', 'اللعب فقط'],
-    correctIndex: 0,
-    explanation: 'التعاون هو مساعدة بعضنا البعض لإنجاز العمل بنجاح.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g4_t1_ar_2',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الأول',
-    examType: 'monthly',
-    subject: 'Arabic',
-    difficulty: 'easy',
-    governorate: 'الجيزة',
-    questionText: 'مضاد كلمة "النجاح" هو:',
-    choices: ['الفشل', 'التفوق', 'التقدم', 'الاجتهاد'],
-    correctIndex: 0,
-    explanation: 'مضاد النجاح الفشل.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g4_t1_ar_3',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الأول',
-    examType: 'midterm',
-    subject: 'Arabic',
-    difficulty: 'hard',
-    governorate: 'الإسكندرية',
-    questionText: 'جمع كلمة "موهبة" هو:',
-    choices: ['مواهب', 'موهبات', 'مواهيب', 'موهوبون'],
-    correctIndex: 0,
-    explanation: 'جمع موهبة: مواهب.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g4_t1_ar_4',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'monthly',
-    subject: 'Arabic',
-    difficulty: 'medium',
-    governorate: 'الدقهلية',
-    questionText: 'معنى كلمة "تراث" هو:',
-    choices: ['ما تركه الأجداد من آثار وقيم', 'الرحلة المدرسية', 'اللعبة الجديدة', 'الكتاب المدرسي'],
-    correctIndex: 0,
-    explanation: 'التراث هو ما ورثناه من الأجداد.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g4_t1_m_1',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الأول',
-    examType: 'monthly',
-    subject: 'Math',
-    difficulty: 'medium',
-    governorate: 'الجيزة',
-    questionText: 'What is 6 x 7?',
-    choices: ['42', '36', '48', '49'],
-    correctIndex: 0,
-    explanation: '6 × 7 = 42.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_g4_t1_s_1',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الأول',
-    examType: 'monthly',
-    subject: 'Science',
-    difficulty: 'medium',
-    governorate: 'الإسكندرية',
-    questionText: 'What helps an animal blend with its environment to hide?',
-    choices: ['Camouflage', 'Friction', 'Gravity', 'Evaporation'],
-    correctIndex: 0,
-    explanation: 'Camouflage is a structural adaptation used for hiding.',
-  ),
-  ExamQuestion(
-    id: 'ex_mid_g4_t1_m_1',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الأول',
-    examType: 'midterm',
-    subject: 'Math',
-    difficulty: 'hard',
-    governorate: 'الدقهلية',
-    questionText: 'A school has 8 classes, each with 25 students. How many students in total?',
-    choices: ['200', '180', '220', '150'],
-    correctIndex: 0,
-    explanation: '8 × 25 = 200 students.',
-  ),
-  ExamQuestion(
-    id: 'ex_mid_g4_t1_s_1',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الأول',
-    examType: 'midterm',
-    subject: 'Science',
-    difficulty: 'hard',
-    governorate: 'القاهرة',
-    questionText: 'Which adaptation helps desert animals stay cool during hot days?',
-    choices: ['Resting in burrows', 'Thick fur in summer', 'Flying south', 'Hibernating in heat'],
-    correctIndex: 0,
-    explanation: 'Staying in cool burrows during hot hours is a behavioral adaptation.',
-  ),
-  ExamQuestion(
-    id: 'ex_fin_g4_t2_m_1',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'final',
-    subject: 'Math',
-    difficulty: 'hard',
-    governorate: 'القاهرة',
-    questionText: 'What is 8 x 9?',
-    choices: ['72', '64', '81', '63'],
-    correctIndex: 0,
-    explanation: '8 × 9 = 72.',
-  ),
-  ExamQuestion(
-    id: 'ex_fin_g4_t2_s_1',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'final',
-    subject: 'Science',
-    difficulty: 'hard',
-    governorate: 'الجيزة',
-    questionText: 'Which force pulls objects down toward the center of the Earth?',
-    choices: ['Gravity', 'Friction', 'Wind', 'Sound'],
-    correctIndex: 0,
-    explanation: 'Gravity is the pulling force of the Earth.',
-  ),
-
-  // ================== EXISTING ENGLISH EXAMS ==================
-  ExamQuestion(
-    id: 'ex_m_1',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'monthly',
-    subject: 'English',
-    difficulty: 'easy',
-    governorate: 'القاهرة',
-    questionText: 'What is "قلم رصاص" in English?',
-    choices: ['Pencil', 'Apple', 'Father', 'Book'],
-    correctIndex: 0,
-    explanation: 'Pencil تعني قلم رصاص.',
-  ),
-  ExamQuestion(
-    id: 'ex_m_2',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الأول',
-    examType: 'monthly',
-    subject: 'English',
-    difficulty: 'medium',
-    governorate: 'الجيزة',
-    questionText: 'Which system helps us breathe air?',
-    choices: ['Digestive', 'Respiratory', 'Tourism', 'Transport'],
-    correctIndex: 1,
-    explanation: 'Respiratory system هو الجهاز التنفسي المسؤول عن التنفس.',
-  ),
-  ExamQuestion(
-    id: 'ex_mid_1',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الأول',
-    examType: 'midterm',
-    subject: 'English',
-    difficulty: 'medium',
-    governorate: 'الإسكندرية',
-    questionText: 'Choose the correct greeting: "_____, how are you?"',
-    choices: ['Hello', 'Water', 'Yellow', 'Rabbit'],
-    correctIndex: 0,
-    explanation: 'Hello تُستخدم للتحية والترحيب.',
-  ),
-  ExamQuestion(
-    id: 'ex_mid_2',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الأول',
-    examType: 'midterm',
-    subject: 'English',
-    difficulty: 'hard',
-    governorate: 'الدقهلية',
-    questionText: 'An _____ includes living and non-living things together.',
-    choices: ['ecosystem', 'airport', 'glasses', 'pencil'],
-    correctIndex: 0,
-    explanation: 'Ecosystem تعني نظام بيئي.',
-  ),
-  ExamQuestion(
-    id: 'ex_fin_1',
-    grade: 'الصف الأول الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'final',
-    subject: 'English',
-    difficulty: 'medium',
-    governorate: 'القاهرة',
-    questionText: 'What color is the sun in English?',
-    choices: ['Yellow', 'Water', 'Sister', 'Apple'],
-    correctIndex: 0,
-    explanation: 'Yellow تعني أصفر.',
-  ),
-  ExamQuestion(
-    id: 'ex_fin_2',
-    grade: 'الصف الرابع الابتدائي',
-    term: 'الترم الثاني',
-    examType: 'final',
-    subject: 'English',
-    difficulty: 'hard',
-    governorate: 'الإسكندرية',
-    questionText: '_____ is farming and growing crops on land.',
-    choices: ['Tourism', 'Agriculture', 'Glasses', 'Morning'],
-    correctIndex: 1,
-    explanation: 'Agriculture تعني الزراعة.',
-  ),
-];
-
-List<ExamQuestion> _buildGeneratedExams() {
-  const govs = ['القاهرة', 'الجيزة', 'الإسكندرية', 'الدقهلية'];
-  const types = ['monthly', 'midterm', 'final'];
-  final generated = <ExamQuestion>[];
-
-  // 1) توليد أسئلة ماث كثيرة للصف الأول (الترم الأول والثاني)
-  for (int i = 1; i <= 18; i++) {
-    final a = (i % 8) + 2;
-    final b = ((i * 2) % 7) + 1;
-    final sum = a + b;
-    generated.add(ExamQuestion(
-      id: 'gen_m_g1_t1_add_$i',
-      grade: 'الصف الأول الابتدائي',
-      term: 'الترم الأول',
-      examType: types[i % types.length],
-      subject: 'Math',
-      difficulty: i <= 6 ? 'easy' : (i <= 12 ? 'medium' : 'hard'),
-      governorate: govs[i % govs.length],
-      questionText: 'What is $a + $b?',
-      choices: ['$sum', '${sum + 1}', '${sum > 1 ? sum - 1 : sum + 2}', '${sum + 2}'],
-      correctIndex: 0,
-      explanation: '$a + $b = $sum.',
-    ));
-
-    final subA = 10 + (i % 5);
-    final subB = (i % 6) + 2;
-    final diff = subA - subB;
-    generated.add(ExamQuestion(
-      id: 'gen_m_g1_t2_sub_$i',
-      grade: 'الصف الأول الابتدائي',
-      term: 'الترم الثاني',
-      examType: types[(i + 1) % types.length],
-      subject: 'Math',
-      difficulty: i <= 6 ? 'easy' : (i <= 12 ? 'medium' : 'hard'),
-      governorate: govs[(i + 1) % govs.length],
-      questionText: 'What is $subA - $subB?',
-      choices: ['$diff', '${diff + 1}', '${diff > 0 ? diff - 1 : diff + 2}', '${diff + 3}'],
-      correctIndex: 0,
-      explanation: '$subA - $subB = $diff.',
-    ));
-  }
-
-  // 2) توليد أسئلة ماث للصف الرابع (الترم الأول: ضرب، الترم الثاني: قسمة)
-  for (int i = 1; i <= 18; i++) {
-    final x = (i % 8) + 3;
-    final y = ((i + 2) % 8) + 2;
-    final prod = x * y;
-    generated.add(ExamQuestion(
-      id: 'gen_m_g4_t1_mul_$i',
-      grade: 'الصف الرابع الابتدائي',
-      term: 'الترم الأول',
-      examType: types[i % types.length],
-      subject: 'Math',
-      difficulty: i <= 6 ? 'easy' : (i <= 12 ? 'medium' : 'hard'),
-      governorate: govs[i % govs.length],
-      questionText: 'What is $x x $y?',
-      choices: ['$prod', '${prod + x}', '${prod > y ? prod - y : prod + 2}', '${prod + 6}'],
-      correctIndex: 0,
-      explanation: '$x × $y = $prod.',
-    ));
-
-    final divisor = (i % 7) + 2;
-    final quotient = (i % 9) + 2;
-    final dividend = divisor * quotient;
-    generated.add(ExamQuestion(
-      id: 'gen_m_g4_t2_div_$i',
-      grade: 'الصف الرابع الابتدائي',
-      term: 'الترم الثاني',
-      examType: types[(i + 2) % types.length],
-      subject: 'Math',
-      difficulty: i <= 6 ? 'easy' : (i <= 12 ? 'medium' : 'hard'),
-      governorate: govs[(i + 2) % govs.length],
-      questionText: 'What is $dividend / $divisor?',
-      choices: ['$quotient', '${quotient + 1}', '${quotient > 1 ? quotient - 1 : quotient + 2}', '${quotient + 3}'],
-      correctIndex: 0,
-      explanation: '$dividend ÷ $divisor = $quotient.',
-    ));
-  }
-
-  // 3) أسئلة ساينس إضافية للصف الرابع (الترم الأول والثاني)
-  const scienceBank = [
-    ('الترم الأول', 'easy', 'Which organ helps humans breathe oxygen?', ['Lungs', 'Stomach', 'Skin', 'Heart'], 'The lungs help us breathe air and take in oxygen.'),
-    ('الترم الأول', 'medium', 'What is a habitat?', ['Environment where a living thing lives', 'A kind of gas', 'A shadow on the ground', 'A metal tool'], 'A habitat provides food, water, and shelter.'),
-    ('الترم الأول', 'medium', 'Camouflage helps animals _____.', ['hide from predators or prey', 'fly to the moon', 'freeze water', 'make noise'], 'Camouflage blends animals with their surroundings.'),
-    ('الترم الأول', 'hard', 'A fennec fox has large ears to _____.', ['lose excess body heat', 'dig deep tunnels', 'swim faster', 'store water'], 'Large ears help cool the fennec fox in hot desert weather.'),
-    ('الترم الأول', 'hard', 'Which part of the digestive system absorbs nutrients?', ['Small intestine', 'Mouth', 'Teeth', 'Nostrils'], 'The small intestine absorbs nutrients into the blood.'),
-    ('الترم الثاني', 'easy', 'Which source gives us natural light and heat?', ['The Sun', 'A battery', 'A mirror', 'A fan'], 'The Sun is our main natural source of light and heat.'),
-    ('الترم الثاني', 'medium', 'Solar panels change sunlight into _____ energy.', ['electrical', 'sound', 'wind', 'chemical'], 'Solar panels convert solar energy into electricity.'),
-    ('الترم الثاني', 'medium', 'Which force pulls objects down toward Earth?', ['Gravity', 'Friction', 'Magnetism', 'Light'], 'Gravity pulls objects toward the center of Earth.'),
-    ('الترم الثاني', 'hard', 'Rough surfaces cause _____ friction than smooth surfaces.', ['more', 'less', 'zero', 'no'], 'Rough surfaces create greater friction.'),
-    ('الترم الثاني', 'hard', 'A push or a pull acting on an object is called a _____.', ['force', 'shadow', 'color', 'sound'], 'Forces are pushes or pulls that move or stop objects.'),
-  ];
-
-  for (int i = 0; i < scienceBank.length; i++) {
-    final item = scienceBank[i];
-    generated.add(ExamQuestion(
-      id: 'gen_s_g4_$i',
-      grade: 'الصف الرابع الابتدائي',
-      term: item.$1,
-      examType: types[i % types.length],
-      subject: 'Science',
-      difficulty: item.$2,
-      governorate: govs[i % govs.length],
-      questionText: item.$3,
-      choices: item.$4,
-      correctIndex: 0,
-      explanation: item.$5,
-    ));
-  }
-
-  // 4) بنك أسئلة اللغة العربية للصف الأول الابتدائي (الترم الأول والثاني)
-  const arabicGrade1Bank = [
-    ('الترم الأول', 'easy', 'اختر اسم الإشارة المناسب: _____ ولد مجتهد.', ['هذا', 'هذه', 'هؤلاء', 'نحن'], 'نستخدم "هذا" للمفرد المذكر العاقل وغير العاقل.'),
-    ('الترم الأول', 'easy', 'اختر اسم الإشارة المناسب: _____ بنت جميلة.', ['هذه', 'هذا', 'هو', 'أنتَ'], 'نستخدم "هذه" للمفردة المؤنثة.'),
-    ('الترم الأول', 'easy', 'الحرف الأول في كلمة "أَرْنَب" هو:', ['أ', 'ر', 'ن', 'ب'], 'تبدأ كلمة أرنب بحرف الألف (أ).'),
-    ('الترم الأول', 'easy', 'كلمة "بَاب" بها مد بـ:', ['الألف', 'الواو', 'الياء', 'لا يوجد مد'], 'كلمة باب بها مد بالألف والحرف الممدود هو الباء.'),
-    ('الترم الأول', 'medium', 'جمع كلمة "قَلَم" هو:', ['أقلام', 'قلمان', 'قلمون', 'أقاليم'], 'جمع قلم: أقلام.'),
-    ('الترم الأول', 'medium', 'مضاد كلمة "كَبِير" هو:', ['صغير', 'طويل', 'سريع', 'جميل'], 'مضاد كبير: صغير.'),
-    ('الترم الأول', 'medium', 'كلمة "تُوت" بها مد بـ:', ['الواو', 'الألف', 'الياء', 'السكون'], 'كلمة توت بها مد بالواو والحرف الممدود هو التاء.'),
-    ('الترم الأول', 'medium', 'اختر الضمير المناسب: _____ أحب مدرستي.', ['أنا', 'نحن', 'هو', 'هي'], 'نستخدم ضمير المتكلم "أنا" للمفرد.'),
-    ('الترم الأول', 'hard', 'تحليل كلمة "كِتَاب" إلى مقاطع صوتية:', ['كِـ / تَا / ب', 'كِتْـ / اب', 'كِـ / تـ / ا / ب', 'كِتَا / بٌ'], 'حرف المد (ا) يذهب مع الحرف الممدود قبله (تَا).'),
-    ('الترم الأول', 'hard', 'مفرد كلمة "نُجُوم" هو:', ['نجم', 'نجمة', 'نجمان', 'منجم'], 'مفرد نجوم: نجم.'),
-    ('الترم الثاني', 'easy', 'كلمة "فِيل" بها مد بـ:', ['الياء', 'الألف', 'الواو', 'الفتحة'], 'كلمة فيل بها مد بالياء والحرف الممدود هو الفاء.'),
-    ('الترم الثاني', 'easy', 'اختر الضمير المناسب: _____ نلعب في الحديقة.', ['نحن', 'أنا', 'هو', 'أنتِ'], 'نستخدم ضمير المتكلم "نحن" للجمع.'),
-    ('الترم الثاني', 'easy', 'مضاد كلمة "نَهَار" هو:', ['ليل', 'صباح', 'شمس', 'نور'], 'مضاد نهار: ليل.'),
-    ('الترم الثاني', 'medium', 'جمع كلمة "سَمَكَة" هو:', ['أسماك', 'سمكتان', 'سماكون', 'مسامك'], 'جمع سمكة: أسماك.'),
-    ('الترم الثاني', 'medium', 'كلمة "الشَّمْس" لامها:', ['شمسية', 'قمرية', 'ساكنة', 'منونة'], 'اللام الشمسية تُكتب ولا تُنطق والحرف بعدها مشدد.'),
-    ('الترم الثاني', 'medium', 'كلمة "الْقَمَر" لامها:', ['قمرية', 'شمسية', 'مشددة', 'ممدودة'], 'اللام القمرية تُكتب وتُنطق وتكون ساكنة.'),
-    ('الترم الثاني', 'hard', 'اختر أداة الاستفهام المناسبة: _____ تذهب إلى المدرسة؟ (صباحاً)', ['متى', 'أين', 'كم', 'من'], 'نستخدم "متى" للسؤال عن الزمان والوقت.'),
-    ('الترم الثاني', 'hard', 'اختر أداة الاستفهام المناسبة: _____ يسكن الأسد؟ (في الغابة)', ['أين', 'متى', 'لماذا', 'هل'], 'نستخدم "أين" للسؤال عن المكان.'),
-    ('الترم الثاني', 'hard', 'مفرد كلمة "عَصَافِير" هو:', ['عصفور', 'عصفورة', 'عصفوران', 'معصفر'], 'مفرد عصافير: عصفور.'),
-    ('الترم الثاني', 'hard', 'معنى كلمة "سَعِيد" هو:', ['مسرور', 'حزين', 'غاضب', 'متعب'], 'سعيد معناها فرح ومسرور.'),
-  ];
-
-  for (int i = 0; i < arabicGrade1Bank.length; i++) {
-    final item = arabicGrade1Bank[i];
-    generated.add(ExamQuestion(
-      id: 'gen_ar_g1_$i',
-      grade: 'الصف الأول الابتدائي',
-      term: item.$1,
-      examType: types[i % types.length],
-      subject: 'Arabic',
-      difficulty: item.$2,
-      governorate: govs[i % govs.length],
-      questionText: item.$3,
-      choices: item.$4,
-      correctIndex: 0,
-      explanation: item.$5,
-    ));
-  }
-
-  // 5) بنك أسئلة اللغة العربية للصف الرابع الابتدائي (الترم الأول والثاني)
-  const arabicGrade4Bank = [
-    ('الترم الأول', 'easy', 'جملة "الشمسُ مشرقةٌ" هي جملة:', ['اسمية', 'فعلية', 'استفهامية', 'تعجبية'], 'تبدأ باسم (الشمس) فهي جملة اسمية.'),
-    ('الترم الأول', 'easy', 'كلمة "يكتبُ" نوعها:', ['فعل مضارع', 'فعل ماضٍ', 'اسم', 'حرف جر'], 'يكتب تدل على حدث مستمر في الحاضر فهي فعل مضارع.'),
-    ('الترم الأول', 'easy', 'من حروف الجر:', ['في - إلى - عن', 'هذا - هذه - هؤلاء', 'أنا - نحن - هو', 'الذي - التي'], 'من حروف الجر: من، إلى، عن، على، في، الباء، الكاف، اللام.'),
-    ('الترم الأول', 'medium', 'إعراب كلمة "العلمُ" في جملة "العلمُ نورٌ":', ['مبتدأ مرفوع وعلامة رفعه الضمة', 'خبر مرفوع', 'فاعل مرفوع', 'اسم مجرور'], 'الاسم الذي تبدأ به الجملة الاسمية يُعرب مبتدأ.'),
-    ('الترم الأول', 'medium', 'إعراب كلمة "التلميذُ" في جملة "قرأ التلميذُ الدرسَ":', ['فاعل مرفوع وعلامة رفعه الضمة', 'مبتدأ مرفوع', 'خبر مرفوع', 'مفعول به'], 'التلميذ هو من قام بفعل القراءة فهو فاعل.'),
-    ('الترم الأول', 'medium', 'مرادف كلمة "الوفاء" هو:', ['الإخلاص', 'الغدر', 'النسيان', 'التكبر'], 'الوفاء معناه الإخلاص وحفظ العهد.'),
-    ('الترم الأول', 'hard', 'علامة الترقيم المناسبة في نهاية: "ما أجمل نهر النيل___"', ['!', '؟', '،', '؛'], 'أسلوب التعجب ينتهي بعلامة التعجب (!).'),
-    ('الترم الأول', 'hard', 'جمع كلمة "حَضَارَة" هو:', ['حضارات', 'حواضر', 'محاضر', 'حضائر'], 'جمع المؤنث السالم لكلمة حضارة هو حضارات.'),
-    ('الترم الأول', 'hard', 'تعبير "النيل يروي مصر بكرمه" هو تعبير:', ['مجازي', 'حقيقي', 'عددي', 'علمي'], 'شبّه النيل بإنسان كريم يعطي، فهو تعبير مجازي.'),
-    ('الترم الأول', 'hard', 'مضاد كلمة "التعاون" هو:', ['التخاذل', 'المساعدة', 'المشاركة', 'الاتحاد'], 'مضاد التعاون: التخاذل والانقسام.'),
-    ('الترم الثاني', 'easy', 'جملة "ينطلقُ الصاروخُ نحو الفضاء" هي جملة:', ['فعلية', 'اسمية', 'نداء', 'نهي'], 'تبدأ بفعل (ينطلق) فهي جملة فعلية.'),
-    ('الترم الثاني', 'easy', 'كلمة "المهندسون" نوعها:', ['جمع مذكر سالم', 'جمع مؤنث سالم', 'جمع تكسير', 'مثنى'], 'ينتهي بـ (ون) ويدل على أكثر من اثنين فهو جمع مذكر سالم.'),
-    ('الترم الثاني', 'easy', 'معنى كلمة "ترشيد" هو:', ['حسن الاستخدام وعدم الإسراف', 'الإسراف والتبذير', 'الإهمال', 'التأخير'], 'الترشيد هو الاعتدال وحسن استهلاك الموارد مثل الماء والكهرباء.'),
-    ('الترم الثاني', 'medium', 'الخبر في جملة "الحديقةُ واسعةٌ" هو:', ['واسعةٌ', 'الحديقةُ', 'في', 'جميلة'], 'الخبر هو الجزء الذي يتمم معنى الجملة الاسمية مع المبتدأ.'),
-    ('الترم الثاني', 'medium', 'كلمة "الطبيبات" نوعها:', ['جمع مؤنث سالم', 'جمع مذكر سالم', 'مفرد', 'مثنى'], 'تنتهي بـ (ات) وتدل على جمع الإناث فهي جمع مؤنث سالم.'),
-    ('الترم الثاني', 'medium', 'مفرد كلمة "مَصَادِر" هو:', ['مصدر', 'صادر', 'صدور', 'تصدير'], 'مفرد مصادر: مصدر.'),
-    ('الترم الثاني', 'hard', 'اختر الفعل المناسب: "_____ الفلاحُ الأرضَ صباحاً."', ['يزرعُ', 'تزرعُ', 'يزرعون', 'تزرعان'], 'الفاعل مفرد مذكر (الفلاح) فيناسبه الفعل (يزرعُ).'),
-    ('الترم الثاني', 'hard', 'حرف العطف الذي يفيد الترتيب والتعقيب (السرعة) هو:', ['الفاء', 'ثم', 'أو', 'لكن'], 'الفاء تفيد الترتيب مع السرعة، بينما "ثم" تفيد الترتيب مع التراخي.'),
-    ('الترم الثاني', 'hard', 'علامة رفع الفاعل المفرد هي:', ['الضمة', 'الفتحة', 'الكسرة', 'السكون'], 'الفاعل المفرد يكون مرفوعاً وعلامة رفعه الضمة.'),
-    ('الترم الثاني', 'hard', 'معنى كلمة "ابتكار" هو:', ['اختراع شيء جديد ومفيد', 'تقليد الآخرين', 'تدمير الأشياء', 'تأجيل العمل'], 'الابتكار هو الإبداع وإيجاد حلول وأفكار جديدة.'),
-  ];
-
-  for (int i = 0; i < arabicGrade4Bank.length; i++) {
-    final item = arabicGrade4Bank[i];
-    generated.add(ExamQuestion(
-      id: 'gen_ar_g4_$i',
-      grade: 'الصف الرابع الابتدائي',
-      term: item.$1,
-      examType: types[i % types.length],
-      subject: 'Arabic',
-      difficulty: item.$2,
-      governorate: govs[i % govs.length],
-      questionText: item.$3,
-      choices: item.$4,
-      correctIndex: 0,
-      explanation: item.$5,
-    ));
-  }
-
-  return generated;
-}
-
-final List<ExamQuestion> egyptGovernorateExams = [
-  ..._baseGovernorateExams,
-  ..._buildGeneratedExams(),
-];
+/// All exam questions. Filled by [CurriculumData.loadExams] from the JSON files
+in `assets/data/exams/` (one file per subject) when the app starts.
+List<ExamQuestion> egyptGovernorateExams = [];
 
 class CurriculumData {
   static List<String> get grades => egyptCurriculum.keys.toList();
@@ -1633,6 +1044,102 @@ class CurriculumData {
         'الإسكندرية',
         'الدقهلية',
       ];
+
+  /// Folder that holds one JSON file of questions per subject.
+  static const String examsAssetDir = 'assets/data/exams/';
+
+  /// Problems found while loading the question files (empty when all is well).
+  static final List<String> examLoadErrors = [];
+
+  /// Loads every `*.json` file in [examsAssetDir] into [egyptGovernorateExams].
+  /// A bad question is skipped and reported in [examLoadErrors]; the rest still load.
+  static Future<void> loadExams({AssetBundle? bundle}) async {
+    final assets = bundle ?? rootBundle;
+    examLoadErrors.clear();
+    final loaded = <ExamQuestion>[];
+    final seenIds = <String>{};
+
+    try {
+      final manifest = await AssetManifest.loadFromAssetBundle(assets);
+      final files = manifest
+          .listAssets()
+          .where((p) => p.startsWith(examsAssetDir) && p.endsWith('.json'))
+          .toList()
+        ..sort();
+      for (final path in files) {
+        final fileName = path.substring(examsAssetDir.length);
+        final raw = await assets.loadString(path);
+        final questions =
+            parseExamFile(raw, fileName: fileName, errors: examLoadErrors);
+        for (final q in questions) {
+          if (seenIds.add(q.id)) {
+            loaded.add(q);
+          } else {
+            examLoadErrors.add('$fileName: duplicate id "${q.id}" (skipped)');
+          }
+        }
+      }
+    } catch (e) {
+      examLoadErrors.add('could not read the exam files: $e');
+    }
+
+    for (final problem in examLoadErrors) {
+      debugPrint('Exam data: $problem');
+    }
+    egyptGovernorateExams = loaded;
+  }
+
+  /// Parses the text of one subject file. Invalid entries are skipped and
+  /// described in [errors].
+  static List<ExamQuestion> parseExamFile(
+    String raw, {
+    required String fileName,
+    List<String>? errors,
+  }) {
+    final out = <ExamQuestion>[];
+
+    Object? decoded;
+    try {
+      decoded = jsonDecode(raw);
+    } on FormatException catch (e) {
+      errors?.add('$fileName: not valid JSON (${e.message})');
+      return out;
+    }
+    if (decoded is! Map<String, dynamic>) {
+      errors?.add('$fileName: must be an object with "subject" and "questions"');
+      return out;
+    }
+
+    final subject = decoded['subject'];
+    if (subject is! String || !ExamQuestion.subjects.contains(subject)) {
+      errors?.add(
+        '$fileName: "subject" must be one of ${ExamQuestion.subjects.join(', ')}',
+      );
+      return out;
+    }
+    final items = decoded['questions'];
+    if (items is! List) {
+      errors?.add('$fileName: "questions" must be a list');
+      return out;
+    }
+
+    for (var i = 0; i < items.length; i++) {
+      final item = items[i];
+      try {
+        if (item is! Map<String, dynamic>) {
+          throw const FormatException('each question must be an object');
+        }
+        out.add(ExamQuestion.fromJson(
+          item,
+          subject: subject,
+          fallbackId: '${subject.toLowerCase()}_${i + 1}',
+        ));
+      } on FormatException catch (e) {
+        errors?.add('$fileName question #${i + 1}: ${e.message}');
+      }
+    }
+    return out;
+  }
 
   static List<String> subjectsFor({
     required String grade,
@@ -1660,8 +1167,10 @@ class CurriculumData {
     return egyptGovernorateExams.where((q) {
       final matchesGrade = q.grade == grade;
       final matchesTerm = q.term == term;
-      final matchesType = q.examType == examType;
-      final matchesGov = governorate == 'الكل' || q.governorate == governorate;
+      final matchesType = q.examType == 'any' || q.examType == examType;
+      final matchesGov = governorate == 'الكل' ||
+          q.governorate == 'الكل' ||
+          q.governorate == governorate;
       final matchesSubject = subject == 'all' || q.subject == subject;
       final matchesDiff = difficulty == 'all' || q.difficulty == difficulty;
       return matchesGrade &&

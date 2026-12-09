@@ -1,0 +1,162 @@
+{
+  "_readme": "ملف أسئلة الساينس. لإضافة سؤال انسخ أي سؤال داخل \"questions\" وعدّل عليه. الشرح الكامل: docs/ADDING_QUESTIONS.md",
+  "subject": "Science",
+  "questions": [
+    {
+      "id": "ex_m_g4_t1_s_1",
+      "grade": 4,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "What helps an animal blend with its environment to hide?",
+      "choices": ["Camouflage", "Friction", "Gravity", "Evaporation"],
+      "correctIndex": 0,
+      "explanation": "Camouflage is a structural adaptation used for hiding."
+    },
+    {
+      "id": "ex_mid_g4_t1_s_1",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "hard",
+      "governorate": "القاهرة",
+      "question": "Which adaptation helps desert animals stay cool during hot days?",
+      "choices": ["Resting in burrows", "Thick fur in summer", "Flying south", "Hibernating in heat"],
+      "correctIndex": 0,
+      "explanation": "Staying in cool burrows during hot hours is a behavioral adaptation."
+    },
+    {
+      "id": "ex_fin_g4_t2_s_1",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الجيزة",
+      "question": "Which force pulls objects down toward the center of the Earth?",
+      "choices": ["Gravity", "Friction", "Wind", "Sound"],
+      "correctIndex": 0,
+      "explanation": "Gravity is the pulling force of the Earth."
+    },
+    {
+      "id": "gen_s_g4_0",
+      "grade": 4,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "Which organ helps humans breathe oxygen?",
+      "choices": ["Lungs", "Stomach", "Skin", "Heart"],
+      "correctIndex": 0,
+      "explanation": "The lungs help us breathe air and take in oxygen."
+    },
+    {
+      "id": "gen_s_g4_1",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "What is a habitat?",
+      "choices": ["Environment where a living thing lives", "A kind of gas", "A shadow on the ground", "A metal tool"],
+      "correctIndex": 0,
+      "explanation": "A habitat provides food, water, and shelter."
+    },
+    {
+      "id": "gen_s_g4_2",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "Camouflage helps animals _____.",
+      "choices": ["hide from predators or prey", "fly to the moon", "freeze water", "make noise"],
+      "correctIndex": 0,
+      "explanation": "Camouflage blends animals with their surroundings."
+    },
+    {
+      "id": "gen_s_g4_3",
+      "grade": 4,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "hard",
+      "governorate": "الدقهلية",
+      "question": "A fennec fox has large ears to _____.",
+      "choices": ["lose excess body heat", "dig deep tunnels", "swim faster", "store water"],
+      "correctIndex": 0,
+      "explanation": "Large ears help cool the fennec fox in hot desert weather."
+    },
+    {
+      "id": "gen_s_g4_4",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "hard",
+      "governorate": "القاهرة",
+      "question": "Which part of the digestive system absorbs nutrients?",
+      "choices": ["Small intestine", "Mouth", "Teeth", "Nostrils"],
+      "correctIndex": 0,
+      "explanation": "The small intestine absorbs nutrients into the blood."
+    },
+    {
+      "id": "gen_s_g4_5",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "easy",
+      "governorate": "الجيزة",
+      "question": "Which source gives us natural light and heat?",
+      "choices": ["The Sun", "A battery", "A mirror", "A fan"],
+      "correctIndex": 0,
+      "explanation": "The Sun is our main natural source of light and heat."
+    },
+    {
+      "id": "gen_s_g4_6",
+      "grade": 4,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "Solar panels change sunlight into _____ energy.",
+      "choices": ["electrical", "sound", "wind", "chemical"],
+      "correctIndex": 0,
+      "explanation": "Solar panels convert solar energy into electricity."
+    },
+    {
+      "id": "gen_s_g4_7",
+      "grade": 4,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الدقهلية",
+      "question": "Which force pulls objects down toward Earth?",
+      "choices": ["Gravity", "Friction", "Magnetism", "Light"],
+      "correctIndex": 0,
+      "explanation": "Gravity pulls objects toward the center of Earth."
+    },
+    {
+      "id": "gen_s_g4_8",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "القاهرة",
+      "question": "Rough surfaces cause _____ friction than smooth surfaces.",
+      "choices": ["more", "less", "zero", "no"],
+      "correctIndex": 0,
+      "explanation": "Rough surfaces create greater friction."
+    },
+    {
+      "id": "gen_s_g4_9",
+      "grade": 4,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "hard",
+      "governorate": "الجيزة",
+      "question": "A push or a pull acting on an object is called a _____.",
+      "choices": ["force", "shadow", "color", "sound"],
+      "correctIndex": 0,
+      "explanation": "Forces are pushes or pulls that move or stop objects."
+    }
+  ]
+}

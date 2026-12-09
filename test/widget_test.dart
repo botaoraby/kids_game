@@ -3,6 +3,12 @@ import 'package:kids_grade1_flutter_game/data/curriculum_data.dart';
 import 'package:kids_grade1_flutter_game/models/word_item.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    await CurriculumData.loadExams();
+  });
+
   group('Grade 1 curriculum data', () {
     const grade = 'الصف الأول الابتدائي';
 
