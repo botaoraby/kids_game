@@ -1,0 +1,78 @@
+{
+  "_readme": "ملف أسئلة الإنجليزي. لإضافة سؤال انسخ أي سؤال داخل \"questions\" وعدّل عليه. الشرح الكامل: docs/ADDING_QUESTIONS.md",
+  "subject": "English",
+  "questions": [
+    {
+      "id": "ex_m_1",
+      "grade": 1,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "What is \"قلم رصاص\" in English?",
+      "choices": ["Pencil", "Apple", "Father", "Book"],
+      "correctIndex": 0,
+      "explanation": "Pencil تعني قلم رصاص."
+    },
+    {
+      "id": "ex_m_2",
+      "grade": 4,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "Which system helps us breathe air?",
+      "choices": ["Digestive", "Respiratory", "Tourism", "Transport"],
+      "correctIndex": 1,
+      "explanation": "Respiratory system هو الجهاز التنفسي المسؤول عن التنفس."
+    },
+    {
+      "id": "ex_mid_1",
+      "grade": 1,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "Choose the correct greeting: \"_____, how are you?\"",
+      "choices": ["Hello", "Water", "Yellow", "Rabbit"],
+      "correctIndex": 0,
+      "explanation": "Hello تُستخدم للتحية والترحيب."
+    },
+    {
+      "id": "ex_mid_2",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "hard",
+      "governorate": "الدقهلية",
+      "question": "An _____ includes living and non-living things together.",
+      "choices": ["ecosystem", "airport", "glasses", "pencil"],
+      "correctIndex": 0,
+      "explanation": "Ecosystem تعني نظام بيئي."
+    },
+    {
+      "id": "ex_fin_1",
+      "grade": 1,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "medium",
+      "governorate": "القاهرة",
+      "question": "What color is the sun in English?",
+      "choices": ["Yellow", "Water", "Sister", "Apple"],
+      "correctIndex": 0,
+      "explanation": "Yellow تعني أصفر."
+    },
+    {
+      "id": "ex_fin_2",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الإسكندرية",
+      "question": "_____ is farming and growing crops on land.",
+      "choices": ["Tourism", "Agriculture", "Glasses", "Morning"],
+      "correctIndex": 1,
+      "explanation": "Agriculture تعني الزراعة."
+    }
+  ]
+}
