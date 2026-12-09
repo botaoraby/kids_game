@@ -511,6 +511,584 @@
       ],
       "correctIndex": 0,
       "explanation": "Mustn't تعني يجب ألا (للنهي أو المنع)."
+    },
+    {
+      "id": "eng_g1_t1_moasser_1",
+      "grade": 1,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "[المعاصر] What is \"حقيبة\" in English?",
+      "choices": [
+        "Bag",
+        "Book",
+        "Pen",
+        "Sharpener"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bag تعني حقيبة."
+    },
+    {
+      "id": "eng_g1_t1_bit_2",
+      "grade": 1,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "الجيزة",
+      "question": "[بت باي بت] \"What's your _____?\" - \"I'm Hana.\"",
+      "choices": [
+        "name",
+        "age",
+        "color",
+        "book"
+      ],
+      "correctIndex": 0,
+      "explanation": "للسؤال عن الاسم نستخدم What's your name? (ما اسمك؟)."
+    },
+    {
+      "id": "eng_g1_t1_step_3",
+      "grade": 1,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "[Step Ahead] How old are you? - \"I'm _____ years old.\"",
+      "choices": [
+        "six",
+        "blue",
+        "pencil",
+        "mother"
+      ],
+      "correctIndex": 0,
+      "explanation": "للسؤال عن العمر نرد برقم مثل six (ست سنوات)."
+    },
+    {
+      "id": "eng_g1_t1_rev_4",
+      "grade": 1,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الدقهلية",
+      "question": "[مراجعة ليلة الامتحان] Touch your _____ (أنف).",
+      "choices": [
+        "nose",
+        "eye",
+        "ear",
+        "mouth"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nose تعني أنف."
+    },
+    {
+      "id": "eng_g1_t1_moasser_5",
+      "grade": 1,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "medium",
+      "governorate": "الشرقية",
+      "question": "[المعاصر] \"She is my _____.\" (أختي)",
+      "choices": [
+        "sister",
+        "brother",
+        "father",
+        "grandfather"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sister تعني أخت وتأخذ الضمير She."
+    },
+    {
+      "id": "eng_g1_t1_rev_6",
+      "grade": 1,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الغربية",
+      "question": "[مراجعة عامة] Which word starts with the sound /b/?",
+      "choices": [
+        "Bus",
+        "Apple",
+        "Cat",
+        "Dog"
+      ],
+      "correctIndex": 0,
+      "explanation": "كلمة Bus تبدأ بحرف B وصوته /b/."
+    },
+    {
+      "id": "eng_g1_t1_bit_7",
+      "grade": 1,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "المنوفية",
+      "question": "[بت باي بت] \"Open your _____.\" (افتح كتابك)",
+      "choices": [
+        "book",
+        "eye",
+        "ear",
+        "name"
+      ],
+      "correctIndex": 0,
+      "explanation": "Open your book تعني افتح كتابك."
+    },
+    {
+      "id": "eng_g1_t1_step_8",
+      "grade": 1,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "القليوبية",
+      "question": "[Step Ahead] \"_____ your hands.\" (اغسل يديك)",
+      "choices": [
+        "Wash",
+        "Eat",
+        "Read",
+        "Sleep"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wash your hands تعني اغسل يديك."
+    },
+    {
+      "id": "eng_g1_t2_moasser_1",
+      "grade": 1,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "[المعاصر] \"He is a _____.\" (طبيب)",
+      "choices": [
+        "doctor",
+        "teacher",
+        "engineer",
+        "vet"
+      ],
+      "correctIndex": 0,
+      "explanation": "Doctor تعني طبيب بشري."
+    },
+    {
+      "id": "eng_g1_t2_bit_2",
+      "grade": 1,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "الجيزة",
+      "question": "[بت باي بت] A _____ helps sick animals.",
+      "choices": [
+        "vet",
+        "dentist",
+        "teacher",
+        "firefighter"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vet تعني طبيب بيطري يعالج الحيوانات."
+    },
+    {
+      "id": "eng_g1_t2_step_3",
+      "grade": 1,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "[Step Ahead] \"It's _____.\" (الجو بارد)",
+      "choices": [
+        "cold",
+        "hot",
+        "sunny",
+        "windy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cold تعني بارد."
+    },
+    {
+      "id": "eng_g1_t2_rev_4",
+      "grade": 1,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الدقهلية",
+      "question": "[مراجعة ليلة الامتحان] What is \"جوارب / شراب\" in English?",
+      "choices": [
+        "Socks",
+        "Shoes",
+        "T-shirt",
+        "Jacket"
+      ],
+      "correctIndex": 0,
+      "explanation": "Socks تعني جوارب."
+    },
+    {
+      "id": "eng_g1_t2_moasser_5",
+      "grade": 1,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "medium",
+      "governorate": "البحيرة",
+      "question": "[المعاصر] \"_____ is a lion.\" (ذلك أسد - للمفرد البعيد)",
+      "choices": [
+        "That",
+        "These",
+        "Those",
+        "They"
+      ],
+      "correctIndex": 0,
+      "explanation": "That is تُستخدم للإشارة للمفرد البعيد."
+    },
+    {
+      "id": "eng_g1_t2_rev_6",
+      "grade": 1,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "كفر الشيخ",
+      "question": "[مراجعة عامة] A camel lives in the _____.",
+      "choices": [
+        "desert",
+        "sea",
+        "sky",
+        "river"
+      ],
+      "correctIndex": 0,
+      "explanation": "Desert تعني الصحراء حيث يعيش الجمل."
+    },
+    {
+      "id": "eng_g1_t2_bit_7",
+      "grade": 1,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الفيوم",
+      "question": "[بت باي بت] \"Can I have an _____, please?\" (تفاحة)",
+      "choices": [
+        "apple",
+        "banana",
+        "mango",
+        "fig"
+      ],
+      "correctIndex": 0,
+      "explanation": "نستخدم أداة النكرة an قبل الاسم المفرد المبدوء بصوت متحرك مثل apple."
+    },
+    {
+      "id": "eng_g1_t2_step_8",
+      "grade": 1,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "المنيا",
+      "question": "[Step Ahead] \"Twelve, thirteen, _____, fifteen.\"",
+      "choices": [
+        "fourteen",
+        "sixteen",
+        "eleven",
+        "twenty"
+      ],
+      "correctIndex": 0,
+      "explanation": "الرقم بعد 13 (thirteen) هو 14 (fourteen)."
+    },
+    {
+      "id": "eng_g4_t1_moasser_1",
+      "grade": 4,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "[المعاصر] We raise _____ in Egypt to get eggs and meat.",
+      "choices": [
+        "chickens",
+        "tomatoes",
+        "onions",
+        "bananas"
+      ],
+      "correctIndex": 0,
+      "explanation": "نربي الدجاج (chickens) للحصول على البيض واللحم."
+    },
+    {
+      "id": "eng_g4_t1_bit_2",
+      "grade": 4,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "[بت باي بت] The _____ is a very dangerous animal with sharp teeth.",
+      "choices": [
+        "crocodile",
+        "pelican",
+        "fennec fox",
+        "rabbit"
+      ],
+      "correctIndex": 0,
+      "explanation": "Crocodile تعني التمساح وهو حيوان خطير."
+    },
+    {
+      "id": "eng_g4_t1_step_3",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "[Step Ahead] \"A snake is _____ than a fox.\" (Comparative)",
+      "choices": [
+        "thinner",
+        "thin",
+        "thinnest",
+        "the thin"
+      ],
+      "correctIndex": 0,
+      "explanation": "في المقارنة بين اثنين نضيف er للصفة القصيرة مع مضاعفة الحرف الأخير: thinner than."
+    },
+    {
+      "id": "eng_g4_t1_rev_4",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الدقهلية",
+      "question": "[مراجعة ليلة الامتحان] Plants need sunlight and _____ to grow.",
+      "choices": [
+        "water",
+        "milk",
+        "juice",
+        "oil"
+      ],
+      "correctIndex": 0,
+      "explanation": "تحتاج النباتات إلى ضوء الشمس والماء (water) لتنمو."
+    },
+    {
+      "id": "eng_g4_t1_moasser_5",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "hard",
+      "governorate": "الشرقية",
+      "question": "[المعاصر] Tomatoes are _____ before they are red.",
+      "choices": [
+        "green",
+        "blue",
+        "black",
+        "purple"
+      ],
+      "correctIndex": 0,
+      "explanation": "تكون الطماطم خضراء (green) قبل أن تنضج وتصبح حمراء."
+    },
+    {
+      "id": "eng_g4_t1_bit_6",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "medium",
+      "governorate": "الغربية",
+      "question": "[بت باي بت] A _____ connects pipes and faucets.",
+      "choices": [
+        "plumber",
+        "electrician",
+        "mail carrier",
+        "bus driver"
+      ],
+      "correctIndex": 0,
+      "explanation": "Plumber تعني السباك الذي يصلح المواسير والصنابير."
+    },
+    {
+      "id": "eng_g4_t1_step_7",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "المنوفية",
+      "question": "[Step Ahead] \"The hospital is _____ to the school.\"",
+      "choices": [
+        "next",
+        "in",
+        "under",
+        "between"
+      ],
+      "correctIndex": 0,
+      "explanation": "حرف الجر next يأتي مع to ليصبح next to (بجوار)."
+    },
+    {
+      "id": "eng_g4_t1_rev_8",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "أسيوط",
+      "question": "[مراجعة عامة] Camels have large, flat _____ so they can walk on sand.",
+      "choices": [
+        "feet",
+        "ears",
+        "wings",
+        "beaks"
+      ],
+      "correctIndex": 0,
+      "explanation": "للجمال أقدام مسطحة عريضة (flat feet) تساعدها على المشي فوق الرمال."
+    },
+    {
+      "id": "eng_g4_t1_rev_9",
+      "grade": 4,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "hard",
+      "governorate": "سوهاج",
+      "question": "[مراجعة عامة] \"The giraffe is the _____ land animal.\" (Superlative)",
+      "choices": [
+        "tallest",
+        "taller",
+        "tall",
+        "more tall"
+      ],
+      "correctIndex": 0,
+      "explanation": "في صيغة التفضيل العليا مع the نضيف est للصفة القصيرة: the tallest."
+    },
+    {
+      "id": "eng_g4_t2_moasser_1",
+      "grade": 4,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "[المعاصر] The Nile is the _____ river in the world.",
+      "choices": [
+        "longest",
+        "shortest",
+        "widest",
+        "smallest"
+      ],
+      "correctIndex": 0,
+      "explanation": "نهر النيل هو أطول نهر في العالم (the longest river)."
+    },
+    {
+      "id": "eng_g4_t2_bit_2",
+      "grade": 4,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "[بت باي بت] \"We _____ to the beach last summer.\" (Past simple)",
+      "choices": [
+        "went",
+        "go",
+        "goes",
+        "going"
+      ],
+      "correctIndex": 0,
+      "explanation": "كلمة last summer تدل على الماضي البسيط، والماضي من go هو went."
+    },
+    {
+      "id": "eng_g4_t2_step_3",
+      "grade": 4,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "[Step Ahead] In Egypt, we celebrate Sham El-Nessim in _____.",
+      "choices": [
+        "spring",
+        "winter",
+        "autumn",
+        "night"
+      ],
+      "correctIndex": 0,
+      "explanation": "نحتفل بشم النسيم في فصل الربيع (spring)."
+    },
+    {
+      "id": "eng_g4_t2_rev_4",
+      "grade": 4,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الدقهلية",
+      "question": "[مراجعة ليلة الامتحان] We travel by _____ across the sea.",
+      "choices": [
+        "ship",
+        "train",
+        "bus",
+        "car"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ship تعني سفينة وتُستخدم للسفر عبر البحر."
+    },
+    {
+      "id": "eng_g4_t2_moasser_5",
+      "grade": 4,
+      "term": 2,
+      "examType": "midterm",
+      "difficulty": "hard",
+      "governorate": "الشرقية",
+      "question": "[المعاصر] Don't share your _____ with anyone online.",
+      "choices": [
+        "password",
+        "name of school",
+        "favorite color",
+        "hobby"
+      ],
+      "correctIndex": 0,
+      "explanation": "Password تعني كلمة المرور ويجب الحفاظ على سريتها."
+    },
+    {
+      "id": "eng_g4_t2_bit_6",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "medium",
+      "governorate": "الغربية",
+      "question": "[بت باي بت] \"She _____ a beautiful picture yesterday.\"",
+      "choices": [
+        "drew",
+        "draw",
+        "draws",
+        "drawing"
+      ],
+      "correctIndex": 0,
+      "explanation": "الماضي البسيط من الفعل draw (يرسم) هو drew."
+    },
+    {
+      "id": "eng_g4_t2_step_7",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "المنوفية",
+      "question": "[Step Ahead] Basbousa is a famous Egyptian _____.",
+      "choices": [
+        "dessert",
+        "desert",
+        "drink",
+        "sport"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dessert (بـ ss) تعني حلوى، بينما desert تعني صحراء."
+    },
+    {
+      "id": "eng_g4_t2_rev_8",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "قنا",
+      "question": "[مراجعة عامة] We should use _____ energy from the sun and wind.",
+      "choices": [
+        "clean",
+        "polluted",
+        "dirty",
+        "bad"
+      ],
+      "correctIndex": 0,
+      "explanation": "Clean energy تعني الطاقة النظيفة المتجددة."
+    },
+    {
+      "id": "eng_g4_t2_rev_9",
+      "grade": 4,
+      "term": 2,
+      "examType": "monthly",
+      "difficulty": "hard",
+      "governorate": "أسوان",
+      "question": "[مراجعة عامة] \"How _____ do you go to the library?\" - \"Twice a week.\"",
+      "choices": [
+        "often",
+        "many",
+        "much",
+        "old"
+      ],
+      "correctIndex": 0,
+      "explanation": "للسؤال عن عدد مرات التكرار نستخدم How often."
     }
   ]
 }
