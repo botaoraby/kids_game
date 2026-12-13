@@ -1,0 +1,1678 @@
+{
+  "_readme": "ملف أسئلة الإنجليزي. لإضافة سؤال انسخ أي سؤال داخل \"questions\" وعدّل عليه. الشرح الكامل: docs/ADDING_QUESTIONS.md",
+  "subject": "English",
+  "questions": [
+    {
+      "id": "ex_m_1",
+      "grade": 1,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "easy",
+      "governorate": "القاهرة",
+      "question": "What is \"قلم رصاص\" in English?",
+      "choices": ["Pencil", "Apple", "Father", "Book"],
+      "correctIndex": 0,
+      "explanation": "Pencil تعني قلم رصاص."
+    },
+    {
+      "id": "ex_m_2",
+      "grade": 4,
+      "term": 1,
+      "examType": "monthly",
+      "difficulty": "medium",
+      "governorate": "الجيزة",
+      "question": "Which system helps us breathe air?",
+      "choices": ["Digestive", "Respiratory", "Tourism", "Transport"],
+      "correctIndex": 1,
+      "explanation": "Respiratory system هو الجهاز التنفسي المسؤول عن التنفس."
+    },
+    {
+      "id": "ex_mid_1",
+      "grade": 1,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "medium",
+      "governorate": "الإسكندرية",
+      "question": "Choose the correct greeting: \"_____, how are you?\"",
+      "choices": ["Hello", "Water", "Yellow", "Rabbit"],
+      "correctIndex": 0,
+      "explanation": "Hello تُستخدم للتحية والترحيب."
+    },
+    {
+      "id": "ex_mid_2",
+      "grade": 4,
+      "term": 1,
+      "examType": "midterm",
+      "difficulty": "hard",
+      "governorate": "الدقهلية",
+      "question": "An _____ includes living and non-living things together.",
+      "choices": ["ecosystem", "airport", "glasses", "pencil"],
+      "correctIndex": 0,
+      "explanation": "Ecosystem تعني نظام بيئي."
+    },
+    {
+      "id": "ex_fin_1",
+      "grade": 1,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "medium",
+      "governorate": "القاهرة",
+      "question": "What color is the sun in English?",
+      "choices": ["Yellow", "Water", "Sister", "Apple"],
+      "correctIndex": 0,
+      "explanation": "Yellow تعني أصفر."
+    },
+    {
+      "id": "ex_fin_2",
+      "grade": 4,
+      "term": 2,
+      "examType": "final",
+      "difficulty": "hard",
+      "governorate": "الإسكندرية",
+      "question": "_____ is farming and growing crops on land.",
+      "choices": ["Tourism", "Agriculture", "Glasses", "Morning"],
+      "correctIndex": 1,
+      "explanation": "Agriculture تعني الزراعة."
+    },
+    {
+      "id": "en_g1_t1_01",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "What is \"قلم رصاص\" in English?",
+      "choices": ["Pencil", "Apple", "Dog", "Bag"],
+      "correctIndex": 0,
+      "explanation": "Pencil تعني قلم رصاص."
+    },
+    {
+      "id": "en_g1_t1_02",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "What is \"كتاب\" in English?",
+      "choices": ["Book", "Bag", "Father", "Hello"],
+      "correctIndex": 0,
+      "explanation": "Book تعني كتاب."
+    },
+    {
+      "id": "en_g1_t1_03",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "What is \"تفاحة\" in English?",
+      "choices": ["Apple", "Pencil", "Mother", "Book"],
+      "correctIndex": 0,
+      "explanation": "Apple تعني تفاحة."
+    },
+    {
+      "id": "en_g1_t1_04",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "What is \"كلب\" in English?",
+      "choices": ["Dog", "Bird", "Fish", "Rabbit"],
+      "correctIndex": 0,
+      "explanation": "Dog تعني كلب."
+    },
+    {
+      "id": "en_g1_t1_05",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "\"Mother\" means:",
+      "choices": ["أم", "أب", "أخت", "كلب"],
+      "correctIndex": 0,
+      "explanation": "Mother تعني أم."
+    },
+    {
+      "id": "en_g1_t1_06",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "\"Father\" means:",
+      "choices": ["أب", "أم", "كتاب", "حقيبة"],
+      "correctIndex": 0,
+      "explanation": "Father تعني أب."
+    },
+    {
+      "id": "en_g1_t1_07",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "\"Bag\" means:",
+      "choices": ["حقيبة", "قلم رصاص", "تفاحة", "كلب"],
+      "correctIndex": 0,
+      "explanation": "Bag تعني حقيبة."
+    },
+    {
+      "id": "en_g1_t1_08",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "\"Hello\" means:",
+      "choices": ["مرحباً", "مع السلامة", "شكراً", "آسف"],
+      "correctIndex": 0,
+      "explanation": "Hello تعني مرحباً."
+    },
+    {
+      "id": "en_g1_t1_09",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "Which word is an animal?",
+      "choices": ["Dog", "Book", "Bag", "Pencil"],
+      "correctIndex": 0,
+      "explanation": "Dog هو كلب، وهو حيوان."
+    },
+    {
+      "id": "en_g1_t1_10",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "Which word is a fruit?",
+      "choices": ["Apple", "Dog", "Book", "Mother"],
+      "correctIndex": 0,
+      "explanation": "Apple هي التفاحة، وهي فاكهة."
+    },
+    {
+      "id": "en_g1_t1_11",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "Which word is a family member?",
+      "choices": ["Mother", "Pencil", "Apple", "Bag"],
+      "correctIndex": 0,
+      "explanation": "Mother هي الأم، وهي من أفراد الأسرة."
+    },
+    {
+      "id": "en_g1_t1_12",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "We use a _____ to write.",
+      "choices": ["pencil", "apple", "dog", "mother"],
+      "correctIndex": 0,
+      "explanation": "نكتب بالقلم الرصاص Pencil."
+    },
+    {
+      "id": "en_g1_t1_13",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "We read a _____.",
+      "choices": ["book", "apple", "dog", "bag"],
+      "correctIndex": 0,
+      "explanation": "نقرأ الكتاب Book."
+    },
+    {
+      "id": "en_g1_t1_14",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "Say _____ when you meet a friend.",
+      "choices": ["Hello", "Pencil", "Apple", "Bag"],
+      "correctIndex": 0,
+      "explanation": "نقول Hello عندما نقابل صديقاً."
+    },
+    {
+      "id": "en_g1_t1_15",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "Which word starts with the letter B?",
+      "choices": ["Bag", "Dog", "Apple", "Mother"],
+      "correctIndex": 0,
+      "explanation": "تبدأ كلمة Bag بحرف B."
+    },
+    {
+      "id": "en_g1_t1_16",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "Which word starts with the letter D?",
+      "choices": ["Dog", "Apple", "Bag", "Mother"],
+      "correctIndex": 0,
+      "explanation": "تبدأ كلمة Dog بحرف D."
+    },
+    {
+      "id": "en_g1_t1_17",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "Which word starts with the letter M?",
+      "choices": ["Mother", "Father", "Apple", "Pencil"],
+      "correctIndex": 0,
+      "explanation": "تبدأ كلمة Mother بحرف M."
+    },
+    {
+      "id": "en_g1_t1_18",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "Which word starts with the letter A?",
+      "choices": ["Apple", "Bag", "Dog", "Book"],
+      "correctIndex": 0,
+      "explanation": "تبدأ كلمة Apple بحرف A."
+    },
+    {
+      "id": "en_g1_t1_19",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "Which word starts with the letter F?",
+      "choices": ["Father", "Mother", "Pencil", "Hello"],
+      "correctIndex": 0,
+      "explanation": "تبدأ كلمة Father بحرف F."
+    },
+    {
+      "id": "en_g1_t1_20",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "He is a man. He is my parent. He is my _____.",
+      "choices": ["father", "mother", "bag", "apple"],
+      "correctIndex": 0,
+      "explanation": "الأب الرجل الذي هو والدي هو father."
+    },
+    {
+      "id": "en_g1_t1_21",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "She is a woman. She is my parent. She is my _____.",
+      "choices": ["mother", "father", "dog", "book"],
+      "correctIndex": 0,
+      "explanation": "الأم المرأة التي هي والدتي هي mother."
+    },
+    {
+      "id": "en_g1_t1_22",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "I put my books in my _____.",
+      "choices": ["bag", "apple", "dog", "mother"],
+      "correctIndex": 0,
+      "explanation": "نضع الكتب في الحقيبة Bag."
+    },
+    {
+      "id": "en_g1_t1_23",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "I eat an _____.",
+      "choices": ["apple", "pencil", "bag", "book"],
+      "correctIndex": 0,
+      "explanation": "نأكل التفاحة apple، ونستخدم an قبل الحرف المتحرك."
+    },
+    {
+      "id": "en_g1_t1_24",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "The _____ says \"woof\".",
+      "choices": ["dog", "apple", "bag", "book"],
+      "correctIndex": 0,
+      "explanation": "الكلب dog هو الذي يقول woof."
+    },
+    {
+      "id": "en_g1_t1_25",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "How many letters are in the word DOG?",
+      "choices": ["3", "2", "4", "5"],
+      "correctIndex": 0,
+      "explanation": "كلمة DOG فيها 3 حروف."
+    },
+    {
+      "id": "en_g1_t1_26",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "How many letters are in the word APPLE?",
+      "choices": ["5", "4", "6", "3"],
+      "correctIndex": 0,
+      "explanation": "كلمة APPLE فيها 5 حروف."
+    },
+    {
+      "id": "en_g1_t1_27",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "Which word does NOT belong? Pencil, Book, Bag, Dog",
+      "choices": ["Dog", "Pencil", "Book", "Bag"],
+      "correctIndex": 0,
+      "explanation": "Dog حيوان، والباقي أدوات مدرسية."
+    },
+    {
+      "id": "en_g1_t1_28",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "Which word has 4 letters?",
+      "choices": ["Book", "Apple", "Mother", "Pencil"],
+      "correctIndex": 0,
+      "explanation": "كلمة Book فيها 4 حروف."
+    },
+    {
+      "id": "en_g1_t1_29",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "Which word means \"كلب\"?",
+      "choices": ["Dog", "Bag", "Book", "Apple"],
+      "correctIndex": 0,
+      "explanation": "Dog تعني كلب."
+    },
+    {
+      "id": "en_g1_t1_30",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Which word does NOT belong? Mother, Father, Sister, Apple",
+      "choices": ["Apple", "Mother", "Father", "Sister"],
+      "correctIndex": 0,
+      "explanation": "Apple فاكهة، والباقي من أفراد الأسرة."
+    },
+    {
+      "id": "en_g1_t1_31",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Which word does NOT belong? Dog, Rabbit, Fish, Book",
+      "choices": ["Book", "Dog", "Rabbit", "Fish"],
+      "correctIndex": 0,
+      "explanation": "Book كتاب، والباقي حيوانات."
+    },
+    {
+      "id": "en_g1_t1_32",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Choose the missing letter: P_NCIL",
+      "choices": ["E", "A", "O", "U"],
+      "correctIndex": 0,
+      "explanation": "الكلمة الصحيحة هي PENCIL."
+    },
+    {
+      "id": "en_g1_t1_33",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Choose the missing letter: D_G",
+      "choices": ["O", "A", "E", "I"],
+      "correctIndex": 0,
+      "explanation": "الكلمة الصحيحة هي DOG."
+    },
+    {
+      "id": "en_g1_t1_34",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Choose the missing letter: B_OK",
+      "choices": ["O", "A", "E", "U"],
+      "correctIndex": 0,
+      "explanation": "الكلمة الصحيحة هي BOOK."
+    },
+    {
+      "id": "en_g1_t1_35",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Choose the missing letter: AP_LE",
+      "choices": ["P", "B", "D", "T"],
+      "correctIndex": 0,
+      "explanation": "الكلمة الصحيحة هي APPLE."
+    },
+    {
+      "id": "en_g1_t1_36",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Choose the missing letter: M_THER",
+      "choices": ["O", "A", "E", "I"],
+      "correctIndex": 0,
+      "explanation": "الكلمة الصحيحة هي MOTHER."
+    },
+    {
+      "id": "en_g1_t1_37",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Choose the missing letter: F_THER",
+      "choices": ["A", "O", "E", "U"],
+      "correctIndex": 0,
+      "explanation": "الكلمة الصحيحة هي FATHER."
+    },
+    {
+      "id": "en_g1_t1_38",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Put the words in order: is / my / This / dog",
+      "choices": ["This is my dog.", "Dog my is this.", "Is this dog my.", "My dog this is."],
+      "correctIndex": 0,
+      "explanation": "الترتيب الصحيح: This is my dog."
+    },
+    {
+      "id": "en_g1_t1_39",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Put the words in order: my / father / This / is",
+      "choices": ["This is my father.", "My is this father.", "Is father my this.", "Father is this my."],
+      "correctIndex": 0,
+      "explanation": "الترتيب الصحيح: This is my father."
+    },
+    {
+      "id": "en_g1_t1_40",
+      "grade": 1,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "\"Is this a pencil?\" \"Yes, it _____.\"",
+      "choices": ["is", "are", "am", "do"],
+      "correctIndex": 0,
+      "explanation": "نجيب عن Is this ...? بـ Yes, it is."
+    },
+    {
+      "id": "en_g1_t2_01",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is \"أصفر\" in English?",
+      "choices": ["Yellow", "Blue", "Green", "Water"],
+      "correctIndex": 0,
+      "explanation": "Yellow تعني أصفر."
+    },
+    {
+      "id": "en_g1_t2_02",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is \"أزرق\" in English?",
+      "choices": ["Blue", "Yellow", "Green", "Fish"],
+      "correctIndex": 0,
+      "explanation": "Blue تعني أزرق."
+    },
+    {
+      "id": "en_g1_t2_03",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is \"أخضر\" in English?",
+      "choices": ["Green", "Blue", "Yellow", "Bird"],
+      "correctIndex": 0,
+      "explanation": "Green تعني أخضر."
+    },
+    {
+      "id": "en_g1_t2_04",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is \"ماء\" in English?",
+      "choices": ["Water", "Fish", "Sister", "Rabbit"],
+      "correctIndex": 0,
+      "explanation": "Water تعني ماء."
+    },
+    {
+      "id": "en_g1_t2_05",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is \"أخت\" in English?",
+      "choices": ["Sister", "Mother", "Father", "Bird"],
+      "correctIndex": 0,
+      "explanation": "Sister تعني أخت."
+    },
+    {
+      "id": "en_g1_t2_06",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is \"أرنب\" in English?",
+      "choices": ["Rabbit", "Dog", "Fish", "Bird"],
+      "correctIndex": 0,
+      "explanation": "Rabbit تعني أرنب."
+    },
+    {
+      "id": "en_g1_t2_07",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is \"سمكة\" in English?",
+      "choices": ["Fish", "Bird", "Rabbit", "Dog"],
+      "correctIndex": 0,
+      "explanation": "Fish تعني سمكة."
+    },
+    {
+      "id": "en_g1_t2_08",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is \"طائر\" in English?",
+      "choices": ["Bird", "Fish", "Rabbit", "Sister"],
+      "correctIndex": 0,
+      "explanation": "Bird تعني طائر."
+    },
+    {
+      "id": "en_g1_t2_09",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "\"Yellow\" means:",
+      "choices": ["أصفر", "أزرق", "أخضر", "أحمر"],
+      "correctIndex": 0,
+      "explanation": "Yellow تعني أصفر."
+    },
+    {
+      "id": "en_g1_t2_10",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "\"Water\" means:",
+      "choices": ["ماء", "كتاب", "تفاحة", "كلب"],
+      "correctIndex": 0,
+      "explanation": "Water تعني ماء."
+    },
+    {
+      "id": "en_g1_t2_11",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "\"Sister\" means:",
+      "choices": ["أخت", "أم", "أب", "أخ"],
+      "correctIndex": 0,
+      "explanation": "Sister تعني أخت."
+    },
+    {
+      "id": "en_g1_t2_12",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "Which one can fly?",
+      "choices": ["Bird", "Fish", "Rabbit", "Dog"],
+      "correctIndex": 0,
+      "explanation": "الطائر Bird له أجنحة ويطير."
+    },
+    {
+      "id": "en_g1_t2_13",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "Which one has long ears?",
+      "choices": ["Rabbit", "Fish", "Bird", "Sister"],
+      "correctIndex": 0,
+      "explanation": "الأرنب Rabbit له أذنان طويلتان."
+    },
+    {
+      "id": "en_g1_t2_14",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "Which one is a color?",
+      "choices": ["Blue", "Water", "Fish", "Sister"],
+      "correctIndex": 0,
+      "explanation": "Blue هو اللون الأزرق."
+    },
+    {
+      "id": "en_g1_t2_15",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "The sky is _____.",
+      "choices": ["blue", "yellow", "green", "red"],
+      "correctIndex": 0,
+      "explanation": "السماء زرقاء blue."
+    },
+    {
+      "id": "en_g1_t2_16",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "The grass is _____.",
+      "choices": ["green", "blue", "yellow", "red"],
+      "correctIndex": 0,
+      "explanation": "العشب أخضر green."
+    },
+    {
+      "id": "en_g1_t2_17",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "The sun is _____.",
+      "choices": ["yellow", "green", "blue", "black"],
+      "correctIndex": 0,
+      "explanation": "الشمس صفراء yellow."
+    },
+    {
+      "id": "en_g1_t2_18",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "I drink _____.",
+      "choices": ["water", "book", "bag", "pencil"],
+      "correctIndex": 0,
+      "explanation": "نشرب الماء water."
+    },
+    {
+      "id": "en_g1_t2_19",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "A _____ has wings.",
+      "choices": ["bird", "fish", "rabbit", "dog"],
+      "correctIndex": 0,
+      "explanation": "الطائر bird له أجنحة."
+    },
+    {
+      "id": "en_g1_t2_20",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "A _____ lives in the water.",
+      "choices": ["fish", "bird", "rabbit", "dog"],
+      "correctIndex": 0,
+      "explanation": "السمكة fish تعيش في الماء."
+    },
+    {
+      "id": "en_g1_t2_21",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Which word starts with the letter S?",
+      "choices": ["Sister", "Water", "Yellow", "Rabbit"],
+      "correctIndex": 0,
+      "explanation": "تبدأ كلمة Sister بحرف S."
+    },
+    {
+      "id": "en_g1_t2_22",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Which word starts with the letter W?",
+      "choices": ["Water", "Blue", "Green", "Fish"],
+      "correctIndex": 0,
+      "explanation": "تبدأ كلمة Water بحرف W."
+    },
+    {
+      "id": "en_g1_t2_23",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Which word starts with the letter R?",
+      "choices": ["Rabbit", "Bird", "Blue", "Sister"],
+      "correctIndex": 0,
+      "explanation": "تبدأ كلمة Rabbit بحرف R."
+    },
+    {
+      "id": "en_g1_t2_24",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Which word starts with the letter Y?",
+      "choices": ["Yellow", "Green", "Blue", "Water"],
+      "correctIndex": 0,
+      "explanation": "تبدأ كلمة Yellow بحرف Y."
+    },
+    {
+      "id": "en_g1_t2_25",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "How many letters are in the word FISH?",
+      "choices": ["4", "3", "5", "6"],
+      "correctIndex": 0,
+      "explanation": "كلمة FISH فيها 4 حروف."
+    },
+    {
+      "id": "en_g1_t2_26",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "How many letters are in the word GREEN?",
+      "choices": ["5", "4", "6", "3"],
+      "correctIndex": 0,
+      "explanation": "كلمة GREEN فيها 5 حروف."
+    },
+    {
+      "id": "en_g1_t2_27",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Which word means \"طائر\"?",
+      "choices": ["Bird", "Fish", "Rabbit", "Water"],
+      "correctIndex": 0,
+      "explanation": "Bird تعني طائر."
+    },
+    {
+      "id": "en_g1_t2_28",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "My mother's daughter is my _____.",
+      "choices": ["sister", "father", "dog", "bird"],
+      "correctIndex": 0,
+      "explanation": "ابنة أمي هي أختي sister."
+    },
+    {
+      "id": "en_g1_t2_29",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Which word has 5 letters?",
+      "choices": ["Water", "Fish", "Blue", "Bird"],
+      "correctIndex": 0,
+      "explanation": "كلمة Water فيها 5 حروف."
+    },
+    {
+      "id": "en_g1_t2_30",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Which color is the sky?",
+      "choices": ["Blue", "Green", "Yellow", "Black"],
+      "correctIndex": 0,
+      "explanation": "السماء زرقاء Blue."
+    },
+    {
+      "id": "en_g1_t2_31",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Which word does NOT belong? Rabbit, Fish, Bird, Water",
+      "choices": ["Water", "Rabbit", "Fish", "Bird"],
+      "correctIndex": 0,
+      "explanation": "Water ماء، والباقي حيوانات."
+    },
+    {
+      "id": "en_g1_t2_32",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Which word does NOT belong? Sister, Mother, Father, Blue",
+      "choices": ["Blue", "Sister", "Mother", "Father"],
+      "correctIndex": 0,
+      "explanation": "Blue لون، والباقي من أفراد الأسرة."
+    },
+    {
+      "id": "en_g1_t2_33",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Choose the missing letter: Y_LLOW",
+      "choices": ["E", "A", "O", "U"],
+      "correctIndex": 0,
+      "explanation": "الكلمة الصحيحة هي YELLOW."
+    },
+    {
+      "id": "en_g1_t2_34",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Choose the missing letter: W_TER",
+      "choices": ["A", "E", "I", "O"],
+      "correctIndex": 0,
+      "explanation": "الكلمة الصحيحة هي WATER."
+    },
+    {
+      "id": "en_g1_t2_35",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Choose the missing letter: R_BBIT",
+      "choices": ["A", "E", "O", "U"],
+      "correctIndex": 0,
+      "explanation": "الكلمة الصحيحة هي RABBIT."
+    },
+    {
+      "id": "en_g1_t2_36",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Choose the missing letter: BL_E",
+      "choices": ["U", "A", "O", "I"],
+      "correctIndex": 0,
+      "explanation": "الكلمة الصحيحة هي BLUE."
+    },
+    {
+      "id": "en_g1_t2_37",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Choose the missing letter: GR_EN",
+      "choices": ["E", "A", "O", "I"],
+      "correctIndex": 0,
+      "explanation": "الكلمة الصحيحة هي GREEN."
+    },
+    {
+      "id": "en_g1_t2_38",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Choose the missing letter: S_STER",
+      "choices": ["I", "A", "E", "O"],
+      "correctIndex": 0,
+      "explanation": "الكلمة الصحيحة هي SISTER."
+    },
+    {
+      "id": "en_g1_t2_39",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Put the words in order: is / a / This / bird",
+      "choices": ["This is a bird.", "Bird is this a.", "A is this bird.", "Is a this bird."],
+      "correctIndex": 0,
+      "explanation": "الترتيب الصحيح: This is a bird."
+    },
+    {
+      "id": "en_g1_t2_40",
+      "grade": 1,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "\"Is it a fish?\" \"No, it _____.\"",
+      "choices": ["isn't", "aren't", "am not", "don't"],
+      "correctIndex": 0,
+      "explanation": "نجيب عن Is it ...? بـ No, it isn't."
+    },
+    {
+      "id": "en_g4_t1_01",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "What is \"الجهاز الهضمي\" in English?",
+      "choices": ["Digestive system", "Respiratory system", "Ecosystem", "Watermelon"],
+      "correctIndex": 0,
+      "explanation": "Digestive system تعني الجهاز الهضمي."
+    },
+    {
+      "id": "en_g4_t1_02",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "What is \"بطيخ\" in English?",
+      "choices": ["Watermelon", "Ecosystem", "Digestive system", "Respiratory system"],
+      "correctIndex": 0,
+      "explanation": "Watermelon تعني بطيخ."
+    },
+    {
+      "id": "en_g4_t1_03",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "\"Respiratory\" means:",
+      "choices": ["تنفسي", "هضمي", "بيئي", "زراعي"],
+      "correctIndex": 0,
+      "explanation": "Respiratory تعني تنفسي."
+    },
+    {
+      "id": "en_g4_t1_04",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "\"Ecosystem\" means:",
+      "choices": ["نظام بيئي", "جهاز هضمي", "بطيخ", "كهرباء"],
+      "correctIndex": 0,
+      "explanation": "Ecosystem تعني نظام بيئي."
+    },
+    {
+      "id": "en_g4_t1_05",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "What is the plural of \"book\"?",
+      "choices": ["books", "bookes", "bookies", "bookis"],
+      "correctIndex": 0,
+      "explanation": "نضيف s للجمع: books."
+    },
+    {
+      "id": "en_g4_t1_06",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "What is the plural of \"child\"?",
+      "choices": ["children", "childs", "childes", "childrens"],
+      "correctIndex": 0,
+      "explanation": "جمع child هو children (جمع شاذ)."
+    },
+    {
+      "id": "en_g4_t1_07",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "What is the opposite of \"hot\"?",
+      "choices": ["cold", "red", "big", "fast"],
+      "correctIndex": 0,
+      "explanation": "عكس hot هو cold."
+    },
+    {
+      "id": "en_g4_t1_08",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "What is the opposite of \"big\"?",
+      "choices": ["small", "tall", "long", "fast"],
+      "correctIndex": 0,
+      "explanation": "عكس big هو small."
+    },
+    {
+      "id": "en_g4_t1_09",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "I _____ a student.",
+      "choices": ["am", "is", "are", "be"],
+      "correctIndex": 0,
+      "explanation": "نستخدم am مع I."
+    },
+    {
+      "id": "en_g4_t1_10",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "She _____ my friend.",
+      "choices": ["is", "am", "are", "be"],
+      "correctIndex": 0,
+      "explanation": "نستخدم is مع She."
+    },
+    {
+      "id": "en_g4_t1_11",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "They _____ at school.",
+      "choices": ["are", "is", "am", "be"],
+      "correctIndex": 0,
+      "explanation": "نستخدم are مع They."
+    },
+    {
+      "id": "en_g4_t1_12",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "Which one is a fruit?",
+      "choices": ["Watermelon", "Chair", "Pencil", "Table"],
+      "correctIndex": 0,
+      "explanation": "Watermelon هي البطيخ، وهو فاكهة."
+    },
+    {
+      "id": "en_g4_t1_13",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "What is the first month of the year?",
+      "choices": ["January", "March", "June", "December"],
+      "correctIndex": 0,
+      "explanation": "أول شهر في السنة هو January."
+    },
+    {
+      "id": "en_g4_t1_14",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "easy",
+      "question": "Which day comes after Monday?",
+      "choices": ["Tuesday", "Sunday", "Friday", "Wednesday"],
+      "correctIndex": 0,
+      "explanation": "بعد Monday يأتي Tuesday."
+    },
+    {
+      "id": "en_g4_t1_15",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "He _____ football every day.",
+      "choices": ["plays", "play", "playing", "played"],
+      "correctIndex": 0,
+      "explanation": "مع He في المضارع البسيط نضيف s: plays."
+    },
+    {
+      "id": "en_g4_t1_16",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "We _____ English at school.",
+      "choices": ["study", "studies", "studying", "studied"],
+      "correctIndex": 0,
+      "explanation": "مع We نستخدم الفعل بدون s: study."
+    },
+    {
+      "id": "en_g4_t1_17",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "There _____ two books on the desk.",
+      "choices": ["are", "is", "am", "be"],
+      "correctIndex": 0,
+      "explanation": "نستخدم There are مع الجمع."
+    },
+    {
+      "id": "en_g4_t1_18",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "There _____ a lamp in the room.",
+      "choices": ["is", "are", "am", "be"],
+      "correctIndex": 0,
+      "explanation": "نستخدم There is مع المفرد."
+    },
+    {
+      "id": "en_g4_t1_19",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "We put the letter _____ the envelope.",
+      "choices": ["in", "on", "at", "to"],
+      "correctIndex": 0,
+      "explanation": "نضع الخطاب داخل الظرف: in."
+    },
+    {
+      "id": "en_g4_t1_20",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "I go to school _____ bus.",
+      "choices": ["by", "at", "of", "for"],
+      "correctIndex": 0,
+      "explanation": "نقول by bus أي بالحافلة."
+    },
+    {
+      "id": "en_g4_t1_21",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "_____ do you live?",
+      "choices": ["Where", "When", "Who", "Why"],
+      "correctIndex": 0,
+      "explanation": "نسأل عن المكان بـ Where."
+    },
+    {
+      "id": "en_g4_t1_22",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "_____ is your birthday?",
+      "choices": ["When", "Where", "Who", "How many"],
+      "correctIndex": 0,
+      "explanation": "نسأل عن الوقت بـ When."
+    },
+    {
+      "id": "en_g4_t1_23",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "How _____ apples do you have?",
+      "choices": ["many", "much", "long", "old"],
+      "correctIndex": 0,
+      "explanation": "نستخدم How many مع الأشياء المعدودة."
+    },
+    {
+      "id": "en_g4_t1_24",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "Which organ helps us breathe?",
+      "choices": ["Lungs", "Stomach", "Heart", "Brain"],
+      "correctIndex": 0,
+      "explanation": "الرئتان Lungs تساعدان على التنفس."
+    },
+    {
+      "id": "en_g4_t1_25",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "Which system digests food?",
+      "choices": ["Digestive system", "Respiratory system", "Ecosystem", "Solar system"],
+      "correctIndex": 0,
+      "explanation": "الجهاز الهضمي Digestive system يهضم الطعام."
+    },
+    {
+      "id": "en_g4_t1_26",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "I have an _____.",
+      "choices": ["apple", "banana", "pencil", "book"],
+      "correctIndex": 0,
+      "explanation": "نستخدم an قبل الكلمات التي تبدأ بحرف متحرك مثل apple."
+    },
+    {
+      "id": "en_g4_t1_27",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "She has a _____.",
+      "choices": ["banana", "apple", "orange", "egg"],
+      "correctIndex": 0,
+      "explanation": "نستخدم a قبل banana لأنها تبدأ بحرف ساكن."
+    },
+    {
+      "id": "en_g4_t1_28",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "medium",
+      "question": "The opposite of \"full\" is _____.",
+      "choices": ["empty", "heavy", "tall", "short"],
+      "correctIndex": 0,
+      "explanation": "عكس full هو empty."
+    },
+    {
+      "id": "en_g4_t1_29",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "My brother _____ like fish.",
+      "choices": ["doesn't", "don't", "isn't", "aren't"],
+      "correctIndex": 0,
+      "explanation": "مع He/My brother في النفي نستخدم doesn't."
+    },
+    {
+      "id": "en_g4_t1_30",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "_____ you like watermelon?",
+      "choices": ["Do", "Does", "Is", "Are"],
+      "correctIndex": 0,
+      "explanation": "مع you نستخدم Do في السؤال."
+    },
+    {
+      "id": "en_g4_t1_31",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "She _____ TV in the evening.",
+      "choices": ["watches", "watch", "watching", "watchs"],
+      "correctIndex": 0,
+      "explanation": "مع She نضيف es: watches."
+    },
+    {
+      "id": "en_g4_t1_32",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "These are my _____.",
+      "choices": ["books", "book", "a book", "bookes"],
+      "correctIndex": 0,
+      "explanation": "مع These are نستخدم الجمع: books."
+    },
+    {
+      "id": "en_g4_t1_33",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "My father _____ in a hospital.",
+      "choices": ["works", "work", "working", "worked"],
+      "correctIndex": 0,
+      "explanation": "مع My father في المضارع البسيط: works."
+    },
+    {
+      "id": "en_g4_t1_34",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Which one is a living thing in an ecosystem?",
+      "choices": ["Plant", "Rock", "Plastic", "Metal"],
+      "correctIndex": 0,
+      "explanation": "النبات Plant كائن حي في النظام البيئي."
+    },
+    {
+      "id": "en_g4_t1_35",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "A habitat provides food, water and _____.",
+      "choices": ["shelter", "glass", "plastic", "metal"],
+      "correctIndex": 0,
+      "explanation": "الموطن يوفر الطعام والماء والمأوى shelter."
+    },
+    {
+      "id": "en_g4_t1_36",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Choose the correct sentence:",
+      "choices": ["She likes apples.", "She like apples.", "She liking apples.", "She are like apples."],
+      "correctIndex": 0,
+      "explanation": "مع She نضيف s للفعل: likes."
+    },
+    {
+      "id": "en_g4_t1_37",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Which sentence is correct?",
+      "choices": ["I have two brothers.", "I has two brothers.", "I have two brother.", "I haves two brothers."],
+      "correctIndex": 0,
+      "explanation": "مع I نستخدم have، والجمع brothers."
+    },
+    {
+      "id": "en_g4_t1_38",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Choose the correct question:",
+      "choices": ["Where is the library?", "Where the library is?", "Where library is?", "Is where the library?"],
+      "correctIndex": 0,
+      "explanation": "ترتيب السؤال: كلمة الاستفهام ثم الفعل ثم الفاعل."
+    },
+    {
+      "id": "en_g4_t1_39",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "My mother's brother is my _____.",
+      "choices": ["uncle", "aunt", "cousin", "nephew"],
+      "correctIndex": 0,
+      "explanation": "أخو الأم هو الخال uncle."
+    },
+    {
+      "id": "en_g4_t1_40",
+      "grade": 4,
+      "term": 1,
+      "difficulty": "hard",
+      "question": "Which word has the same meaning as \"big\"?",
+      "choices": ["large", "tiny", "thin", "short"],
+      "correctIndex": 0,
+      "explanation": "large تعني كبير مثل big."
+    },
+    {
+      "id": "en_g4_t2_01",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is \"كهرباء\" in English?",
+      "choices": ["Electricity", "Agriculture", "Tourism", "Environment"],
+      "correctIndex": 0,
+      "explanation": "Electricity تعني كهرباء."
+    },
+    {
+      "id": "en_g4_t2_02",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is \"زراعة\" in English?",
+      "choices": ["Agriculture", "Electricity", "Tourism", "Environment"],
+      "correctIndex": 0,
+      "explanation": "Agriculture تعني زراعة."
+    },
+    {
+      "id": "en_g4_t2_03",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is \"سياحة\" in English?",
+      "choices": ["Tourism", "Electricity", "Agriculture", "Environment"],
+      "correctIndex": 0,
+      "explanation": "Tourism تعني سياحة."
+    },
+    {
+      "id": "en_g4_t2_04",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is \"البيئة\" in English?",
+      "choices": ["Environment", "Electricity", "Agriculture", "Tourism"],
+      "correctIndex": 0,
+      "explanation": "Environment تعني البيئة."
+    },
+    {
+      "id": "en_g4_t2_05",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "\"Tourism\" means:",
+      "choices": ["سياحة", "زراعة", "كهرباء", "بيئة"],
+      "correctIndex": 0,
+      "explanation": "Tourism تعني سياحة."
+    },
+    {
+      "id": "en_g4_t2_06",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "\"Electricity\" means:",
+      "choices": ["كهرباء", "زراعة", "سياحة", "ماء"],
+      "correctIndex": 0,
+      "explanation": "Electricity تعني كهرباء."
+    },
+    {
+      "id": "en_g4_t2_07",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is the plural of \"tooth\"?",
+      "choices": ["teeth", "tooths", "toothes", "teeths"],
+      "correctIndex": 0,
+      "explanation": "جمع tooth هو teeth (جمع شاذ)."
+    },
+    {
+      "id": "en_g4_t2_08",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is the plural of \"man\"?",
+      "choices": ["men", "mans", "manes", "mens"],
+      "correctIndex": 0,
+      "explanation": "جمع man هو men (جمع شاذ)."
+    },
+    {
+      "id": "en_g4_t2_09",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is the past of \"walk\"?",
+      "choices": ["walked", "walkt", "walking", "walks"],
+      "correctIndex": 0,
+      "explanation": "نضيف ed للماضي المنتظم: walked."
+    },
+    {
+      "id": "en_g4_t2_10",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is the past of \"go\"?",
+      "choices": ["went", "goed", "gone", "going"],
+      "correctIndex": 0,
+      "explanation": "ماضي go هو went (فعل شاذ)."
+    },
+    {
+      "id": "en_g4_t2_11",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is the opposite of \"old\" (for things)?",
+      "choices": ["new", "tall", "slow", "heavy"],
+      "correctIndex": 0,
+      "explanation": "عكس old هو new."
+    },
+    {
+      "id": "en_g4_t2_12",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "What is the opposite of \"fast\"?",
+      "choices": ["slow", "tall", "big", "near"],
+      "correctIndex": 0,
+      "explanation": "عكس fast هو slow."
+    },
+    {
+      "id": "en_g4_t2_13",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "Which month comes after May?",
+      "choices": ["June", "April", "July", "March"],
+      "correctIndex": 0,
+      "explanation": "بعد May يأتي June."
+    },
+    {
+      "id": "en_g4_t2_14",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "easy",
+      "question": "Which one is a job?",
+      "choices": ["Doctor", "Chair", "Window", "Pencil"],
+      "correctIndex": 0,
+      "explanation": "Doctor هو الطبيب، وهي مهنة."
+    },
+    {
+      "id": "en_g4_t2_15",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Yesterday I _____ to the museum.",
+      "choices": ["went", "go", "goes", "going"],
+      "correctIndex": 0,
+      "explanation": "yesterday تدل على الماضي: went."
+    },
+    {
+      "id": "en_g4_t2_16",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "She _____ her homework last night.",
+      "choices": ["did", "do", "does", "doing"],
+      "correctIndex": 0,
+      "explanation": "last night تدل على الماضي: did."
+    },
+    {
+      "id": "en_g4_t2_17",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "I _____ cartoons yesterday.",
+      "choices": ["watched", "watch", "watches", "watching"],
+      "correctIndex": 0,
+      "explanation": "yesterday تدل على الماضي: watched."
+    },
+    {
+      "id": "en_g4_t2_18",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Tomorrow we _____ visit Aswan.",
+      "choices": ["will", "did", "was", "are"],
+      "correctIndex": 0,
+      "explanation": "tomorrow تدل على المستقبل: will."
+    },
+    {
+      "id": "en_g4_t2_19",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Cheetahs are _____ than turtles.",
+      "choices": ["faster", "fast", "fastest", "more fast"],
+      "correctIndex": 0,
+      "explanation": "للمقارنة نضيف er: faster."
+    },
+    {
+      "id": "en_g4_t2_20",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "The elephant is _____ than the cat.",
+      "choices": ["bigger", "big", "biggest", "more big"],
+      "correctIndex": 0,
+      "explanation": "للمقارنة: bigger."
+    },
+    {
+      "id": "en_g4_t2_21",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Ahmed is the _____ boy in my class.",
+      "choices": ["tallest", "taller", "tall", "more tall"],
+      "correctIndex": 0,
+      "explanation": "نستخدم the tallest للأطول بين الجميع."
+    },
+    {
+      "id": "en_g4_t2_22",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "We need _____ to light the lamps.",
+      "choices": ["electricity", "tourism", "agriculture", "environment"],
+      "correctIndex": 0,
+      "explanation": "الكهرباء electricity تضيء المصابيح."
+    },
+    {
+      "id": "en_g4_t2_23",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Farmers work in _____.",
+      "choices": ["agriculture", "tourism", "electricity", "a museum"],
+      "correctIndex": 0,
+      "explanation": "المزارعون يعملون في الزراعة agriculture."
+    },
+    {
+      "id": "en_g4_t2_24",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "Tourists visit the _____ in Giza.",
+      "choices": ["Pyramids", "Lungs", "Lamps", "Crops"],
+      "correctIndex": 0,
+      "explanation": "يزور السياح أهرامات الجيزة Pyramids."
+    },
+    {
+      "id": "en_g4_t2_25",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "We must keep the _____ clean.",
+      "choices": ["environment", "electricity", "agriculture", "tourism"],
+      "correctIndex": 0,
+      "explanation": "نحافظ على نظافة البيئة environment."
+    },
+    {
+      "id": "en_g4_t2_26",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "How _____ water is in the bottle?",
+      "choices": ["much", "many", "few", "long"],
+      "correctIndex": 0,
+      "explanation": "water غير معدود فنستخدم How much."
+    },
+    {
+      "id": "en_g4_t2_27",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "There are _____ students in the class.",
+      "choices": ["many", "much", "a little", "little"],
+      "correctIndex": 0,
+      "explanation": "students معدودة فنستخدم many."
+    },
+    {
+      "id": "en_g4_t2_28",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "_____ do you go to school? By bus.",
+      "choices": ["How", "Where", "Who", "What"],
+      "correctIndex": 0,
+      "explanation": "نسأل عن الطريقة بـ How."
+    },
+    {
+      "id": "en_g4_t2_29",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "medium",
+      "question": "A person who visits another country for fun is a _____.",
+      "choices": ["tourist", "farmer", "engineer", "teacher"],
+      "correctIndex": 0,
+      "explanation": "السائح tourist يزور البلاد للمتعة."
+    },
+    {
+      "id": "en_g4_t2_30",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "If we waste water, we _____ have enough.",
+      "choices": ["won't", "will", "did", "are"],
+      "correctIndex": 0,
+      "explanation": "النتيجة في المستقبل المنفي: won't."
+    },
+    {
+      "id": "en_g4_t2_31",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "You _____ turn off the lights when you leave.",
+      "choices": ["should", "shouldn't", "can't", "mustn't"],
+      "correctIndex": 0,
+      "explanation": "should تعني ينبغي أن."
+    },
+    {
+      "id": "en_g4_t2_32",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "We _____ throw rubbish in the river.",
+      "choices": ["mustn't", "must", "should", "will"],
+      "correctIndex": 0,
+      "explanation": "mustn't تعني ممنوع."
+    },
+    {
+      "id": "en_g4_t2_33",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "I have _____ homework to do.",
+      "choices": ["a lot of", "many", "a few", "several"],
+      "correctIndex": 0,
+      "explanation": "homework غير معدود فنستخدم a lot of."
+    },
+    {
+      "id": "en_g4_t2_34",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Solar panels give us _____ energy.",
+      "choices": ["clean", "dirty", "loud", "heavy"],
+      "correctIndex": 0,
+      "explanation": "الطاقة الشمسية نظيفة clean."
+    },
+    {
+      "id": "en_g4_t2_35",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Which one is a renewable source of energy?",
+      "choices": ["The Sun", "Coal", "Oil", "Gas"],
+      "correctIndex": 0,
+      "explanation": "الشمس The Sun مصدر طاقة متجدد."
+    },
+    {
+      "id": "en_g4_t2_36",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "What is the past of \"buy\"?",
+      "choices": ["bought", "buyed", "boughted", "buys"],
+      "correctIndex": 0,
+      "explanation": "ماضي buy هو bought (فعل شاذ)."
+    },
+    {
+      "id": "en_g4_t2_37",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Choose the correct sentence:",
+      "choices": ["They visited Luxor last year.", "They visit Luxor last year.", "They visiting Luxor last year.", "They visits Luxor last year."],
+      "correctIndex": 0,
+      "explanation": "last year تدل على الماضي: visited."
+    },
+    {
+      "id": "en_g4_t2_38",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Which sentence is correct?",
+      "choices": ["Ali is taller than Omar.", "Ali is more tall than Omar.", "Ali is tallest than Omar.", "Ali tall than Omar."],
+      "correctIndex": 0,
+      "explanation": "للمقارنة بين اثنين: taller than."
+    },
+    {
+      "id": "en_g4_t2_39",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "Choose the correct question:",
+      "choices": ["What did you do yesterday?", "What you did yesterday?", "What did you did yesterday?", "What do you did yesterday?"],
+      "correctIndex": 0,
+      "explanation": "بعد did نستخدم الفعل في صورته الأصلية: do."
+    },
+    {
+      "id": "en_g4_t2_40",
+      "grade": 4,
+      "term": 2,
+      "difficulty": "hard",
+      "question": "\"Crops\" means:",
+      "choices": ["plants grown by farmers", "tools in the kitchen", "kinds of weather", "parts of a car"],
+      "correctIndex": 0,
+      "explanation": "المحاصيل crops هي نباتات يزرعها المزارعون."
+    }
+  ]
+}
