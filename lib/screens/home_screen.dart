@@ -8,6 +8,7 @@ import 'auth_screen.dart';
 import 'badges_screen.dart';
 import 'daily_practice_screen.dart';
 import 'exam_screen.dart';
+import 'final_revision_screen.dart';
 import 'level_selection_screen.dart';
 import 'progress_report_screen.dart';
 import 'settings_screen.dart';
@@ -80,6 +81,54 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildRevisionCard() {
+    return Card(
+      elevation: 4,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: InkWell(
+        onTap: () => _open(FinalRevisionScreen(initialGrade: _grade)),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFF6C63FF), Color(0xFFB14DE6)],
+            ),
+          ),
+          child: const Row(
+            children: [
+              Text('🏆', style: TextStyle(fontSize: 38)),
+              SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'المراجعات النهائية',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 4),
+                    Text(
+                      'تحدّي ممتع لكل المواد والصفوف',
+                      style: TextStyle(color: Colors.white70),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   String get _mascotMessage {
     if (_streak >= 2) {
       return 'رائع يا ${widget.username}! تتعلم منذ $_streak أيام متتالية 🔥';
@@ -116,7 +165,8 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 14),
         _buildSubjectCard(
           title: 'Math (Primary 4)',
-          subtitle: 'الرياضيات - الصف الرابع\nالجمع والطرح والضرب والقسمة والكسور',
+          subtitle:
+              'الرياضيات - الصف الرابع\nالجمع والطرح والضرب والقسمة والكسور',
           flagEmoji: '🧮',
           tag: 'Math • رابعة ابتدائي',
           primaryColor: AppTheme.primaryBlue,
@@ -187,7 +237,8 @@ class _HomeScreenState extends State<HomeScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
               children: [
                 _buildTopBar(),
                 const SizedBox(height: 14),
@@ -212,6 +263,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 14),
                 ..._buildGradeSubjects(),
                 const SizedBox(height: 22),
+                _buildRevisionCard(),
+                const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
@@ -262,7 +315,9 @@ class _HomeScreenState extends State<HomeScreen> {
       child: ListTile(
         leading: const Text('🎯', style: TextStyle(fontSize: 32)),
         title: Text(
-          _dailyDone ? 'أنهيت تحدي اليوم بنجاح!' : 'تحدي اليوم السريع (5 أسئلة)',
+          _dailyDone
+              ? 'أنهيت تحدي اليوم بنجاح!'
+              : 'تحدي اليوم السريع (5 أسئلة)',
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         subtitle: Text(
@@ -288,7 +343,8 @@ class _HomeScreenState extends State<HomeScreen> {
           'مراجعة الأخطاء ($_mistakeCount)',
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
-        subtitle: const Text('تدرّب على الكلمات والمفاهيم التي أخطأت فيها سابقاً'),
+        subtitle:
+            const Text('تدرّب على الكلمات والمفاهيم التي أخطأت فيها سابقاً'),
         trailing: OutlinedButton(
           onPressed: () async {
             final words =
@@ -486,7 +542,8 @@ class _HomeScreenState extends State<HomeScreen> {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            border: Border.all(color: primaryColor.withValues(alpha: 0.3), width: 2),
+            border: Border.all(
+                color: primaryColor.withValues(alpha: 0.3), width: 2),
           ),
           child: Row(
             children: [
@@ -513,7 +570,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
                         color: primaryColor.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
@@ -539,12 +597,16 @@ class _HomeScreenState extends State<HomeScreen> {
                     const SizedBox(height: 4),
                     Text(
                       subtitle,
-                      style: TextStyle(fontSize: 13, color: Colors.grey.shade600, height: 1.3),
+                      style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.grey.shade600,
+                          height: 1.3),
                     ),
                   ],
                 ),
               ),
-              Icon(Icons.arrow_forward_ios_rounded, color: primaryColor, size: 24),
+              Icon(Icons.arrow_forward_ios_rounded,
+                  color: primaryColor, size: 24),
             ],
           ),
         ),

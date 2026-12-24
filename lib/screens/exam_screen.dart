@@ -16,11 +16,15 @@ class ExamScreen extends StatefulWidget {
   /// Optional initial subject filter: 'all', 'Math', 'English', 'Arabic', or 'Science'
   final String initialSubject;
 
+  /// Optional initial exam type: 'monthly', 'midterm', or 'final'
+  final String initialExamType;
+
   const ExamScreen({
     super.key,
     required this.grade,
     required this.term,
     this.initialSubject = 'all',
+    this.initialExamType = 'monthly',
   });
 
   @override
@@ -48,6 +52,9 @@ class _ExamScreenState extends State<ExamScreen> {
     super.initState();
     _term = widget.term;
     _subject = widget.initialSubject;
+    if (ExamQuestion.examTypes.contains(widget.initialExamType)) {
+      _examType = widget.initialExamType;
+    }
     if (_subject == 'Science' && !_isGrade4) {
       _subject = 'all';
     }
@@ -124,7 +131,9 @@ class _ExamScreenState extends State<ExamScreen> {
       }
     }
 
-    if (_examType == 'midterm' || _examType == 'final' || _difficulty == 'hard') {
+    if (_examType == 'midterm' ||
+        _examType == 'final' ||
+        _difficulty == 'hard') {
       pool.sort((a, b) {
         int rank(String d) => switch (d) {
               'hard' => 0,
@@ -221,8 +230,10 @@ class _ExamScreenState extends State<ExamScreen> {
               children: [
                 SegmentedButton<String>(
                   segments: const [
-                    ButtonSegment(value: 'الترم الأول', label: Text('الترم الأول')),
-                    ButtonSegment(value: 'الترم الثاني', label: Text('الترم الثاني')),
+                    ButtonSegment(
+                        value: 'الترم الأول', label: Text('الترم الأول')),
+                    ButtonSegment(
+                        value: 'الترم الثاني', label: Text('الترم الثاني')),
                   ],
                   selected: {_term},
                   onSelectionChanged: (val) {
@@ -251,11 +262,14 @@ class _ExamScreenState extends State<ExamScreen> {
                 SegmentedButton<String>(
                   segments: [
                     const ButtonSegment(value: 'all', label: Text('الكل')),
-                    const ButtonSegment(value: 'Arabic', label: Text('عربي 📖')),
+                    const ButtonSegment(
+                        value: 'Arabic', label: Text('عربي 📖')),
                     const ButtonSegment(value: 'Math', label: Text('ماث ➕')),
-                    const ButtonSegment(value: 'English', label: Text('إنجليزي 🔤')),
+                    const ButtonSegment(
+                        value: 'English', label: Text('إنجليزي 🔤')),
                     if (_isGrade4)
-                      const ButtonSegment(value: 'Science', label: Text('ساينس 🔬')),
+                      const ButtonSegment(
+                          value: 'Science', label: Text('ساينس 🔬')),
                   ],
                   selected: {_subject},
                   onSelectionChanged: (val) {
@@ -345,7 +359,8 @@ class _ExamScreenState extends State<ExamScreen> {
                 padding: const EdgeInsets.all(18),
                 child: Text(
                   q.questionText,
-                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                      fontSize: 22, fontWeight: FontWeight.w600),
                 ),
               ),
             ),
@@ -372,7 +387,9 @@ class _ExamScreenState extends State<ExamScreen> {
         FilledButton(
           onPressed: _next,
           child: Text(
-            _currentIndex + 1 < _questions.length ? 'السؤال التالي' : 'إنهاء الاختبار',
+            _currentIndex + 1 < _questions.length
+                ? 'السؤال التالي'
+                : 'إنهاء الاختبار',
           ),
         ),
       ],
