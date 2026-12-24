@@ -150,7 +150,6 @@ class _HomeScreenState extends State<HomeScreen> {
             LevelSelectionScreen(language: 'ar', grade: _grade),
           ),
         ),
-        const SizedBox(height: 14),
         _buildSubjectCard(
           title: 'English (Connect 4)',
           subtitle: 'Primary 4 Curriculum\nVocabulary, Science & Spelling',
@@ -162,7 +161,6 @@ class _HomeScreenState extends State<HomeScreen> {
             LevelSelectionScreen(language: 'en', grade: _grade),
           ),
         ),
-        const SizedBox(height: 14),
         _buildSubjectCard(
           title: 'Math (Primary 4)',
           subtitle:
@@ -175,7 +173,6 @@ class _HomeScreenState extends State<HomeScreen> {
             LevelSelectionScreen(language: 'math', grade: _grade),
           ),
         ),
-        const SizedBox(height: 14),
         _buildSubjectCard(
           title: 'Science (Primary 4)',
           subtitle: 'العلوم - الصف الرابع\nالتكيف والمواطن والطاقة والحركة',
@@ -202,7 +199,6 @@ class _HomeScreenState extends State<HomeScreen> {
           LevelSelectionScreen(language: 'ar', grade: _grade),
         ),
       ),
-      const SizedBox(height: 14),
       _buildSubjectCard(
         title: 'English (Connect 1)',
         subtitle: 'Primary 1 Curriculum\nVocabulary & Spelling',
@@ -214,7 +210,6 @@ class _HomeScreenState extends State<HomeScreen> {
           LevelSelectionScreen(language: 'en', grade: _grade),
         ),
       ),
-      const SizedBox(height: 14),
       _buildSubjectCard(
         title: 'Math (Primary 1)',
         subtitle: 'الماث - الصف الأول الابتدائي\nالعد والجمع والطرح والأنماط',
@@ -232,79 +227,185 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: ListView(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
-              children: [
-                _buildTopBar(),
-                const SizedBox(height: 14),
-                _buildGradeSelector(),
-                const SizedBox(height: 16),
-                Mascot(message: _mascotMessage),
-                const SizedBox(height: 14),
-                _buildDailyChallengeCard(),
-                if (_mistakeCount > 0) ...[
-                  const SizedBox(height: 10),
-                  _buildMistakePracticeCard(),
-                ],
-                const SizedBox(height: 20),
-                Text(
-                  'اختر المادة الدراسية ($_grade): 📖',
-                  style: const TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.bold,
-                    color: AppTheme.textDark,
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFFF2F6FF), Color(0xFFFFF8E8)],
+          ),
+        ),
+        child: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final useDashboard =
+                  constraints.maxWidth >= 900 && constraints.maxHeight >= 680;
+
+              return Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1200),
+                  child: Padding(
+                    padding: EdgeInsets.all(
+                      constraints.maxWidth < 400 ? 12 : 18,
+                    ),
+                    child: useDashboard
+                        ? _buildWideDashboard()
+                        : _buildCompactDashboard(),
                   ),
                 ),
-                const SizedBox(height: 14),
-                ..._buildGradeSubjects(),
-                const SizedBox(height: 22),
-                _buildRevisionCard(),
-                const SizedBox(height: 12),
-                Row(
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCompactDashboard() {
+    final subjects = _buildGradeSubjects();
+    return ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        _buildTopBar(),
+        const SizedBox(height: 14),
+        _buildGradeSelector(),
+        const SizedBox(height: 16),
+        Mascot(message: _mascotMessage),
+        const SizedBox(height: 14),
+        _buildDailyChallengeCard(),
+        if (_mistakeCount > 0) ...[
+          const SizedBox(height: 10),
+          _buildMistakePracticeCard(),
+        ],
+        const SizedBox(height: 20),
+        Text(
+          'اختر المادة الدراسية ($_grade): 📖',
+          style: const TextStyle(
+            fontSize: 19,
+            fontWeight: FontWeight.bold,
+            color: AppTheme.textDark,
+          ),
+        ),
+        const SizedBox(height: 14),
+        for (int i = 0; i < subjects.length; i++) ...[
+          if (i > 0) const SizedBox(height: 14),
+          subjects[i],
+        ],
+        const SizedBox(height: 22),
+        _buildRevisionCard(),
+        const SizedBox(height: 12),
+        _buildQuickActions(),
+        const SizedBox(height: 16),
+      ],
+    );
+  }
+
+  Widget _buildWideDashboard() {
+    final subjects = _buildGradeSubjects();
+    return Column(
+      children: [
+        _buildTopBar(),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(child: _buildGradeSelector()),
+            const SizedBox(width: 16),
+            Expanded(child: Mascot(message: _mascotMessage, size: 54)),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Expanded(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                flex: 7,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: _buildQuickCard(
-                        emoji: '📝',
-                        label: 'الاختبارات',
-                        color: AppTheme.primaryBlue,
-                        onTap: () => _open(
-                          ExamScreen(grade: _grade, term: 'الترم الأول'),
-                        ),
+                    Text(
+                      'اختر المادة الدراسية ($_grade): 📖',
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppTheme.textDark,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(height: 12),
                     Expanded(
-                      child: _buildQuickCard(
-                        emoji: '🏅',
-                        label: 'جوائزي',
-                        color: AppTheme.purpleFun,
-                        onTap: () => _open(const BadgesScreen()),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _buildQuickCard(
-                        emoji: '👨‍👩‍👧',
-                        label: 'ولي الأمر',
-                        color: Colors.orange,
-                        onTap: () => _open(
-                          ProgressReportScreen(grade: _grade),
+                      child: GridView.builder(
+                        padding: EdgeInsets.zero,
+                        itemCount: subjects.length,
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                          childAspectRatio: 1.3,
                         ),
+                        itemBuilder: (_, index) => subjects[index],
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
-              ],
-            ),
+              ),
+              const SizedBox(width: 16),
+              SizedBox(
+                width: 330,
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildDailyChallengeCard(),
+                      if (_mistakeCount > 0) ...[
+                        const SizedBox(height: 10),
+                        _buildMistakePracticeCard(),
+                      ],
+                      const SizedBox(height: 12),
+                      _buildRevisionCard(),
+                      const SizedBox(height: 16),
+                      _buildQuickActions(),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-      ),
+      ],
+    );
+  }
+
+  Widget _buildQuickActions() {
+    return Row(
+      children: [
+        Expanded(
+          child: _buildQuickCard(
+            emoji: '📝',
+            label: 'الاختبارات',
+            color: AppTheme.primaryBlue,
+            onTap: () => _open(ExamScreen(grade: _grade, term: 'الترم الأول')),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: _buildQuickCard(
+            emoji: '🏅',
+            label: 'جوائزي',
+            color: AppTheme.purpleFun,
+            onTap: () => _open(const BadgesScreen()),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: _buildQuickCard(
+            emoji: '👨‍👩‍👧',
+            label: 'ولي الأمر',
+            color: Colors.orange,
+            onTap: () => _open(ProgressReportScreen(grade: _grade)),
+          ),
+        ),
+      ],
     );
   }
 
