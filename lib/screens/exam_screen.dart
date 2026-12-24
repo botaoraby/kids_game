@@ -525,18 +525,27 @@ class _ExamScreenState extends State<ExamScreen> {
       appBar: AppBar(
         title: Text(_isMistakeReview ? 'مراجعة الأخطاء 🔁' : 'المراجعات 🎮'),
       ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 620),
-            child: _isLoadingSession
-                ? const Center(child: CircularProgressIndicator())
-                : !_isStarted
-                    ? _buildSetup()
-                    : currentQuestion == null
-                        ? const Center(
-                            child: Text('لا توجد أسئلة متاحة حالياً.'))
-                        : _buildPlaying(currentQuestion),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFFF2F6FF), Color(0xFFFFF8E8)],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1100),
+              child: _isLoadingSession
+                  ? const Center(child: CircularProgressIndicator())
+                  : !_isStarted
+                      ? _buildSetup()
+                      : currentQuestion == null
+                          ? const Center(
+                              child: Text('لا توجد أسئلة متاحة حالياً.'))
+                          : _buildPlaying(currentQuestion),
+            ),
           ),
         ),
       ),
