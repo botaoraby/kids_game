@@ -169,6 +169,21 @@ class ProgressService {
     await prefs.setInt(key, (prefs.getInt(key) ?? 0) + 1);
   }
 
+  static Future<String?> loadExamSession(String sessionId) async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_k('exam_session_$sessionId'));
+  }
+
+  static Future<void> saveExamSession(String sessionId, String snapshot) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_k('exam_session_$sessionId'), snapshot);
+  }
+
+  static Future<void> clearExamSession(String sessionId) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_k('exam_session_$sessionId'));
+  }
+
   static Future<int> mistakeCount(String wordId) async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getInt(_k('miss_$wordId')) ?? 0;
