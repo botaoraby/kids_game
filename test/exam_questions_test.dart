@@ -24,6 +24,38 @@ void main() {
       }
     });
 
+    test('final revision has 50 questions per term for supported subjects', () {
+      for (final grade in [ExamQuestion.grade1Name, ExamQuestion.grade4Name]) {
+        for (final term in [ExamQuestion.term1Name, ExamQuestion.term2Name]) {
+          for (final subject in const ['Arabic', 'Math']) {
+            expect(
+              CurriculumData.getExams(
+                grade: grade,
+                term: term,
+                examType: 'final',
+                subject: subject,
+              ),
+              hasLength(greaterThanOrEqualTo(50)),
+              reason: '$grade / $term / $subject',
+            );
+          }
+        }
+      }
+
+      for (final term in [ExamQuestion.term1Name, ExamQuestion.term2Name]) {
+        expect(
+          CurriculumData.getExams(
+            grade: ExamQuestion.grade4Name,
+            term: term,
+            examType: 'final',
+            subject: 'Science',
+          ),
+          hasLength(greaterThanOrEqualTo(50)),
+          reason: '${ExamQuestion.grade4Name} / $term / Science',
+        );
+      }
+    });
+
     test('ids are unique', () {
       final ids = egyptGovernorateExams.map((q) => q.id).toList();
       expect(ids.toSet().length, ids.length);
@@ -40,7 +72,8 @@ void main() {
 
   group('parseExamFile', () {
     List<ExamQuestion> parse(String raw, List<String> errors) =>
-        CurriculumData.parseExamFile(raw, fileName: 'test.json', errors: errors);
+        CurriculumData.parseExamFile(raw,
+            fileName: 'test.json', errors: errors);
 
     test('fills in defaults and accepts 1/2 for grade and term', () {
       final errors = <String>[];

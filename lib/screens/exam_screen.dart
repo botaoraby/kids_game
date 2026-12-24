@@ -65,10 +65,12 @@ class _ExamScreenState extends State<ExamScreen> {
     final baseCount = switch (_examType) {
       'monthly' => 12,
       'midterm' => 18,
-      'final' => 24,
+      'final' => 50,
       _ => 12,
     };
-    return _difficulty == 'hard' ? baseCount + 6 : baseCount;
+    return _examType != 'final' && _difficulty == 'hard'
+        ? baseCount + 6
+        : baseCount;
   }
 
   void _loadQuestions() {
@@ -78,7 +80,7 @@ class _ExamScreenState extends State<ExamScreen> {
       examType: _examType,
       governorate: _governorate,
       subject: _subject,
-      difficulty: _difficulty,
+      difficulty: _examType == 'final' ? 'all' : _difficulty,
     );
 
     if (pool.length < 6) {
@@ -135,11 +137,15 @@ class _ExamScreenState extends State<ExamScreen> {
         _examType == 'final' ||
         _difficulty == 'hard') {
       pool.sort((a, b) {
-        int rank(String d) => switch (d) {
-              'hard' => 0,
-              'medium' => 1,
-              _ => 2,
-            };
+        int rank(String d) {
+          if (_difficulty != 'all' && d == _difficulty) return 0;
+          return switch (d) {
+            'hard' => 1,
+            'medium' => 2,
+            _ => 3,
+          };
+        }
+
         return rank(a.difficulty).compareTo(rank(b.difficulty));
       });
     } else {
@@ -295,6 +301,13 @@ class _ExamScreenState extends State<ExamScreen> {
                     });
                   },
                 ),
+                if (_examType == 'final') ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    'المراجعة النهائية تشمل كل المستويات، وتعرض المستوى المختار أولاً.',
+                    style: TextStyle(color: Colors.grey.shade700),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   value: _governorate,
