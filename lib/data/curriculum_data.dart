@@ -42,7 +42,13 @@ class ExamQuestion {
   static const String term1Name = 'الترم الأول';
   static const String term2Name = 'الترم الثاني';
 
-  static const List<String> subjects = ['Math', 'English', 'Arabic', 'Science'];
+  static const List<String> subjects = [
+    'Math',
+    'English',
+    'Arabic',
+    'Science',
+    'ICT',
+  ];
   static const List<String> examTypes = ['monthly', 'midterm', 'final'];
   static const List<String> difficulties = ['easy', 'medium', 'hard'];
 

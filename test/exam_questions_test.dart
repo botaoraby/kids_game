@@ -71,6 +71,16 @@ void main() {
           reason: '${ExamQuestion.grade4Name} / $term / Science',
         );
       }
+
+      expect(
+        CurriculumData.getExams(
+          grade: ExamQuestion.grade4Name,
+          term: ExamQuestion.term1Name,
+          examType: 'final',
+          subject: 'ICT',
+        ),
+        hasLength(50),
+      );
     });
 
     test('ids are unique', () {

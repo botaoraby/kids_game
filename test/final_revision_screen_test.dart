@@ -78,6 +78,7 @@ void main() {
     expect(find.text('الرياضيات'), findsOneWidget);
     expect(find.text('اللغة الإنجليزية'), findsOneWidget);
     expect(find.text('العلوم'), findsOneWidget);
+    expect(find.text('ICT'), findsOneWidget);
 
     await tester.tap(find.text('العلوم'));
     await tester.pumpAndSettle();
@@ -107,5 +108,17 @@ void main() {
     expect(find.text('صِل الوقت بالساعة المناسبة 🕒'), findsOneWidget);
     expect(find.byType(IllustratedClockFace), findsWidgets);
     expect(tester.takeException(), isNull);
+
+    tester
+        .state<ScrollableState>(find.byType(Scrollable).first)
+        .position
+        .jumpTo(0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(subjectPicker));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ICT'));
+    await tester.pumpAndSettle();
+    expect(find.text('امتحان ICT'), findsOneWidget);
+    expect(find.text('لا توجد أسئلة متاحة لهذه المادة حاليًا.'), findsNothing);
   });
 }

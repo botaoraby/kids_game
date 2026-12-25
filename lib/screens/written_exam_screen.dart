@@ -86,6 +86,7 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
         'English' => 'اللغة الإنجليزية',
         'Math' => 'الرياضيات',
         'Science' => 'العلوم',
+        'ICT' => 'ICT',
         _ => subject,
       };
 

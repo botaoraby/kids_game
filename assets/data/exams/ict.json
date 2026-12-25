@@ -1,0 +1,456 @@
+{
+  "_readme": "Original Grade 4 ICT revision questions for Term 1.",
+  "subject": "ICT",
+  "questions": [
+    {
+      "id": "ict_g4_t1_01",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which service uses signals from orbiting satellites to estimate where you are?",
+      "choices": ["GPS", "GPR", "A word processor", "A speaker"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_02",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "What technology can help survey objects hidden below the ground?",
+      "choices": ["GPS", "Ground-penetrating radar", "A webcam", "A printer"],
+      "correctIndex": 1
+    },
+    {
+      "id": "ict_g4_t1_03",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "A Rover C4 survey can record where a target is and how far down it lies. What is the second measurement?",
+      "choices": ["Its depth", "Its color", "The weather", "The time of day"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_04",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which instrument detects changes in the magnetic field that may indicate metal?",
+      "choices": ["Magnetometer", "Microphone", "Scanner", "Projector"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_05",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which group of devices sends information into a computer?",
+      "choices": ["Input devices", "Output devices", "Power cables", "Speakers only"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_06",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "To type a sentence and some numbers, which device is most useful?",
+      "choices": ["Keyboard", "Monitor", "Printer", "Speaker"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_07",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "You want to copy a drawing from a sheet of paper into a computer. Which device can do this?",
+      "choices": ["Scanner", "Mouse", "Speaker", "Projector"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_08",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which device can capture a picture of a person in front of a computer?",
+      "choices": ["Webcam", "Keyboard", "Printer", "Headphones"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_09",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which input device records your voice?",
+      "choices": ["Microphone", "Speaker", "Monitor", "Mouse"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_10",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which part lets you hear sounds produced by a computer?",
+      "choices": ["Speaker", "Scanner", "Keyboard", "Webcam"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_11",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Why can a touchscreen be described as both an input and an output device?",
+      "choices": ["It displays pictures and responds to touches", "It only prints pages", "It stores paper files", "It produces electricity"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_12",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which computer component carries out instructions and processes data?",
+      "choices": ["CPU", "Mouse pad", "Printer tray", "Power button"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_13",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "What kind of software manages a computer's basic operations and lets apps run?",
+      "choices": ["Operating system", "Poster", "Web camera", "Spreadsheet chart"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_14",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which application is designed mainly for writing and formatting a school report?",
+      "choices": ["Word processor", "Map app", "Calculator only", "Media player"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_15",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which kind of program is especially useful for organizing numbers and making charts?",
+      "choices": ["Spreadsheet", "Drawing pad", "Web browser", "Voice recorder"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_16",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which application would you choose to present a lesson using slides?",
+      "choices": ["Presentation software", "File manager", "Antivirus", "Search filter"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_17",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "After saving a file from a website to your own device, what have you done?",
+      "choices": ["Downloaded it", "Tagged it", "Printed it", "Deleted it"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_18",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Where would you usually look first for a file that has just been downloaded?",
+      "choices": ["Downloads folder", "Recycle bin", "Contacts", "Desktop wallpaper"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_19",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "A computer gives an unexpected result. Which action is a sensible first check?",
+      "choices": ["Check whether the information entered was accurate", "Remove every file", "Turn off the monitor forever", "Share the result without checking"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_20",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which order is most useful when investigating a science question with data?",
+      "choices": ["Collect data, examine it, then show it in a graph", "Draw a graph, erase data, then collect it", "Share results, then decide what to measure", "Delete data before reviewing it"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_21",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which activity can provide first-hand information for a class investigation?",
+      "choices": ["A carefully planned experiment", "An unrelated entertainment clip", "An anonymous rumor", "An advertisement"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_22",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "When many results are collected, what can help reveal a repeated change or pattern?",
+      "choices": ["Looking for a trend", "Changing the results", "Removing the dates", "Guessing without reading"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_23",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which chart is a clear choice for comparing the populations of two towns?",
+      "choices": ["Bar graph", "Password list", "Text message", "Folder map"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_24",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "A class records the temperature each day for a month. Which graph can make changes over time easy to see?",
+      "choices": ["Line graph", "File icon", "Keyboard layout", "Photo collage"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_25",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "What should you check before using facts found online in a school project?",
+      "choices": ["Whether the source is trustworthy", "Whether the page has many bright colors", "Whether the title is long", "Whether the site has games"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_26",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which set contains devices that can connect people to online services?",
+      "choices": ["Computer, tablet, and smartphone", "Printer, paper, and pencil", "Desk, chair, and book", "Speaker, lamp, and ruler"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_27",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which tool lets two friends exchange short messages over the Internet?",
+      "choices": ["Instant messaging", "A paper scanner", "A desktop wallpaper", "A spreadsheet formula"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_28",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "A person you do not know sends a social-media connection request. What is the safest choice?",
+      "choices": ["Ask a trusted adult to help verify who it is", "Share your home address", "Accept immediately and send a password", "Open every link they send"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_29",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "A message pretends to come from a familiar service and asks for your secret sign-in details. What is this likely to be?",
+      "choices": ["A phishing attempt", "A safe school notice", "A graph", "A device update"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_30",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which item should stay private rather than being posted publicly?",
+      "choices": ["Your password", "A public weather report", "A book title", "A school subject name"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_31",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "What is a good way to limit who can see your social-media posts?",
+      "choices": ["Review and adjust privacy settings", "Publish every post to everyone", "Use the same password everywhere", "Accept all requests"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_32",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "An unfamiliar link appears in a message. What should you do?",
+      "choices": ["Avoid opening it and check with a trusted adult", "Click it several times", "Forward it to classmates", "Enter your account details"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_33",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "What is the safest place to get a program or file?",
+      "choices": ["A known, trusted website with an adult's guidance", "A random pop-up", "An unknown sender's message", "A link in an unexpected prize notice"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_34",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Some harmful programs can damage files or collect information. What are such programs commonly called?",
+      "choices": ["Malware", "Charts", "Browsers", "Presentations"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_35",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "A website opens and shows content that makes you uncomfortable. What is the best response?",
+      "choices": ["Close it and tell a trusted adult", "Keep exploring it", "Send it to friends", "Save the page for later"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_36",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "A friend shares a frightening image with you online. What should you do?",
+      "choices": ["Tell a parent or another trusted adult", "Post it publicly", "Copy it to more devices", "Send it to other children"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_37",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Before identifying a classmate in a post, what is respectful to do?",
+      "choices": ["Get their permission first", "Use their account without asking", "Share their private details", "Tag them in every picture"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_38",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "You use information from a book in a presentation. What should you include?",
+      "choices": ["The source of the information", "A classmate's password", "An unrelated picture", "A made-up author"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_39",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Using a screen for a very long time without breaks may lead to what?",
+      "choices": ["Eye strain or a headache", "Better eyesight", "A stronger battery", "More storage space"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_40",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which habit helps balance screen use with other daily activities?",
+      "choices": ["Take regular breaks and make time for offline activities", "Use a screen throughout every meal", "Skip sleep to finish a game", "Keep every device on all night"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_41",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which search option is designed to give children a more suitable browsing experience?",
+      "choices": ["A child-safe search service", "An unknown link directory", "A public chat room", "An adult-only search page"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_42",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "What can a content filter help a family do?",
+      "choices": ["Reduce the chance of viewing unsuitable material", "Make passwords public", "Improve a computer's speakers", "Print web pages automatically"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_43",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Repeatedly sending hurtful messages to someone online is an example of what?",
+      "choices": ["Cyberbullying", "Data analysis", "Downloading", "Video conferencing"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_44",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Someone creates an account using another person's name and photograph. What risk does this show?",
+      "choices": ["Identity theft", "Screen magnification", "A line graph", "A computer restart"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_45",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which password is the strongest choice?",
+      "choices": ["A long mix of letters, numbers, and symbols", "Your first name", "Your birthday written as digits", "The word password"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_46",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "If one account's password is discovered, what can reduce the risk to your other accounts?",
+      "choices": ["Use a different password for each account", "Reuse that password everywhere", "Write it in a public post", "Remove all account security"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_47",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "What tool can help store several account passwords securely?",
+      "choices": ["Password manager", "Photo editor", "Search engine", "Presentation theme"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_48",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "What should you do when you finish using a shared computer account?",
+      "choices": ["Sign out", "Leave it open", "Save your password in a public note", "Turn off privacy settings"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_49",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "In many search engines, which symbol placed before a word can require that word to appear?",
+      "choices": ["Plus sign (+)", "Minus sign (-)", "Question mark (?)", "Full stop (.)"],
+      "correctIndex": 0
+    },
+    {
+      "id": "ict_g4_t1_50",
+      "grade": 4,
+      "term": 1,
+      "examType": "final",
+      "question": "Which feature can make a slide presentation clearer and more engaging?",
+      "choices": ["Relevant pictures, readable text, and suitable media", "Tiny text on every slide", "Unrelated sounds on each page", "A slide with no title or structure"],
+      "correctIndex": 0
+    }
+  ]
+}

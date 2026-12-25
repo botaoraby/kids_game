@@ -620,6 +620,7 @@ class _ExamScreenState extends State<ExamScreen> {
               _subjectChoice('Math', 'ماث ➕'),
               _subjectChoice('English', 'إنجليزي 🔤'),
               if (_isGrade4) _subjectChoice('Science', 'علوم 🔬'),
+              if (_isGrade4) _subjectChoice('ICT', 'ICT 💻'),
             ],
           ),
         ),

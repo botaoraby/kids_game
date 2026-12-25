@@ -29,7 +29,7 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
   }
 
   List<String> get _subjects => _grade == kGrade4
-      ? const ['Arabic', 'English', 'Math', 'Science']
+      ? const ['Arabic', 'English', 'Math', 'Science', 'ICT']
       : const ['Arabic', 'English', 'Math'];
 
   int _questionCount(String subject) {
@@ -46,6 +46,7 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
         'English' => 'اللغة الإنجليزية',
         'Math' => 'الرياضيات',
         'Science' => 'العلوم',
+        'ICT' => 'ICT',
         _ => subject,
       };
 
@@ -54,6 +55,7 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
         'English' => '🔤',
         'Math' => '🧮',
         'Science' => '🔬',
+        'ICT' => '💻',
         _ => '⭐',
       };
 
@@ -104,8 +106,6 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final subjects = _subjects;
-                    final firstRow = subjects.take(2).toList();
-                    final secondRow = subjects.skip(2).toList();
 
                     Widget subjectCard(String subject) => _RevisionSubjectCard(
                           emoji: _subjectEmoji(subject),
@@ -125,15 +125,6 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                               ),
                             );
                           },
-                        );
-
-                    Widget subjectRow(List<String> rowSubjects) => Row(
-                          children: [
-                            for (int i = 0; i < rowSubjects.length; i++) ...[
-                              if (i > 0) const SizedBox(width: 12),
-                              Expanded(child: subjectCard(rowSubjects[i])),
-                            ],
-                          ],
                         );
 
                     return Column(
@@ -212,14 +203,19 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                         ),
                         const SizedBox(height: 8),
                         Expanded(
-                          child: Column(
-                            children: [
-                              Expanded(child: subjectRow(firstRow)),
-                              if (secondRow.isNotEmpty) ...[
-                                const SizedBox(height: 12),
-                                Expanded(child: subjectRow(secondRow)),
-                              ],
-                            ],
+                          child: GridView.builder(
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount:
+                                  constraints.maxWidth < 520 ? 2 : 3,
+                              mainAxisSpacing: 12,
+                              crossAxisSpacing: 12,
+                              mainAxisExtent:
+                                  constraints.maxWidth < 520 ? 88 : 96,
+                            ),
+                            itemCount: subjects.length,
+                            itemBuilder: (_, index) =>
+                                subjectCard(subjects[index]),
                           ),
                         ),
                       ],
