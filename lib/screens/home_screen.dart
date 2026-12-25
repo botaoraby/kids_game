@@ -12,6 +12,7 @@ import 'final_revision_screen.dart';
 import 'level_selection_screen.dart';
 import 'progress_report_screen.dart';
 import 'settings_screen.dart';
+import 'written_exam_screen.dart';
 
 const String kGrade1 = 'الصف الأول الابتدائي';
 const String kGrade4 = 'الصف الرابع الابتدائي';
@@ -116,6 +117,54 @@ class _HomeScreenState extends State<HomeScreen> {
                     SizedBox(height: 4),
                     Text(
                       'تحدّي ممتع لكل المواد والصفوف',
+                      style: TextStyle(color: Colors.white70),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildWrittenExamCard() {
+    return Card(
+      elevation: 4,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: InkWell(
+        onTap: () => _open(
+          WrittenExamScreen(grade: _grade, term: 'الترم الأول'),
+        ),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFF18A999), Color(0xFF43C6AC)],
+            ),
+          ),
+          child: const Row(
+            children: [
+              Icon(Icons.edit_note_rounded, color: Colors.white, size: 38),
+              SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'الامتحانات الكتابية',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 19,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 4),
+                    Text(
+                      'اكتب إجاباتك ووصل الصور',
                       style: TextStyle(color: Colors.white70),
                     ),
                   ],
@@ -294,6 +343,8 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 22),
         _buildRevisionCard(),
         const SizedBox(height: 12),
+        _buildWrittenExamCard(),
+        const SizedBox(height: 12),
         _buildQuickActions(),
         const SizedBox(height: 16),
       ],
@@ -363,6 +414,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                       const SizedBox(height: 12),
                       _buildRevisionCard(),
+                      const SizedBox(height: 10),
+                      _buildWrittenExamCard(),
                       const SizedBox(height: 16),
                       _buildQuickActions(),
                     ],

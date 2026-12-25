@@ -25,7 +25,8 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
   final _dateController = TextEditingController();
   final _classController = TextEditingController();
   final List<TextEditingController> _answerControllers = [];
-  late final List<String> _availableSubjects;
+  late String _term;
+  List<String> _availableSubjects = [];
   late String _subject;
   List<ExamQuestion> _questions = [];
   List<_MatchingItem> _matchItems = [];
@@ -37,26 +38,31 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
   @override
   void initState() {
     super.initState();
-    _availableSubjects = ExamQuestion.subjects.where((subject) {
-      return CurriculumData.getExams(
-            grade: widget.grade,
-            term: widget.term,
-            examType: 'final',
-            subject: subject,
-          ).isNotEmpty ||
-          CurriculumData.getExams(
-            grade: widget.grade,
-            term: widget.term,
-            examType: 'monthly',
-            subject: subject,
-          ).isNotEmpty;
-    }).toList();
+    _term = widget.term;
+    _availableSubjects = _subjectsForTerm(_term);
     _subject = _availableSubjects.contains('Arabic')
         ? 'Arabic'
         : _availableSubjects.isNotEmpty
             ? _availableSubjects.first
             : 'Arabic';
     _loadSubjectContent();
+  }
+
+  List<String> _subjectsForTerm(String term) {
+    return ExamQuestion.subjects.where((subject) {
+      return CurriculumData.getExams(
+            grade: widget.grade,
+            term: term,
+            examType: 'final',
+            subject: subject,
+          ).isNotEmpty ||
+          CurriculumData.getExams(
+            grade: widget.grade,
+            term: term,
+            examType: 'monthly',
+            subject: subject,
+          ).isNotEmpty;
+    }).toList();
   }
 
   @override
@@ -99,14 +105,14 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
     _disposeAnswerControllers();
     var pool = CurriculumData.getExams(
       grade: widget.grade,
-      term: widget.term,
+      term: _term,
       examType: 'final',
       subject: _subject,
     );
     if (pool.isEmpty) {
       pool = CurriculumData.getExams(
         grade: widget.grade,
-        term: widget.term,
+        term: _term,
         examType: 'monthly',
         subject: _subject,
       );
@@ -142,7 +148,7 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
     } else {
       final candidates = CurriculumData.getWordsByUnit(
         _subject,
-        widget.term,
+        _term,
         grade: widget.grade,
       );
       final seenWords = <String>{};
@@ -164,7 +170,7 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
 
   List<_ClockTime> _clockTimes() {
     if (widget.grade == ExamQuestion.grade1Name) {
-      return widget.term == ExamQuestion.term1Name
+      return _term == ExamQuestion.term1Name
           ? const [
               _ClockTime(3, 0),
               _ClockTime(6, 0),
@@ -178,7 +184,7 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
               _ClockTime(10, 30),
             ];
     }
-    return widget.term == ExamQuestion.term1Name
+    return _term == ExamQuestion.term1Name
         ? const [
             _ClockTime(2, 15),
             _ClockTime(4, 30),
@@ -199,6 +205,21 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
   void _changeSubject(String subject) {
     setState(() {
       _subject = subject;
+      _loadSubjectContent();
+    });
+  }
+
+  void _changeTerm(String term) {
+    setState(() {
+      _term = term;
+      _availableSubjects = _subjectsForTerm(term);
+      if (!_availableSubjects.contains(_subject)) {
+        _subject = _availableSubjects.contains('Arabic')
+            ? 'Arabic'
+            : _availableSubjects.isNotEmpty
+                ? _availableSubjects.first
+                : 'Arabic';
+      }
       _loadSubjectContent();
     });
   }
@@ -276,12 +297,37 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${widget.term} • ${widget.grade}',
+                          '$_term • ${widget.grade}',
                           textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 14),
+                        DropdownButtonFormField<String>(
+                          key: const ValueKey('written-exam-term'),
+                          value: _term,
+                          decoration: const InputDecoration(
+                            labelText: 'الترم',
+                            border: OutlineInputBorder(),
+                          ),
+                          items: const [
+                            DropdownMenuItem(
+                              value: ExamQuestion.term1Name,
+                              child: Text('الترم الأول'),
+                            ),
+                            DropdownMenuItem(
+                              value: ExamQuestion.term2Name,
+                              child: Text('الترم الثاني'),
+                            ),
+                          ],
+                          onChanged: (value) {
+                            if (value != null && value != _term) {
+                              _changeTerm(value);
+                            }
+                          },
                         ),
                         if (_availableSubjects.length > 1) ...[
                           const SizedBox(height: 14),
                           DropdownButtonFormField<String>(
+                            key: const ValueKey('written-exam-subject'),
                             value: _subject,
                             decoration: const InputDecoration(
                               labelText: 'المادة',

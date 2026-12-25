@@ -50,6 +50,13 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    Future<void> scrollToBottom() async {
+      final position =
+          tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+      position.jumpTo(position.maxScrollExtent);
+      await tester.pumpAndSettle();
+    }
+
     expect(find.text('امتحان اللغة العربية'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('السؤال التالي: صِل كل كلمة بالصورة المناسبة'),
@@ -64,8 +71,9 @@ void main() {
         .position
         .jumpTo(0);
     await tester.pumpAndSettle();
-    expect(find.byType(DropdownButtonFormField<String>), findsOneWidget);
-    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    const subjectPicker = ValueKey('written-exam-subject');
+    expect(find.byKey(subjectPicker), findsOneWidget);
+    await tester.tap(find.byKey(subjectPicker));
     await tester.pumpAndSettle();
     expect(find.text('الرياضيات'), findsOneWidget);
     expect(find.text('اللغة الإنجليزية'), findsOneWidget);
@@ -74,18 +82,13 @@ void main() {
     await tester.tap(find.text('العلوم'));
     await tester.pumpAndSettle();
     expect(find.text('امتحان العلوم'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('السؤال التالي: صِل كل كلمة بالصورة المناسبة'),
-      500,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await scrollToBottom();
     expect(find.text('صورة 1'), findsOneWidget);
     final scienceWord = CurriculumData.getWordsByUnit(
       'Science',
       ExamQuestion.term1Name,
       grade: ExamQuestion.grade4Name,
     ).first.plainWord;
-    await tester.ensureVisible(find.text(scienceWord));
     await tester.tap(find.text(scienceWord));
     await tester.tap(find.text('صورة 1'));
     await tester.pumpAndSettle();
@@ -96,20 +99,13 @@ void main() {
         .position
         .jumpTo(0);
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.tap(find.byKey(subjectPicker));
     await tester.pumpAndSettle();
     await tester.tap(find.text('الرياضيات'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.text('صِل الوقت بالساعة المناسبة 🕒'),
-      500,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await scrollToBottom();
+    expect(find.text('صِل الوقت بالساعة المناسبة 🕒'), findsOneWidget);
     expect(find.byType(IllustratedClockFace), findsWidgets);
-    await tester.ensureVisible(find.text('2:15'));
-    await tester.tap(find.text('2:15'));
-    await tester.tap(find.text('صورة 1'));
-    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
 }

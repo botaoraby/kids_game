@@ -33,4 +33,30 @@ void main() {
       expect(tester.takeException(), isNull, reason: 'Viewport $size');
     }
   });
+
+  testWidgets('home page opens the written exam directly', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'user_grade_test-child': kGrade1,
+    });
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.pumpWidget(
+      const MaterialApp(home: HomeScreen(username: 'test-child')),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    await tester.scrollUntilVisible(
+      find.text('الامتحانات الكتابية'),
+      500,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('الامتحانات الكتابية'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('امتحان اللغة العربية'), findsOneWidget);
+    expect(find.byKey(const ValueKey('written-exam-term')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
