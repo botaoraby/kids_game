@@ -4,6 +4,7 @@ import '../data/curriculum_data.dart';
 import '../theme/app_theme.dart';
 import 'exam_screen.dart';
 import 'home_screen.dart';
+import 'science_booklet_exam_screen.dart';
 import 'written_exam_screen.dart';
 
 class FinalRevisionScreen extends StatefulWidget {
@@ -107,25 +108,37 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                   builder: (context, constraints) {
                     final subjects = _subjects;
 
-                    Widget subjectCard(String subject) => _RevisionSubjectCard(
-                          emoji: _subjectEmoji(subject),
-                          title: _subjectTitle(subject),
-                          questionCount: _questionCount(subject),
-                          color: _subjectColor(subject),
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => ExamScreen(
-                                  grade: _grade,
-                                  term: _term,
-                                  initialSubject: subject,
-                                  initialExamType: 'final',
-                                ),
-                              ),
-                            );
-                          },
-                        );
+                    Widget subjectCard(String subject) {
+                      final isScienceBooklet = subject == 'Science' &&
+                          _grade == kGrade4 &&
+                          _term == ExamQuestion.term1Name;
+                      final questionCount = _questionCount(subject);
+                      return _RevisionSubjectCard(
+                        emoji: _subjectEmoji(subject),
+                        title: _subjectTitle(subject),
+                        subtitle: isScienceBooklet
+                            ? 'امتحان الملزمة • 37 صفحة'
+                            : questionCount > 0
+                                ? '$questionCount سؤال مراجعة'
+                                : 'تدريب شامل من بنك الأسئلة',
+                        color: _subjectColor(subject),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => isScienceBooklet
+                                  ? const ScienceBookletExamScreen()
+                                  : ExamScreen(
+                                      grade: _grade,
+                                      term: _term,
+                                      initialSubject: subject,
+                                      initialExamType: 'final',
+                                    ),
+                            ),
+                          );
+                        },
+                      );
+                    }
 
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -266,14 +279,14 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
 class _RevisionSubjectCard extends StatelessWidget {
   final String emoji;
   final String title;
-  final int questionCount;
+  final String subtitle;
   final Color color;
   final VoidCallback onTap;
 
   const _RevisionSubjectCard({
     required this.emoji,
     required this.title,
-    required this.questionCount,
+    required this.subtitle,
     required this.color,
     required this.onTap,
   });
@@ -317,9 +330,7 @@ class _RevisionSubjectCard extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            questionCount > 0
-                                ? '$questionCount سؤال'
-                                : 'تدريب شامل',
+                            subtitle,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -372,9 +383,7 @@ class _RevisionSubjectCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  questionCount > 0
-                      ? '$questionCount سؤال مراجعة'
-                      : 'تدريب شامل من بنك الأسئلة',
+                  subtitle,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,

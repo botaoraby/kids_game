@@ -26,5 +26,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - assets/images/science_booklet/
     - assets/audio/
     - assets/data/exams/

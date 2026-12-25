@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kids_grade1_flutter_game/data/curriculum_data.dart';
 import 'package:kids_grade1_flutter_game/screens/final_revision_screen.dart';
+import 'package:kids_grade1_flutter_game/screens/science_booklet_exam_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/written_exam_screen.dart';
 import 'package:kids_grade1_flutter_game/widgets/illustrated_picture.dart';
 
@@ -34,6 +35,58 @@ void main() {
 
       expect(tester.takeException(), isNull, reason: 'Viewport $size');
     }
+  });
+
+  testWidgets('Science final revision opens the original booklet and key',
+      (tester) async {
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: FinalRevisionScreen(
+          initialGrade: ExamQuestion.grade4Name,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('امتحان الملزمة • 37 صفحة'), findsOneWidget);
+    await tester.tap(find.text('العلوم'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ScienceBookletExamScreen), findsOneWidget);
+    expect(find.text('1 / 25'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('science-booklet-page-01')),
+      findsOneWidget,
+    );
+    await tester.tap(
+      find.byKey(const ValueKey('science-booklet-next-page')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('2 / 25'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('science-booklet-page-02')),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byTooltip('تكبير الصفحة'));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('science-booklet-zoom-2')),
+      findsOneWidget,
+    );
+    await tester.tap(find.byTooltip('إغلاق'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('نموذج الإجابة'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 12'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('science-booklet-page-26')),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('written exam supports grade four subjects and picture matching',
