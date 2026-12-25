@@ -102,6 +102,31 @@ void main() {
         expect(q.choices.toSet().length, q.choices.length, reason: q.id);
       }
     });
+
+    test(
+        'math finals include pictured clock questions for every grade and term',
+        () {
+      for (final grade in [ExamQuestion.grade1Name, ExamQuestion.grade4Name]) {
+        for (final term in [ExamQuestion.term1Name, ExamQuestion.term2Name]) {
+          final clocks = CurriculumData.getExams(
+            grade: grade,
+            term: term,
+            examType: 'final',
+            subject: 'Math',
+          ).where((question) => question.clockHour != null);
+          expect(clocks, hasLength(4), reason: '$grade / $term');
+          for (final question in clocks) {
+            expect(question.clockMinute, inInclusiveRange(0, 59),
+                reason: question.id);
+            expect(
+              question.choices[question.correctIndex],
+              '${question.clockHour}:${question.clockMinute!.toString().padLeft(2, '0')}',
+              reason: question.id,
+            );
+          }
+        }
+      }
+    });
   });
 
   group('parseExamFile', () {
@@ -127,6 +152,30 @@ void main() {
       expect(q.governorate, 'الكل');
       expect(q.correctIndex, 0);
       expect(q.id, 'math_1');
+      expect(q.clockHour, isNull);
+    });
+
+    test('parses valid clock artwork and rejects incomplete clock data', () {
+      final errors = <String>[];
+      final valid = parse(
+        '{"subject":"Math","questions":'
+        '[{"grade":1,"term":1,"question":"What time?","choices":["3:00","4:00"],'
+        '"clockHour":3,"clockMinute":0}]}',
+        errors,
+      );
+      expect(errors, isEmpty);
+      expect(valid.single.clockHour, 3);
+      expect(valid.single.clockMinute, 0);
+
+      final invalid = parse(
+        '{"subject":"Math","questions":'
+        '[{"grade":1,"term":1,"question":"What time?","choices":["3:00","4:00"],'
+        '"clockHour":3}]}',
+        errors,
+      );
+      expect(invalid, isEmpty);
+      expect(errors, hasLength(1));
+      expect(errors.single, contains('clockHour'));
     });
 
     test('skips bad questions, reports them, and keeps the good ones', () {

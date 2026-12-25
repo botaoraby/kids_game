@@ -12,11 +12,14 @@ class ExamQuestion {
   final String examType; // 'monthly' | 'midterm' | 'final' | 'any'
   final String subject; // 'English' | 'Arabic' | 'Math' | 'Science'
   final String difficulty; // 'easy' | 'medium' | 'hard'
-  final String governorate; // a governorate name, or 'الكل' for every governorate
+  final String
+      governorate; // a governorate name, or 'الكل' for every governorate
   final String questionText;
   final List<String> choices;
   final int correctIndex;
   final String explanation;
+  final int? clockHour;
+  final int? clockMinute;
 
   const ExamQuestion({
     required this.id,
@@ -30,6 +33,8 @@ class ExamQuestion {
     required this.choices,
     required this.correctIndex,
     required this.explanation,
+    this.clockHour,
+    this.clockMinute,
   });
 
   static const String grade1Name = 'الصف الأول الابتدائي';
@@ -58,7 +63,8 @@ class ExamQuestion {
 
     final rawChoices = json['choices'];
     if (rawChoices is! List || rawChoices.length < 2) {
-      throw const FormatException('"choices" must be a list of at least 2 answers');
+      throw const FormatException(
+          '"choices" must be a list of at least 2 answers');
     }
     final choices = [for (final c in rawChoices) c.toString().trim()];
     if (choices.any((c) => c.isEmpty)) {
@@ -91,6 +97,25 @@ class ExamQuestion {
       );
     }
 
+    final rawClockHour = json['clockHour'];
+    final rawClockMinute = json['clockMinute'];
+    int? clockHour;
+    int? clockMinute;
+    if (rawClockHour != null || rawClockMinute != null) {
+      if (rawClockHour is! int ||
+          rawClockHour < 1 ||
+          rawClockHour > 12 ||
+          rawClockMinute is! int ||
+          rawClockMinute < 0 ||
+          rawClockMinute > 59) {
+        throw const FormatException(
+          '"clockHour" must be 1-12 and "clockMinute" must be 0-59',
+        );
+      }
+      clockHour = rawClockHour;
+      clockMinute = rawClockMinute;
+    }
+
     return ExamQuestion(
       id: _text(json['id'], fallbackId),
       grade: _parseGrade(json['grade']),
@@ -103,6 +128,8 @@ class ExamQuestion {
       choices: choices,
       correctIndex: correctIndex,
       explanation: _text(json['explanation']),
+      clockHour: clockHour,
+      clockMinute: clockMinute,
     );
   }
 
@@ -1106,7 +1133,8 @@ class CurriculumData {
       return out;
     }
     if (decoded is! Map<String, dynamic>) {
-      errors?.add('$fileName: must be an object with "subject" and "questions"');
+      errors
+          ?.add('$fileName: must be an object with "subject" and "questions"');
       return out;
     }
 

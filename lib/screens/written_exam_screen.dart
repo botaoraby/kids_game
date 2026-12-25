@@ -4,6 +4,7 @@ import '../data/curriculum_data.dart';
 import '../models/word_item.dart';
 import '../theme/app_theme.dart';
 import '../utils/lang.dart';
+import '../widgets/illustrated_picture.dart';
 
 class WrittenExamScreen extends StatefulWidget {
   final String grade;
@@ -27,9 +28,10 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
   late final List<String> _availableSubjects;
   late String _subject;
   List<ExamQuestion> _questions = [];
-  List<WordItem> _matchWords = [];
-  List<WordItem> _pictureChoices = [];
+  List<_MatchingItem> _matchItems = [];
+  List<_MatchingItem> _pictureChoices = [];
   final Map<String, int?> _matchAnswers = {};
+  String? _selectedMatchId;
   int? _score;
 
   @override
@@ -82,7 +84,11 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
       };
 
   String _normalize(String value) {
-    return value
+    final westernDigits = value.replaceAllMapped(
+      RegExp('[٠-٩]'),
+      (match) => '${'٠١٢٣٤٥٦٧٨٩'.indexOf(match.group(0)!)}',
+    );
+    return westernDigits
         .replaceAll(RegExp(r'[ًٌٍَُِّْـ]'), '')
         .replaceAll(RegExp(r'\s+'), '')
         .trim()
@@ -106,29 +112,89 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
       );
     }
     pool.shuffle();
-    _questions = pool.take(15).toList();
+    if (_subject == 'Math') {
+      final clockQuestions = pool.where((q) => q.clockHour != null).toList()
+        ..shuffle();
+      final regularQuestions = pool.where((q) => q.clockHour == null).toList()
+        ..shuffle();
+      _questions = [
+        ...clockQuestions.take(3),
+        ...regularQuestions.take(12),
+      ]..shuffle();
+    } else {
+      _questions = pool.take(15).toList();
+    }
     _answerControllers.addAll(
       List.generate(_questions.length, (_) => TextEditingController()),
     );
 
-    final candidates = CurriculumData.getWordsByUnit(
-      _subject,
-      widget.term,
-      grade: widget.grade,
-    );
-    final seenWords = <String>{};
-    _matchWords = candidates
-        .where((word) =>
-            word.plainWord.trim().isNotEmpty &&
-            word.emoji.trim().isNotEmpty &&
-            seenWords.add(_normalize(word.plainWord)))
-        .take(5)
-        .toList()
-      ..shuffle();
-    _pictureChoices = [..._matchWords]..shuffle();
+    if (_subject == 'Math') {
+      _matchItems = _clockTimes()
+          .map(
+            (time) => _MatchingItem.clock(
+              id: 'clock_${time.hour}_${time.minute}',
+              label: _formatTime(time.hour, time.minute),
+              hour: time.hour,
+              minute: time.minute,
+            ),
+          )
+          .toList();
+    } else {
+      final candidates = CurriculumData.getWordsByUnit(
+        _subject,
+        widget.term,
+        grade: widget.grade,
+      );
+      final seenWords = <String>{};
+      _matchItems = candidates
+          .where((word) =>
+              word.plainWord.trim().isNotEmpty &&
+              word.emoji.trim().isNotEmpty &&
+              seenWords.add(_normalize(word.plainWord)))
+          .take(5)
+          .map(_MatchingItem.fromWord)
+          .toList();
+    }
+    _matchItems.shuffle();
+    _pictureChoices = [..._matchItems]..shuffle();
     _matchAnswers.clear();
+    _selectedMatchId = null;
     _score = null;
   }
+
+  List<_ClockTime> _clockTimes() {
+    if (widget.grade == ExamQuestion.grade1Name) {
+      return widget.term == ExamQuestion.term1Name
+          ? const [
+              _ClockTime(3, 0),
+              _ClockTime(6, 0),
+              _ClockTime(9, 0),
+              _ClockTime(12, 0),
+            ]
+          : const [
+              _ClockTime(1, 30),
+              _ClockTime(4, 30),
+              _ClockTime(7, 30),
+              _ClockTime(10, 30),
+            ];
+    }
+    return widget.term == ExamQuestion.term1Name
+        ? const [
+            _ClockTime(2, 15),
+            _ClockTime(4, 30),
+            _ClockTime(7, 45),
+            _ClockTime(10, 0),
+          ]
+        : const [
+            _ClockTime(1, 10),
+            _ClockTime(5, 25),
+            _ClockTime(8, 40),
+            _ClockTime(11, 55),
+          ];
+  }
+
+  String _formatTime(int hour, int minute) =>
+      '$hour:${minute.toString().padLeft(2, '0')}';
 
   void _changeSubject(String subject) {
     setState(() {
@@ -145,9 +211,9 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
         score++;
       }
     }
-    for (final word in _matchWords) {
-      final selected = _matchAnswers[word.id];
-      if (selected != null && _pictureChoices[selected].id == word.id) {
+    for (final item in _matchItems) {
+      final selected = _matchAnswers[item.id];
+      if (selected != null && _pictureChoices[selected].id == item.id) {
         score++;
       }
     }
@@ -161,13 +227,14 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
         controller.clear();
       }
       _matchAnswers.clear();
+      _selectedMatchId = null;
       _nameController.clear();
       _dateController.clear();
       _classController.clear();
     });
   }
 
-  int get _totalQuestions => _questions.length + _matchWords.length;
+  int get _totalQuestions => _questions.length + _matchItems.length;
 
   @override
   Widget build(BuildContext context) {
@@ -279,8 +346,8 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
                 const SizedBox(height: 12),
                 for (var i = 0; i < _questions.length; i++)
                   _buildWrittenQuestion(i),
-                if (_matchWords.isNotEmpty) _buildMatchingQuestion(),
-                if (_questions.isEmpty && _matchWords.isEmpty)
+                if (_matchItems.isNotEmpty) _buildMatchingQuestion(),
+                if (_questions.isEmpty && _matchItems.isEmpty)
                   const Card(
                     child: Padding(
                       padding: EdgeInsets.all(18),
@@ -352,9 +419,30 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
                   : TextDirection.rtl,
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
             ),
+            if (question.clockHour != null && question.clockMinute != null) ...[
+              const SizedBox(height: 12),
+              Center(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF3D6),
+                    borderRadius: BorderRadius.circular(22),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: IllustratedClockFace(
+                      hour: question.clockHour!,
+                      minute: question.clockMinute!,
+                      size: 150,
+                    ),
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 10),
             TextField(
               controller: _answerControllers[index],
+              keyboardType:
+                  question.clockHour == null ? null : TextInputType.datetime,
               textDirection: looksEnglish(question.questionText)
                   ? TextDirection.ltr
                   : TextDirection.rtl,
@@ -390,7 +478,7 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
   }
 
   Widget _buildMatchingQuestion() {
-    final isArabic = _subject == 'Arabic';
+    final isClockMatching = _subject == 'Math';
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -399,102 +487,295 @@ class _WrittenExamScreenState extends State<WrittenExamScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'السؤال التالي: صِل كل كلمة بالصورة المناسبة',
+            Text(
+              isClockMatching
+                  ? 'صِل الوقت بالساعة المناسبة 🕒'
+                  : 'السؤال التالي: صِل كل كلمة بالصورة المناسبة',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
-            const Text('اختر رقم الصورة بجوار الكلمة.'),
-            const SizedBox(height: 12),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                for (var i = 0; i < _pictureChoices.length; i++)
-                  Container(
-                    width: 105,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppTheme.primaryBlue.withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: AppTheme.primaryBlue.withValues(alpha: 0.25),
-                      ),
-                    ),
-                    child: Column(
-                      children: [
-                        Text(
-                          'صورة ${i + 1}',
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          _pictureChoices[i].emoji,
-                          style: const TextStyle(fontSize: 38),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
+            const Text(
+              'اضغط على الكلمة، ثم اضغط على الصورة المناسبة ليظهر خط التوصيل.',
             ),
             const SizedBox(height: 12),
-            for (final word in _matchWords)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        word.plainWord,
-                        textDirection:
-                            isArabic ? TextDirection.rtl : TextDirection.ltr,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+            LayoutBuilder(
+              builder: (context, constraints) {
+                const rowHeight = 82.0;
+                const connectionGap = 48.0;
+                return SizedBox(
+                  height: _matchItems.length * rowHeight,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: _MatchingLinesPainter(
+                            items: _matchItems,
+                            pictureChoices: _pictureChoices,
+                            connections: Map.of(_matchAnswers),
+                            rowHeight: rowHeight,
+                            gap: connectionGap,
+                            showResults: _score != null,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    DropdownButton<int>(
-                      value: _matchAnswers[word.id],
-                      hint: const Text('رقم الصورة'),
-                      items: [
-                        for (var i = 0; i < _pictureChoices.length; i++)
-                          DropdownMenuItem(
-                            value: i,
-                            child: Text('${i + 1}'),
-                          ),
-                      ],
-                      onChanged: (value) {
-                        setState(() {
-                          _matchAnswers[word.id] = value;
-                          _score = null;
-                        });
-                      },
-                    ),
-                    if (_score != null)
-                      Icon(
-                        _matchAnswers[word.id] != null &&
-                                _pictureChoices[_matchAnswers[word.id]!].id ==
-                                    word.id
-                            ? Icons.check_circle
-                            : Icons.cancel,
-                        color: _matchAnswers[word.id] != null &&
-                                _pictureChoices[_matchAnswers[word.id]!].id ==
-                                    word.id
-                            ? Colors.green
-                            : Colors.red,
+                      Column(
+                        children: [
+                          for (var row = 0; row < _matchItems.length; row++)
+                            SizedBox(
+                              height: rowHeight,
+                              child: Directionality(
+                                textDirection: TextDirection.ltr,
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: _buildWordMatchCard(
+                                        _matchItems[row],
+                                        isClockMatching: isClockMatching,
+                                      ),
+                                    ),
+                                    const SizedBox(width: connectionGap),
+                                    Expanded(
+                                      child: _buildPictureMatchCard(row),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
-                  ],
-                ),
-              ),
+                    ],
+                  ),
+                );
+              },
+            ),
           ],
         ),
       ),
     );
+  }
+
+  Widget _buildWordMatchCard(
+    _MatchingItem item, {
+    required bool isClockMatching,
+  }) {
+    final selected = _selectedMatchId == item.id;
+    final isCorrect = _isCorrectMatch(item);
+    return InkWell(
+      onTap: () => setState(() {
+        _selectedMatchId = item.id;
+        _score = null;
+      }),
+      borderRadius: BorderRadius.circular(16),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        height: 66,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: selected ? const Color(0xFFFFE6D8) : Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: selected ? AppTheme.playfulCoral : const Color(0xFFD8E1ED),
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (_score != null)
+              Icon(
+                isCorrect ? Icons.check_circle : Icons.cancel,
+                color: isCorrect ? Colors.green : Colors.red,
+                size: 19,
+              ),
+            if (_score != null) const SizedBox(width: 5),
+            Flexible(
+              child: Text(
+                item.label,
+                textAlign: TextAlign.center,
+                textDirection: isClockMatching || _subject != 'Arabic'
+                    ? TextDirection.ltr
+                    : TextDirection.rtl,
+                style: TextStyle(
+                  fontSize: isClockMatching ? 19 : 16,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.textDark,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPictureMatchCard(int index) {
+    final item = _pictureChoices[index];
+    final isConnected = _matchAnswers.containsValue(index);
+    final isCorrect = _score != null &&
+        _matchItems.any(
+            (word) => _matchAnswers[word.id] == index && word.id == item.id);
+    return InkWell(
+      onTap: () {
+        final selectedId = _selectedMatchId;
+        if (selectedId == null) return;
+        setState(() {
+          _matchAnswers.removeWhere(
+            (wordId, pictureIndex) =>
+                wordId == selectedId || pictureIndex == index,
+          );
+          _matchAnswers[selectedId] = index;
+          _selectedMatchId = null;
+          _score = null;
+        });
+      },
+      borderRadius: BorderRadius.circular(16),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        height: 76,
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: isConnected
+                ? (isCorrect ? Colors.green : AppTheme.primaryBlue)
+                : const Color(0xFFD8E1ED),
+            width: isConnected ? 2 : 1,
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Flexible(
+              child: IllustratedPicture(
+                emoji: item.emoji,
+                clockHour: item.hour,
+                clockMinute: item.minute,
+                size: 58,
+                colorIndex: index,
+              ),
+            ),
+            const SizedBox(width: 4),
+            Text(
+              'صورة ${index + 1}',
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.textDark,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  bool _isCorrectMatch(_MatchingItem item) {
+    final selected = _matchAnswers[item.id];
+    return selected != null && _pictureChoices[selected].id == item.id;
+  }
+}
+
+class _MatchingItem {
+  final String id;
+  final String label;
+  final String emoji;
+  final int? hour;
+  final int? minute;
+
+  const _MatchingItem({
+    required this.id,
+    required this.label,
+    this.emoji = '',
+    this.hour,
+    this.minute,
+  });
+
+  factory _MatchingItem.fromWord(WordItem word) => _MatchingItem(
+        id: word.id,
+        label: word.plainWord,
+        emoji: word.emoji,
+      );
+
+  factory _MatchingItem.clock({
+    required String id,
+    required String label,
+    required int hour,
+    required int minute,
+  }) =>
+      _MatchingItem(
+        id: id,
+        label: label,
+        hour: hour,
+        minute: minute,
+      );
+}
+
+class _ClockTime {
+  final int hour;
+  final int minute;
+
+  const _ClockTime(this.hour, this.minute);
+}
+
+class _MatchingLinesPainter extends CustomPainter {
+  final List<_MatchingItem> items;
+  final List<_MatchingItem> pictureChoices;
+  final Map<String, int?> connections;
+  final double rowHeight;
+  final double gap;
+  final bool showResults;
+
+  const _MatchingLinesPainter({
+    required this.items,
+    required this.pictureChoices,
+    required this.connections,
+    required this.rowHeight,
+    required this.gap,
+    required this.showResults,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final leftX = (size.width - gap) / 2;
+    final rightX = leftX + gap;
+    for (var wordIndex = 0; wordIndex < items.length; wordIndex++) {
+      final pictureIndex = connections[items[wordIndex].id];
+      if (pictureIndex == null || pictureIndex >= pictureChoices.length) {
+        continue;
+      }
+      final isCorrect = items[wordIndex].id == pictureChoices[pictureIndex].id;
+      final color = showResults
+          ? (isCorrect ? const Color(0xFF35A66F) : const Color(0xFFE36A62))
+          : const Color(0xFF7861D8);
+      final paint = Paint()
+        ..color = color.withValues(alpha: 0.85)
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round;
+      final start = Offset(leftX, rowHeight * (wordIndex + 0.5));
+      final end = Offset(rightX, rowHeight * (pictureIndex + 0.5));
+      final path = Path()
+        ..moveTo(start.dx, start.dy)
+        ..cubicTo(
+          size.width / 2 - gap / 4,
+          start.dy,
+          size.width / 2 + gap / 4,
+          end.dy,
+          end.dx,
+          end.dy,
+        );
+      canvas.drawPath(path, paint);
+      canvas.drawCircle(start, 4, Paint()..color = color);
+      canvas.drawCircle(end, 4, Paint()..color = color);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _MatchingLinesPainter oldDelegate) {
+    return oldDelegate.connections != connections ||
+        oldDelegate.showResults != showResults ||
+        oldDelegate.items != items ||
+        oldDelegate.pictureChoices != pictureChoices;
   }
 }
