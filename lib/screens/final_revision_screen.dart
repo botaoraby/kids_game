@@ -4,6 +4,7 @@ import '../data/curriculum_data.dart';
 import '../theme/app_theme.dart';
 import 'exam_screen.dart';
 import 'home_screen.dart';
+import 'written_exam_screen.dart';
 
 class FinalRevisionScreen extends StatefulWidget {
   final String initialGrade;
@@ -172,6 +173,35 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                             ],
                           ),
                         SizedBox(height: constraints.maxHeight < 650 ? 8 : 14),
+                        if (_grade == kGrade1)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: FilledButton.icon(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => WrittenExamScreen(
+                                      grade: kGrade1,
+                                      term: _term,
+                                    ),
+                                  ),
+                                );
+                              },
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size.fromHeight(52),
+                                backgroundColor: AppTheme.playfulCoral,
+                              ),
+                              icon: const Icon(Icons.edit_note_rounded),
+                              label: const Text(
+                                'امتحان عربي قابل للكتابة ✍️',
+                                style: TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
                         Row(
                           children: [
                             const Expanded(

@@ -61,6 +61,23 @@ void main() {
       expect(ids.toSet().length, ids.length);
     });
 
+    test('grade 1 Arabic final questions have no repeated text', () {
+      final questions = CurriculumData.getExams(
+        grade: ExamQuestion.grade1Name,
+        term: ExamQuestion.term1Name,
+        examType: 'final',
+        subject: 'Arabic',
+      );
+      final normalized = questions
+          .map((q) => q.questionText
+              .replaceAll(RegExp(r'[ًٌٍَُِّْـ]'), '')
+              .replaceAll(RegExp(r'[؟?!.،,؛;:]+'), ' ')
+              .replaceAll(RegExp(r'\s+'), ' ')
+              .trim())
+          .toList();
+      expect(normalized.toSet().length, normalized.length);
+    });
+
     test('every question has a valid correct answer and distinct choices', () {
       for (final q in egyptGovernorateExams) {
         expect(q.correctIndex, inInclusiveRange(0, q.choices.length - 1),

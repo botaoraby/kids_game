@@ -1164,7 +1164,7 @@ class CurriculumData {
     String subject = 'all', // 'all' | 'Math' | 'English' | 'Arabic' | 'Science'
     String difficulty = 'all', // 'all' | 'easy' | 'medium' | 'hard'
   }) {
-    return egyptGovernorateExams.where((q) {
+    final matches = egyptGovernorateExams.where((q) {
       final matchesGrade = q.grade == grade;
       final matchesTerm = q.term == term;
       final matchesType = q.examType == 'any' || q.examType == examType;
@@ -1180,6 +1180,25 @@ class CurriculumData {
           matchesSubject &&
           matchesDiff;
     }).toList();
+    if (subject != 'Arabic') return matches;
+
+    final unique = <ExamQuestion>[];
+    final seenTexts = <String>{};
+    for (final question in matches) {
+      final normalized = _normalizeQuestionText(question.questionText);
+      if (normalized.isEmpty || seenTexts.add(normalized)) {
+        unique.add(question);
+      }
+    }
+    return unique;
+  }
+
+  static String _normalizeQuestionText(String text) {
+    final withoutDiacritics = text.replaceAll(RegExp(r'[ًٌٍَُِّْـ]'), '');
+    return withoutDiacritics
+        .replaceAll(RegExp(r'[؟?!.،,؛;:]+'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
   }
 
   static List<WordItem> get arabicGrade1 => wordsFor(
