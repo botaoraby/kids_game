@@ -65,11 +65,27 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
         _ => AppTheme.primaryBlue,
       };
 
+  void _openWrittenExam() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => WrittenExamScreen(grade: _grade, term: _term),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('المراجعات النهائية 🏆'),
+        actions: [
+          IconButton(
+            onPressed: _openWrittenExam,
+            tooltip: 'امتحان كتابي لكل المواد',
+            icon: const Icon(Icons.edit_note_rounded),
+          ),
+        ],
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -173,35 +189,6 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                             ],
                           ),
                         SizedBox(height: constraints.maxHeight < 650 ? 8 : 14),
-                        if (_grade == kGrade1)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: FilledButton.icon(
-                              onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => WrittenExamScreen(
-                                      grade: kGrade1,
-                                      term: _term,
-                                    ),
-                                  ),
-                                );
-                              },
-                              style: FilledButton.styleFrom(
-                                minimumSize: const Size.fromHeight(52),
-                                backgroundColor: AppTheme.playfulCoral,
-                              ),
-                              icon: const Icon(Icons.edit_note_rounded),
-                              label: const Text(
-                                'امتحان عربي قابل للكتابة ✍️',
-                                style: TextStyle(
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ),
                         Row(
                           children: [
                             const Expanded(

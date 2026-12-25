@@ -24,6 +24,23 @@ void main() {
       }
     });
 
+    test('every supported subject has picture-matching vocabulary', () {
+      for (final grade in [ExamQuestion.grade1Name, ExamQuestion.grade4Name]) {
+        for (final term in [ExamQuestion.term1Name, ExamQuestion.term2Name]) {
+          final subjects = grade == ExamQuestion.grade4Name
+              ? const ['Arabic', 'English', 'Math', 'Science']
+              : const ['Arabic', 'English', 'Math'];
+          for (final subject in subjects) {
+            expect(
+              CurriculumData.getWordsByUnit(subject, term, grade: grade),
+              isNotEmpty,
+              reason: '$grade / $term / $subject',
+            );
+          }
+        }
+      }
+    });
+
     test('final revision has 50 questions per term for supported subjects', () {
       for (final grade in [ExamQuestion.grade1Name, ExamQuestion.grade4Name]) {
         for (final term in [ExamQuestion.term1Name, ExamQuestion.term2Name]) {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kids_grade1_flutter_game/data/curriculum_data.dart';
 import 'package:kids_grade1_flutter_game/screens/final_revision_screen.dart';
+import 'package:kids_grade1_flutter_game/screens/written_exam_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -32,5 +33,52 @@ void main() {
 
       expect(tester.takeException(), isNull, reason: 'Viewport $size');
     }
+  });
+
+  testWidgets('written exam supports grade four subjects and picture matching',
+      (tester) async {
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: WrittenExamScreen(
+          grade: ExamQuestion.grade4Name,
+          term: ExamQuestion.term1Name,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('امتحان اللغة العربية'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('السؤال التالي: صِل كل كلمة بالصورة المناسبة'),
+      500,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('السؤال التالي: صِل كل كلمة بالصورة المناسبة'),
+        findsOneWidget);
+
+    tester
+        .state<ScrollableState>(find.byType(Scrollable).first)
+        .position
+        .jumpTo(0);
+    await tester.pumpAndSettle();
+    expect(find.byType(DropdownButtonFormField<String>), findsOneWidget);
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    expect(find.text('الرياضيات'), findsOneWidget);
+    expect(find.text('اللغة الإنجليزية'), findsOneWidget);
+    expect(find.text('العلوم'), findsOneWidget);
+
+    await tester.tap(find.text('العلوم'));
+    await tester.pumpAndSettle();
+    expect(find.text('امتحان العلوم'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('السؤال التالي: صِل كل كلمة بالصورة المناسبة'),
+      500,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('صورة 1'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
