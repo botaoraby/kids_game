@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kids_grade1_flutter_game/data/curriculum_data.dart';
 import 'package:kids_grade1_flutter_game/screens/final_revision_screen.dart';
+import 'package:kids_grade1_flutter_game/screens/exam_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/science_booklet_exam_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/written_exam_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/connect_plus_revision_screen.dart';
@@ -144,7 +145,32 @@ void main() {
     expect(find.text('اللغة الإنجليزية'), findsOneWidget);
   });
 
-  testWidgets('ICT final revision opens its explanation', (tester) async {
+  testWidgets('ICT final revision keeps exam and separate explanation',
+      (tester) async {
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: FinalRevisionScreen(
+          initialGrade: ExamQuestion.grade4Name,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('شرح ICT'),
+      500,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('شرح ICT'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(IctLessonScreen), findsOneWidget);
+    expect(find.text('الحاسوب'), findsOneWidget);
+  });
+
+  testWidgets('ICT final revision still opens ICT questions', (tester) async {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.binding.setSurfaceSize(const Size(390, 844));
     await tester.pumpWidget(
@@ -162,10 +188,11 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await tester.tap(find.text('ICT'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
 
-    expect(find.byType(IctLessonScreen), findsOneWidget);
-    expect(find.text('الحاسوب'), findsOneWidget);
+    expect(find.byType(ExamScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('written exam supports grade four subjects and picture matching',
