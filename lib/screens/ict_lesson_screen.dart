@@ -305,225 +305,83 @@ class _IctLessonScreenState extends State<IctLessonScreen> {
   Widget build(BuildContext context) {
     final lessons = _isArabic ? _lessons : _englishLessons;
 
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(_isArabic ? 'شرح مادة ICT 💻' : 'ICT Lessons 💻'),
-          bottom: const TabBar(
-            tabs: [
-              Tab(icon: Icon(Icons.menu_book_rounded), text: 'صفحات الشرح'),
-              Tab(icon: Icon(Icons.subject_rounded), text: 'شرح مبسط'),
-            ],
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(_isArabic ? 'شرح مادة ICT 💻' : 'ICT Lessons 💻'),
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFFF2F6FF), Color(0xFFEFF8FF)],
           ),
         ),
-        body: TabBarView(
-          children: [
-            _IctOriginalPages(
-              isArabic: _isArabic,
-              onLanguageChanged: (value) {
-                setState(() => _isArabic = value);
-              },
-            ),
-            Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFFF2F6FF), Color(0xFFEFF8FF)],
-                ),
-              ),
-              child: SafeArea(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 900),
-                    child: ListView(
-                      padding: const EdgeInsets.all(16),
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 900),
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF4EA8DE), Color(0xFF2563EB)],
+                      ),
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.all(18),
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFF4EA8DE), Color(0xFF2563EB)],
+                        const Text('💡', style: TextStyle(fontSize: 38)),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            _isArabic
+                                ? 'تعلم الحاسوب والإنترنت والبرمجة بأمثلة بسيطة'
+                                : 'Learn computers, internet, and programming with simple examples',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
                             ),
-                            borderRadius: BorderRadius.circular(24),
-                          ),
-                          child: Row(
-                            children: [
-                              const Text('💡', style: TextStyle(fontSize: 38)),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  _isArabic
-                                      ? 'تعلم الحاسوب والإنترنت والبرمجة بأمثلة بسيطة'
-                                      : 'Learn computers, internet, and programming with simple examples',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            ],
                           ),
                         ),
-                        const SizedBox(height: 14),
-                        SegmentedButton<bool>(
-                          segments: const [
-                            ButtonSegment(
-                              value: true,
-                              label: Text('العربية'),
-                              icon: Icon(Icons.translate_rounded),
-                            ),
-                            ButtonSegment(
-                              value: false,
-                              label: Text('English'),
-                              icon: Icon(Icons.language_rounded),
-                            ),
-                          ],
-                          selected: {_isArabic},
-                          onSelectionChanged: (value) {
-                            setState(() => _isArabic = value.first);
-                          },
-                        ),
-                        const SizedBox(height: 14),
-                        for (final lesson in lessons)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 14),
-                            child: _LessonCard(lesson: lesson),
-                          ),
                       ],
                     ),
                   ),
-                ),
+                  const SizedBox(height: 14),
+                  SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment(
+                        value: true,
+                        label: Text('العربية'),
+                        icon: Icon(Icons.translate_rounded),
+                      ),
+                      ButtonSegment(
+                        value: false,
+                        label: Text('English'),
+                        icon: Icon(Icons.language_rounded),
+                      ),
+                    ],
+                    selected: {_isArabic},
+                    onSelectionChanged: (value) {
+                      setState(() => _isArabic = value.first);
+                    },
+                  ),
+                  const SizedBox(height: 14),
+                  for (final lesson in lessons)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: _LessonCard(lesson: lesson),
+                    ),
+                ],
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _IctOriginalPages extends StatefulWidget {
-  final bool isArabic;
-  final ValueChanged<bool> onLanguageChanged;
-
-  const _IctOriginalPages({
-    required this.isArabic,
-    required this.onLanguageChanged,
-  });
-
-  @override
-  State<_IctOriginalPages> createState() => _IctOriginalPagesState();
-}
-
-class _IctOriginalPagesState extends State<_IctOriginalPages> {
-  static const int _pageCount = 12;
-  late final PageController _pageController;
-  int _currentPage = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _pageController = PageController();
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
-
-  void _showZoomedPage() {
-    final asset =
-        'assets/images/ict_lessons/page_${(_currentPage + 1).toString().padLeft(2, '0')}.jpg';
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) => Dialog.fullscreen(
-        child: Scaffold(
-          appBar: AppBar(
-            title: Text(
-                '${widget.isArabic ? 'صفحة' : 'Page'} ${_currentPage + 1}'),
-            leading: IconButton(
-              tooltip: widget.isArabic ? 'إغلاق' : 'Close',
-              onPressed: () => Navigator.pop(dialogContext),
-              icon: const Icon(Icons.close),
-            ),
-          ),
-          body: InteractiveViewer(
-            minScale: 1,
-            maxScale: 5,
-            child: Center(
-              child: Image.asset(asset, fit: BoxFit.contain),
             ),
           ),
         ),
       ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              IconButton(
-                tooltip: widget.isArabic ? 'الصفحة السابقة' : 'Previous page',
-                onPressed: _currentPage == 0
-                    ? null
-                    : () => _pageController.previousPage(
-                          duration: const Duration(milliseconds: 180),
-                          curve: Curves.easeOut,
-                        ),
-                icon: const Icon(Icons.arrow_back_rounded),
-              ),
-              Text(
-                '${_currentPage + 1} / $_pageCount',
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-              IconButton(
-                tooltip: widget.isArabic ? 'تكبير الصفحة' : 'Zoom page',
-                onPressed: _showZoomedPage,
-                icon: const Icon(Icons.zoom_in_rounded),
-              ),
-              IconButton(
-                tooltip: widget.isArabic ? 'الصفحة التالية' : 'Next page',
-                onPressed: _currentPage == _pageCount - 1
-                    ? null
-                    : () => _pageController.nextPage(
-                          duration: const Duration(milliseconds: 180),
-                          curve: Curves.easeOut,
-                        ),
-                icon: const Icon(Icons.arrow_forward_rounded),
-              ),
-            ],
-          ),
-        ),
-        Expanded(
-          child: PageView.builder(
-            controller: _pageController,
-            itemCount: _pageCount,
-            onPageChanged: (page) => setState(() => _currentPage = page),
-            itemBuilder: (context, index) {
-              final asset =
-                  'assets/images/ict_lessons/page_${(index + 1).toString().padLeft(2, '0')}.jpg';
-              return Padding(
-                padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
-                child: Image.asset(
-                  asset,
-                  fit: BoxFit.contain,
-                  filterQuality: FilterQuality.medium,
-                ),
-              );
-            },
-          ),
-        ),
-      ],
     );
   }
 }

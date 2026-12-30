@@ -167,8 +167,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(IctLessonScreen), findsOneWidget);
-    await tester.tap(find.text('شرح مبسط'));
-    await tester.pumpAndSettle();
     expect(find.text('الاستخدام الأخلاقي والمسؤول لتقنية المعلومات'),
         findsOneWidget);
   });
