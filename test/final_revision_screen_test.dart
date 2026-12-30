@@ -115,6 +115,14 @@ void main() {
       find.text('Connect Plus 4 • Final Revision'),
       findsOneWidget,
     );
+    expect(find.text('الأسئلة والتصحيح'), findsOneWidget);
+    expect(find.text('السؤال 1 من 40'), findsOneWidget);
+    await tester.tap(find.text(
+      'A competition for athletes with disabilities',
+    ));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('إجابة صحيحة'), findsOneWidget);
+    expect(find.text('السؤال التالي'), findsOneWidget);
   });
 
   testWidgets('Connect Plus revision is available in both grade four terms',
