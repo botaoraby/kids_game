@@ -4,6 +4,7 @@ import 'package:kids_grade1_flutter_game/data/curriculum_data.dart';
 import 'package:kids_grade1_flutter_game/screens/final_revision_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/science_booklet_exam_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/written_exam_screen.dart';
+import 'package:kids_grade1_flutter_game/screens/connect_plus_revision_screen.dart';
 import 'package:kids_grade1_flutter_game/widgets/illustrated_picture.dart';
 
 void main() {
@@ -87,6 +88,33 @@ void main() {
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Connect Plus English final revision opens the PDF',
+      (tester) async {
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: FinalRevisionScreen(
+          initialGrade: ExamQuestion.grade4Name,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Connect Plus G4 • 31 صفحة'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('اللغة الإنجليزية'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ConnectPlusRevisionScreen), findsOneWidget);
+    expect(
+      find.text('Connect Plus 4 • Final Revision'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('written exam supports grade four subjects and picture matching',

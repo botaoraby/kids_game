@@ -16,7 +16,7 @@ dependencies:
   confetti: ^0.8.0
   shared_preferences: ^2.5.6
   flutter_animate: ^4.5.2
-
+  syncfusion_flutter_pdfviewer: ^36.1.32
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -29,3 +29,4 @@ flutter:
     - assets/images/science_booklet/
     - assets/audio/
     - assets/data/exams/
+    - assets/data/Connect Plus G4.pdf

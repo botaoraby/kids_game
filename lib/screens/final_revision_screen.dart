@@ -6,6 +6,7 @@ import 'exam_screen.dart';
 import 'home_screen.dart';
 import 'science_booklet_exam_screen.dart';
 import 'written_exam_screen.dart';
+import 'connect_plus_revision_screen.dart';
 
 class FinalRevisionScreen extends StatefulWidget {
   final String initialGrade;
@@ -112,28 +113,41 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                       final isScienceBooklet = subject == 'Science' &&
                           _grade == kGrade4 &&
                           _term == ExamQuestion.term1Name;
+                      final isConnectPlusRevision = subject == 'English' &&
+                          _grade == kGrade4 &&
+                          _term == ExamQuestion.term1Name;
                       final questionCount = _questionCount(subject);
                       return _RevisionSubjectCard(
                         emoji: _subjectEmoji(subject),
                         title: _subjectTitle(subject),
                         subtitle: isScienceBooklet
                             ? 'امتحان الملزمة • 37 صفحة'
-                            : questionCount > 0
-                                ? '$questionCount سؤال مراجعة'
-                                : 'تدريب شامل من بنك الأسئلة',
+                            : isConnectPlusRevision
+                                ? 'Connect Plus G4 • 31 صفحة'
+                                : questionCount > 0
+                                    ? '$questionCount سؤال مراجعة'
+                                    : 'تدريب شامل من بنك الأسئلة',
                         color: _subjectColor(subject),
                         onTap: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => isScienceBooklet
-                                  ? const ScienceBookletExamScreen()
-                                  : ExamScreen(
-                                      grade: _grade,
-                                      term: _term,
-                                      initialSubject: subject,
-                                      initialExamType: 'final',
-                                    ),
+                              builder: (_) {
+                                if (isScienceBooklet) {
+                                  return const ScienceBookletExamScreen();
+                                }
+                                if (subject == 'English' &&
+                                    _grade == kGrade4 &&
+                                    _term == ExamQuestion.term1Name) {
+                                  return const ConnectPlusRevisionScreen();
+                                }
+                                return ExamScreen(
+                                  grade: _grade,
+                                  term: _term,
+                                  initialSubject: subject,
+                                  initialExamType: 'final',
+                                );
+                              },
                             ),
                           );
                         },
