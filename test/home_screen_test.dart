@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kids_grade1_flutter_game/data/curriculum_data.dart';
 import 'package:kids_grade1_flutter_game/screens/home_screen.dart';
+import 'package:kids_grade1_flutter_game/screens/ict_lesson_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -58,5 +59,31 @@ void main() {
     expect(find.text('امتحان اللغة العربية'), findsOneWidget);
     expect(find.byKey(const ValueKey('written-exam-term')), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('grade four home opens the ICT explanation', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'user_grade_test-child': kGrade4,
+    });
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.pumpWidget(
+      const MaterialApp(home: HomeScreen(username: 'test-child')),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    await tester.scrollUntilVisible(
+      find.text('ICT (Primary 4)'),
+      500,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('ICT (Primary 4)'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.byType(IctLessonScreen), findsOneWidget);
+    expect(find.text('شرح مادة ICT 💻'), findsOneWidget);
+    expect(find.text('الحاسوب'), findsOneWidget);
   });
 }

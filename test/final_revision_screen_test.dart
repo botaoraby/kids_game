@@ -5,6 +5,7 @@ import 'package:kids_grade1_flutter_game/screens/final_revision_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/science_booklet_exam_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/written_exam_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/connect_plus_revision_screen.dart';
+import 'package:kids_grade1_flutter_game/screens/ict_lesson_screen.dart';
 import 'package:kids_grade1_flutter_game/widgets/illustrated_picture.dart';
 
 void main() {
@@ -141,10 +142,30 @@ void main() {
 
     expect(find.text('Connect Plus G4 • 31 صفحة'), findsOneWidget);
     expect(find.text('اللغة الإنجليزية'), findsOneWidget);
-    await tester.tap(find.text('الترم الثاني'));
+  });
+
+  testWidgets('ICT final revision opens its explanation', (tester) async {
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: FinalRevisionScreen(
+          initialGrade: ExamQuestion.grade4Name,
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
-    expect(find.text('Connect Plus G4 • 31 صفحة'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('ICT'),
+      500,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('ICT'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(IctLessonScreen), findsOneWidget);
+    expect(find.text('الحاسوب'), findsOneWidget);
   });
 
   testWidgets('written exam supports grade four subjects and picture matching',

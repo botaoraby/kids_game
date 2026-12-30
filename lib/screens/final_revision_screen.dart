@@ -4,6 +4,7 @@ import '../data/curriculum_data.dart';
 import '../theme/app_theme.dart';
 import 'exam_screen.dart';
 import 'home_screen.dart';
+import 'ict_lesson_screen.dart';
 import 'science_booklet_exam_screen.dart';
 import 'written_exam_screen.dart';
 import 'connect_plus_revision_screen.dart';
@@ -148,6 +149,11 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                                 if (subject == 'Connect Plus' &&
                                     _grade == kGrade4) {
                                   return const ConnectPlusRevisionScreen();
+                                }
+                                if (subject == 'ICT' && _grade == kGrade4) {
+                                  return const IctLessonScreen(
+                                    grade: kGrade4,
+                                  );
                                 }
                                 return ExamScreen(
                                   grade: _grade,

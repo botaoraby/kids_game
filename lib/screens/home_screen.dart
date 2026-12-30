@@ -9,6 +9,7 @@ import 'badges_screen.dart';
 import 'daily_practice_screen.dart';
 import 'exam_screen.dart';
 import 'final_revision_screen.dart';
+import 'ict_lesson_screen.dart';
 import 'level_selection_screen.dart';
 import 'progress_report_screen.dart';
 import 'settings_screen.dart';
@@ -231,6 +232,18 @@ class _HomeScreenState extends State<HomeScreen> {
           gradient: const [Color(0xFF9B5DE5), Color(0xFF7209B7)],
           onTap: () => _open(
             LevelSelectionScreen(language: 'science', grade: _grade),
+          ),
+        ),
+        _buildSubjectCard(
+          title: 'ICT (Primary 4)',
+          subtitle:
+              'تكنولوجيا المعلومات والاتصالات\nالحاسوب والشبكات والأمان والبرمجة',
+          flagEmoji: '💻',
+          tag: 'ICT • رابعة ابتدائي',
+          primaryColor: AppTheme.primaryBlue,
+          gradient: const [Color(0xFF4EA8DE), Color(0xFF2563EB)],
+          onTap: () => _open(
+            const IctLessonScreen(grade: kGrade4),
           ),
         ),
       ];
