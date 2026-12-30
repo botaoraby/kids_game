@@ -113,9 +113,8 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                       final isScienceBooklet = subject == 'Science' &&
                           _grade == kGrade4 &&
                           _term == ExamQuestion.term1Name;
-                      final isConnectPlusRevision = subject == 'English' &&
-                          _grade == kGrade4 &&
-                          _term == ExamQuestion.term1Name;
+                      final isConnectPlusRevision =
+                          subject == 'English' && _grade == kGrade4;
                       final questionCount = _questionCount(subject);
                       return _RevisionSubjectCard(
                         emoji: _subjectEmoji(subject),
@@ -136,9 +135,7 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                                 if (isScienceBooklet) {
                                   return const ScienceBookletExamScreen();
                                 }
-                                if (subject == 'English' &&
-                                    _grade == kGrade4 &&
-                                    _term == ExamQuestion.term1Name) {
+                                if (subject == 'English' && _grade == kGrade4) {
                                   return const ConnectPlusRevisionScreen();
                                 }
                                 return ExamScreen(

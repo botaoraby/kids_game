@@ -117,6 +117,26 @@ void main() {
     );
   });
 
+  testWidgets('Connect Plus revision is available in both grade four terms',
+      (tester) async {
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: FinalRevisionScreen(
+          initialGrade: ExamQuestion.grade4Name,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Connect Plus G4 • 31 صفحة'), findsOneWidget);
+    await tester.tap(find.text('الترم الثاني'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Connect Plus G4 • 31 صفحة'), findsOneWidget);
+  });
+
   testWidgets('written exam supports grade four subjects and picture matching',
       (tester) async {
     addTearDown(() => tester.binding.setSurfaceSize(null));
