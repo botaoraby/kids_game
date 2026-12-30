@@ -2,13 +2,20 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-class IctLessonScreen extends StatelessWidget {
+class IctLessonScreen extends StatefulWidget {
   final String grade;
 
   const IctLessonScreen({
     super.key,
     required this.grade,
   });
+
+  @override
+  State<IctLessonScreen> createState() => _IctLessonScreenState();
+}
+
+class _IctLessonScreenState extends State<IctLessonScreen> {
+  bool _isArabic = true;
 
   static const _lessons = <_IctLesson>[
     _IctLesson(
@@ -86,11 +93,91 @@ class IctLessonScreen extends StatelessWidget {
     ),
   ];
 
+  static const _englishLessons = <_IctLesson>[
+    _IctLesson(
+      emoji: '💻',
+      title: 'Computer',
+      summary:
+          'A computer is an electronic device that receives data, processes it, and gives useful results.',
+      points: [
+        'Hardware is the physical parts, such as the screen, keyboard, and mouse.',
+        'Software includes operating systems, apps, and games.',
+        'The power button is used to turn the computer on or off.',
+      ],
+    ),
+    _IctLesson(
+      emoji: '⌨️',
+      title: 'Input and Output Devices',
+      summary:
+          'Input devices send information to a computer. Output devices show the result.',
+      points: [
+        'Input devices: keyboard, mouse, scanner, microphone, and camera.',
+        'Output devices: screen, printer, and speakers.',
+        'Storage devices, memory, and hard disks store data and files.',
+      ],
+    ),
+    _IctLesson(
+      emoji: '🌐',
+      title: 'Internet and Networks',
+      summary: 'A network connects devices so that they can share information.',
+      points: [
+        'Wi-Fi connects devices to a network without wires.',
+        'A browser opens websites and displays information.',
+        'A search engine helps us find specific pages and information.',
+      ],
+    ),
+    _IctLesson(
+      emoji: '🔎',
+      title: 'Safe Searching',
+      summary:
+          'Good searching uses specific keywords and protects privacy and safety.',
+      points: [
+        'Use specific keywords that match the topic.',
+        'Use trusted sources and never share your name, address, or phone number.',
+        'Sponsored ads are not always reliable sources.',
+      ],
+    ),
+    _IctLesson(
+      emoji: '📧',
+      title: 'Email',
+      summary: 'Email is used to send messages and files over the internet.',
+      points: [
+        'To: the address of the person who will receive the message.',
+        'Subject: a short title that shows the topic of the email.',
+        'Attachment: a file or image sent with the message.',
+      ],
+    ),
+    _IctLesson(
+      emoji: '🧩',
+      title: 'Programming and Algorithms',
+      summary:
+          'An algorithm is ordered steps used to solve a problem or finish a task.',
+      points: [
+        'Break a big problem into small steps.',
+        'Test the steps and fix the errors.',
+        'A bug is an error in a program. Debugging means finding and fixing it.',
+      ],
+    ),
+    _IctLesson(
+      emoji: '🤖',
+      title: 'Artificial Intelligence and Robots',
+      summary:
+          'Artificial intelligence helps computers learn from data and make smart decisions.',
+      points: [
+        'A robot is a machine that can be programmed to do tasks.',
+        'Use artificial intelligence responsibly and safely.',
+        'Always check information produced by artificial intelligence.',
+      ],
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
+    final lessons = _isArabic ? _lessons : _englishLessons;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('شرح مادة ICT 💻'),
+        title: Text(_isArabic ? 'شرح مادة ICT 💻' : 'ICT Lessons 💻'),
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -115,14 +202,16 @@ class IctLessonScreen extends StatelessWidget {
                       ),
                       borderRadius: BorderRadius.circular(24),
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Text('💡', style: TextStyle(fontSize: 38)),
-                        SizedBox(width: 12),
+                        const Text('💡', style: TextStyle(fontSize: 38)),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            'تعلم الحاسوب والإنترنت والبرمجة بأمثلة بسيطة',
-                            style: TextStyle(
+                            _isArabic
+                                ? 'تعلم الحاسوب والإنترنت والبرمجة بأمثلة بسيطة'
+                                : 'Learn computers, internet, and programming with simple examples',
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
@@ -133,7 +222,26 @@ class IctLessonScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 14),
-                  for (final lesson in _lessons)
+                  SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment(
+                        value: true,
+                        label: Text('العربية'),
+                        icon: Icon(Icons.translate_rounded),
+                      ),
+                      ButtonSegment(
+                        value: false,
+                        label: Text('English'),
+                        icon: Icon(Icons.language_rounded),
+                      ),
+                    ],
+                    selected: {_isArabic},
+                    onSelectionChanged: (value) {
+                      setState(() => _isArabic = value.first);
+                    },
+                  ),
+                  const SizedBox(height: 14),
+                  for (final lesson in lessons)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 14),
                       child: _LessonCard(lesson: lesson),

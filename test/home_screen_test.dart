@@ -85,5 +85,10 @@ void main() {
     expect(find.byType(IctLessonScreen), findsOneWidget);
     expect(find.text('شرح مادة ICT 💻'), findsOneWidget);
     expect(find.text('الحاسوب'), findsOneWidget);
+
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(find.text('ICT Lessons 💻'), findsOneWidget);
+    expect(find.text('Computer'), findsOneWidget);
   });
 }
