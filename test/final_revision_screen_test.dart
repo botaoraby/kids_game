@@ -169,7 +169,8 @@ void main() {
     expect(find.byType(IctLessonScreen), findsOneWidget);
     await tester.tap(find.text('شرح مبسط'));
     await tester.pumpAndSettle();
-    expect(find.text('الحاسوب'), findsOneWidget);
+    expect(find.text('الاستخدام الأخلاقي والمسؤول لتقنية المعلومات'),
+        findsOneWidget);
   });
 
   testWidgets('ICT final revision still opens ICT questions', (tester) async {

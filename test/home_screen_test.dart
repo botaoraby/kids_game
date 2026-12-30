@@ -86,11 +86,12 @@ void main() {
     expect(find.text('شرح مادة ICT 💻'), findsOneWidget);
     await tester.tap(find.text('شرح مبسط'));
     await tester.pumpAndSettle();
-    expect(find.text('الحاسوب'), findsOneWidget);
+    expect(find.text('الاستخدام الأخلاقي والمسؤول لتقنية المعلومات'),
+        findsOneWidget);
 
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
     expect(find.text('ICT Lessons 💻'), findsOneWidget);
-    expect(find.text('Computer'), findsOneWidget);
+    expect(find.text('Responsible and Ethical Use of ICT'), findsOneWidget);
   });
 }
