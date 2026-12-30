@@ -30,6 +30,8 @@ class _IctLessonScreenState extends State<IctLessonScreen> {
         'القوانين تحمي بياناتك الشخصية، ولا يجوز جمعها أو بيعها أو استخدامها دون موافقة واضحة.',
         'المواقع المحظورة قد تحتوي معلومات غير موثوقة أو مواد ضارة، لذلك ينبغي تجنبها والإبلاغ عنها.',
         'للتقنية تأثيرات إيجابية وسلبية؛ نستفيد منها للتعلم والتواصل، لكن كثرة الاستخدام قد تسبب الإرهاق وضعف التركيز.',
+        'اطلب إذنًا قبل تحديد مكان شخص أو مشاركة صورته، وأذكر المصدر عند استخدام معلومات من الإنترنت أو الكتب.',
+        'من آثار الاستخدام المفرط صداع العين والإجهاد؛ لذلك خذ فترات راحة وخصص وقتًا للأنشطة خارج الشاشة.',
       ],
     ),
     _IctLesson(
@@ -155,6 +157,32 @@ class _IctLessonScreenState extends State<IctLessonScreen> {
         'إذا توقف المؤشر: تأكد من توصيل الفأرة الصحيحة، وأعد تشغيل الحاسوب، أو استبدل الفأرة.',
         'إذا تعذر العثور على ملف: ابحث في التنزيلات أو المستندات أو الصور أو شريط البحث.',
         'إذا تجمدت الشاشة: اضغط Ctrl+Alt+Del ثم أعد تشغيل الحاسوب.',
+      ],
+    ),
+    _IctLesson(
+      emoji: '📥',
+      title: 'تنزيل الملفات والبرامج',
+      summary:
+          'تنزيل الملف يعني نقله من الإنترنت إلى جهازك حتى تتمكن من فتحه واستخدامه لاحقًا.',
+      points: [
+        'لا تنزل أو تثبت برنامجًا إلا من مصدر معروف موثوق وبمساعدة شخص بالغ.',
+        'الملفات التي تم تنزيلها غالبًا تظهر في مجلد Downloads.',
+        'قد تحتاج إلى استخدام تطبيق مناسب لفتح الملف، مثل ملف PDF أو مستند Word أو صورة.',
+        'البرامج الضارة Malware قد تصل إلى الجهاز من المواقع أو المرفقات، ويمكن لمضاد الفيروسات اكتشافها وحمايتك.',
+        'إذا أعطاك برنامجًا أو تطبيقًا غير متوقع نتيجة غريبة، توقف وتحقق من صحة إدخالك ومصدره.',
+      ],
+    ),
+    _IctLesson(
+      emoji: '📱',
+      title: 'الأجهزة المتصلة بالإنترنت',
+      summary:
+          'يمكن للحاسوب واللابتوب والتابلت والهاتف الذكي الاتصال بالخدمات والإنترنت وتبادل المعلومات.',
+      points: [
+        'المراسلة الفورية Instant messaging تتيح تبادل رسائل قصيرة بين الأصدقاء.',
+        'مؤتمرات الفيديو تتيح صورة وصوتًا من عدة أجهزة في وقت واحد.',
+        'Wi-Fi اتصال لاسلكي بالشبكة، وقد يكون الاتصال متاحًا عبر بيانات الهاتف أيضًا.',
+        'قبل قبول طلب صداقة من شخص لا تعرفه، اطلب المساعدة من شخص بالغ موثوق.',
+        'لا تدخل كلمة مرورك أو عنوانك أو رقم هاتفك في صفحات أو رسائل مجهولة.',
       ],
     ),
   ];
@@ -297,6 +325,32 @@ class _IctLessonScreenState extends State<IctLessonScreen> {
         'For a missing file: check Downloads, Documents, Pictures, or the bottom search box.',
         'For a frozen screen: press Ctrl+Alt+Del or restart the computer.',
         'For a keyboard problem: check the cable and port, restart the PC, or try another keyboard.',
+      ],
+    ),
+    _IctLesson(
+      emoji: '📥',
+      title: 'Downloading Files and Programs',
+      summary:
+          'Downloading transfers a file or program from the internet to your device for later use.',
+      points: [
+        'Only download or install software from a trusted source and with guidance from a trusted adult.',
+        'Downloaded files are usually stored in the Downloads folder.',
+        'The file may need a suitable application, such as a PDF reader, Word processor, or image viewer.',
+        'Malware can reach a device through unsafe websites or attachments. Antivirus software helps detect and remove it.',
+        'If a program gives an unexpected result, check that the entered data and source are accurate.',
+      ],
+    ),
+    _IctLesson(
+      emoji: '📱',
+      title: 'Internet-Connected Devices',
+      summary:
+          'Computers, laptops, tablets, and smartphones can connect to online services and share information.',
+      points: [
+        'Instant messaging allows people to exchange short messages.',
+        'Video conferences provide real-time video and audio between participants using several devices.',
+        'Wi-Fi connects devices wirelessly; mobile data can provide another internet connection.',
+        'Ask a trusted adult before accepting a connection request from someone you do not know.',
+        'Never send passwords, addresses, or phone numbers to unknown websites or messages.',
       ],
     ),
   ];
