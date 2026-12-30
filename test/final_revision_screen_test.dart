@@ -107,7 +107,8 @@ void main() {
       find.text('Connect Plus G4 • 31 صفحة'),
       findsOneWidget,
     );
-    await tester.tap(find.text('اللغة الإنجليزية'));
+    expect(find.text('اللغة الإنجليزية'), findsOneWidget);
+    await tester.tap(find.text('Connect Plus'));
     await tester.pumpAndSettle();
 
     expect(find.byType(ConnectPlusRevisionScreen), findsOneWidget);
@@ -139,6 +140,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Connect Plus G4 • 31 صفحة'), findsOneWidget);
+    expect(find.text('اللغة الإنجليزية'), findsOneWidget);
     await tester.tap(find.text('الترم الثاني'));
     await tester.pumpAndSettle();
 

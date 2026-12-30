@@ -31,7 +31,14 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
   }
 
   List<String> get _subjects => _grade == kGrade4
-      ? const ['Arabic', 'English', 'Math', 'Science', 'ICT']
+      ? const [
+          'Arabic',
+          'English',
+          'Connect Plus',
+          'Math',
+          'Science',
+          'ICT',
+        ]
       : const ['Arabic', 'English', 'Math'];
 
   int _questionCount(String subject) {
@@ -46,6 +53,7 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
   String _subjectTitle(String subject) => switch (subject) {
         'Arabic' => 'اللغة العربية',
         'English' => 'اللغة الإنجليزية',
+        'Connect Plus' => 'Connect Plus',
         'Math' => 'الرياضيات',
         'Science' => 'العلوم',
         'ICT' => 'ICT',
@@ -55,6 +63,7 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
   String _subjectEmoji(String subject) => switch (subject) {
         'Arabic' => '📖',
         'English' => '🔤',
+        'Connect Plus' => '📘',
         'Math' => '🧮',
         'Science' => '🔬',
         'ICT' => '💻',
@@ -64,6 +73,7 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
   Color _subjectColor(String subject) => switch (subject) {
         'Arabic' => AppTheme.playfulCoral,
         'English' => AppTheme.mintGreen,
+        'Connect Plus' => AppTheme.primaryBlue,
         'Math' => AppTheme.primaryBlue,
         'Science' => AppTheme.purpleFun,
         _ => AppTheme.primaryBlue,
@@ -114,7 +124,7 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                           _grade == kGrade4 &&
                           _term == ExamQuestion.term1Name;
                       final isConnectPlusRevision =
-                          subject == 'English' && _grade == kGrade4;
+                          subject == 'Connect Plus' && _grade == kGrade4;
                       final questionCount = _questionCount(subject);
                       return _RevisionSubjectCard(
                         emoji: _subjectEmoji(subject),
@@ -135,7 +145,8 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                                 if (isScienceBooklet) {
                                   return const ScienceBookletExamScreen();
                                 }
-                                if (subject == 'English' && _grade == kGrade4) {
+                                if (subject == 'Connect Plus' &&
+                                    _grade == kGrade4) {
                                   return const ConnectPlusRevisionScreen();
                                 }
                                 return ExamScreen(
