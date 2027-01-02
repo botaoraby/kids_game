@@ -36,7 +36,7 @@ void main() {
     }
   });
 
-  testWidgets('grade one home opens Connect Plus revision and exam PDFs',
+  testWidgets('grade one home opens Connect Plus exam PDF',
       (tester) async {
     SharedPreferences.setMockInitialValues({
       'user_grade_test-child': kGrade1,
@@ -59,7 +59,6 @@ void main() {
 
     expect(find.byType(ConnectPlusGrade1Screen), findsOneWidget);
     expect(find.text('نماذج الامتحانات'), findsOneWidget);
-    expect(find.text('المذكرة المصورة'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

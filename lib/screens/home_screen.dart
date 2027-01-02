@@ -275,7 +275,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       _buildSubjectCard(
         title: 'Connect Plus 1',
-        subtitle: 'المراجعة النهائية ونماذج الامتحانات',
+        subtitle: 'نماذج الامتحانات',
         flagEmoji: '📘',
         tag: 'Connect Plus 1 • English',
         primaryColor: AppTheme.primaryBlue,
