@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kids_grade1_flutter_game/data/curriculum_data.dart';
 import 'package:kids_grade1_flutter_game/screens/home_screen.dart';
+import 'package:kids_grade1_flutter_game/screens/connect_plus_grade1_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/ict_lesson_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -33,6 +34,33 @@ void main() {
 
       expect(tester.takeException(), isNull, reason: 'Viewport $size');
     }
+  });
+
+  testWidgets('grade one home opens Connect Plus revision and exam PDFs',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'user_grade_test-child': kGrade1,
+    });
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.pumpWidget(
+      const MaterialApp(home: HomeScreen(username: 'test-child')),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    await tester.scrollUntilVisible(
+      find.text('Connect Plus 1'),
+      500,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Connect Plus 1'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ConnectPlusGrade1Screen), findsOneWidget);
+    expect(find.text('نماذج الامتحانات'), findsOneWidget);
+    expect(find.text('المذكرة المصورة'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('home page opens the written exam directly', (tester) async {

@@ -6,6 +6,7 @@ import 'package:kids_grade1_flutter_game/screens/exam_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/science_booklet_exam_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/written_exam_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/connect_plus_revision_screen.dart';
+import 'package:kids_grade1_flutter_game/screens/connect_plus_grade1_screen.dart';
 import 'package:kids_grade1_flutter_game/screens/ict_lesson_screen.dart';
 import 'package:kids_grade1_flutter_game/widgets/illustrated_picture.dart';
 
@@ -126,6 +127,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('إجابة صحيحة'), findsOneWidget);
     expect(find.text('السؤال التالي'), findsOneWidget);
+  });
+
+  testWidgets('grade one final revisions include Connect Plus exam models',
+      (tester) async {
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: FinalRevisionScreen(
+          initialGrade: ExamQuestion.grade1Name,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('نماذج الترم الأول • 3 امتحانات'), findsOneWidget);
+    await tester.tap(find.text('Connect Plus'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ConnectPlusGrade1Screen), findsOneWidget);
+    expect(find.text('نماذج الامتحانات'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('Connect Plus revision is available in both grade four terms',

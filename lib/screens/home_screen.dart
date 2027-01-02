@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../widgets/mascot.dart';
 import 'auth_screen.dart';
 import 'badges_screen.dart';
+import 'connect_plus_grade1_screen.dart';
 import 'daily_practice_screen.dart';
 import 'exam_screen.dart';
 import 'final_revision_screen.dart';
@@ -271,6 +272,15 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: () => _open(
           LevelSelectionScreen(language: 'en', grade: _grade),
         ),
+      ),
+      _buildSubjectCard(
+        title: 'Connect Plus 1',
+        subtitle: 'المراجعة النهائية ونماذج الامتحانات',
+        flagEmoji: '📘',
+        tag: 'Connect Plus 1 • English',
+        primaryColor: AppTheme.primaryBlue,
+        gradient: const [Color(0xFF4EA8DE), Color(0xFF2563EB)],
+        onTap: () => _open(const ConnectPlusGrade1Screen()),
       ),
       _buildSubjectCard(
         title: 'Math (Primary 1)',

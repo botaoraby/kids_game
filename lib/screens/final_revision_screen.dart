@@ -8,6 +8,7 @@ import 'ict_lesson_screen.dart';
 import 'science_booklet_exam_screen.dart';
 import 'written_exam_screen.dart';
 import 'connect_plus_revision_screen.dart';
+import 'connect_plus_grade1_screen.dart';
 
 class FinalRevisionScreen extends StatefulWidget {
   final String initialGrade;
@@ -41,7 +42,9 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
           'ICT',
           'ICT شرح',
         ]
-      : const ['Arabic', 'English', 'Math'];
+      : _term == ExamQuestion.term1Name
+          ? const ['Arabic', 'English', 'Connect Plus', 'Math']
+          : const ['Arabic', 'English', 'Math'];
 
   int _questionCount(String subject) {
     return CurriculumData.getExams(
@@ -130,6 +133,8 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                           _term == ExamQuestion.term1Name;
                       final isConnectPlusRevision =
                           subject == 'Connect Plus' && _grade == kGrade4;
+                      final isGrade1ConnectPlus =
+                          subject == 'Connect Plus' && _grade != kGrade4;
                       final isIctLesson =
                           subject == 'ICT شرح' && _grade == kGrade4;
                       final questionCount = _questionCount(subject);
@@ -140,11 +145,13 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                             ? 'امتحان الملزمة • 37 صفحة'
                             : isConnectPlusRevision
                                 ? 'Connect Plus G4 • 31 صفحة'
-                                : isIctLesson
-                                    ? 'شرح عربي وإنجليزي'
-                                    : questionCount > 0
-                                        ? '$questionCount سؤال مراجعة'
-                                        : 'تدريب شامل من بنك الأسئلة',
+                                : isGrade1ConnectPlus
+                                    ? 'نماذج الترم الأول • 3 امتحانات'
+                                    : isIctLesson
+                                        ? 'شرح عربي وإنجليزي'
+                                        : questionCount > 0
+                                            ? '$questionCount سؤال مراجعة'
+                                            : 'تدريب شامل من بنك الأسئلة',
                         color: _subjectColor(subject),
                         onTap: () {
                           Navigator.push(
@@ -157,6 +164,9 @@ class _FinalRevisionScreenState extends State<FinalRevisionScreen> {
                                 if (subject == 'Connect Plus' &&
                                     _grade == kGrade4) {
                                   return const ConnectPlusRevisionScreen();
+                                }
+                                if (isGrade1ConnectPlus) {
+                                  return const ConnectPlusGrade1Screen();
                                 }
                                 if (subject == 'ICT شرح' && _grade == kGrade4) {
                                   return const IctLessonScreen(
